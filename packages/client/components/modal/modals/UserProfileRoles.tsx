@@ -1,6 +1,5 @@
 import { For, Match, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { Checkbox, Column, Dialog, DialogProps, Row } from "@revolt/ui";
@@ -21,30 +20,33 @@ export function UserProfileRolesModal(
       show={props.show}
       onClose={props.onClose}
       title={
-        <Switch fallback={<Trans>{props.member.displayName}'s roles</Trans>}>
+        <Switch fallback={<>{props.member.displayName}'s roles</>}>
           <Match when={editMode()}>
-            <Trans>Edit {props.member.displayName}'s roles</Trans>
+            <>Edit {props.member.displayName}'s roles</>
           </Match>
         </Switch>
       }
-      actions={[{ text: <Trans>Close</Trans> }]}
+      actions={[{ text: <>Close</> }]}
     >
       <Switch
         fallback={
           // view mode only
-          <For each={props.member.orderedRoles.toReversed()}>
-            {(role) => (
-              <Row align>
-                <RoleName>{role.name}</RoleName>
-                <RoleIcon
-                  style={{
-                    background:
-                      role.colour ?? "var(--md-sys-color-outline-variant)",
-                  }}
-                />
-              </Row>
-            )}
-          </For>
+
+
+            <For each={props.member.orderedRoles.toReversed()}>
+              {(role) => (
+                <Row align>
+                  <RoleName>{role.name}</RoleName>
+                  <RoleIcon
+                    style={{
+                      background: role.colour ??
+                        "var(--md-sys-color-outline-variant)",
+                    }}
+                  />
+                </Row>
+              )}
+            </For>
+
         }
       >
         <Match when={editMode()}>
@@ -73,17 +75,16 @@ export function UserProfileRolesModal(
                       ].filter((roleId) =>
                         props.member.server
                           ? props.member.server.roles.has(roleId)
-                          : true,
+                          : true
                       ),
-                    })
-                  }
+                    })}
                 >
                   <Row align grow>
                     <RoleName>{role.name}</RoleName>
                     <RoleIcon
                       style={{
-                        background:
-                          role.colour ?? "var(--md-sys-color-outline-variant)",
+                        background: role.colour ??
+                          "var(--md-sys-color-outline-variant)",
                       }}
                     />
                   </Row>

@@ -1,6 +1,5 @@
 import { Accessor, Match, Setter, Show, Switch } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { Channel } from "stoat.js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -16,8 +15,8 @@ import {
   NonBreakingText,
   OverflowingText,
   Spacer,
-  UserStatus,
   typography,
+  UserStatus,
 } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -53,7 +52,6 @@ interface Props {
 export function ChannelHeader(props: Props) {
   const { openModal } = useModals();
   const client = useClient();
-  const { t } = useLingui();
   const state = useState();
 
   const searchValue = () => {
@@ -71,10 +69,8 @@ export function ChannelHeader(props: Props) {
     <>
       <Switch>
         <Match
-          when={
-            props.channel.type === "TextChannel" ||
-            props.channel.type === "Group"
-          }
+          when={props.channel.type === "TextChannel" ||
+            props.channel.type === "Group"}
         >
           <HeaderIcon>
             <Symbol>grid_3x3</Symbol>
@@ -85,8 +81,7 @@ export function ChannelHeader(props: Props) {
               openModal({
                 type: "channel_info",
                 channel: props.channel,
-              })
-            }
+              })}
           >
             <TextWithEmoji content={props.channel.name!} />
           </NonBreakingText>
@@ -98,12 +93,11 @@ export function ChannelHeader(props: Props) {
                 openModal({
                   type: "channel_info",
                   channel: props.channel,
-                })
-              }
+                })}
               use:floating={{
                 tooltip: {
                   placement: "bottom",
-                  content: t`Click to show full description`,
+                  content: "Click to show full description",
                 },
               }}
             >
@@ -128,17 +122,15 @@ export function ChannelHeader(props: Props) {
           <HeaderIcon>
             <Symbol>note_stack</Symbol>
           </HeaderIcon>
-          <Trans>Saved Notes</Trans>
+          <>Saved Notes</>
         </Match>
       </Switch>
 
       <Spacer />
 
       <Show
-        when={
-          (props.channel.type === "Group" || props.channel.serverId) &&
-          props.channel.orPermission("ManageChannel", "ManagePermissions")
-        }
+        when={(props.channel.type === "Group" || props.channel.serverId) &&
+          props.channel.orPermission("ManageChannel", "ManagePermissions")}
       >
         <IconButton
           onPress={() =>
@@ -146,12 +138,11 @@ export function ChannelHeader(props: Props) {
               type: "settings",
               config: "channel",
               context: props.channel,
-            })
-          }
+            })}
           use:floating={{
             tooltip: {
               placement: "bottom",
-              content: t`Channel Settings`,
+              content: "Channel Settings",
             },
           }}
         >
@@ -168,12 +159,11 @@ export function ChannelHeader(props: Props) {
               type: "add_members_to_group",
               group: props.channel,
               client: client(),
-            })
-          }
+            })}
           use:floating={{
             tooltip: {
               placement: "bottom",
-              content: t`Add friends to group`,
+              content: "Add friends to group",
             },
           }}
         >
@@ -186,18 +176,17 @@ export function ChannelHeader(props: Props) {
           use:floating={{
             tooltip: {
               placement: "bottom",
-              content: t`View pinned messages`,
+              content: "View pinned messages",
             },
           }}
           onPress={() =>
             props.sidebarState!().state === "pins"
               ? props.setSidebarState!({
-                  state: "default",
-                })
+                state: "default",
+              })
               : props.setSidebarState!({
-                  state: "pins",
-                })
-          }
+                state: "pins",
+              })}
         >
           <MdKeep />
         </IconButton>
@@ -226,7 +215,7 @@ export function ChannelHeader(props: Props) {
           use:floating={{
             tooltip: {
               placement: "bottom",
-              content: t`View members`,
+              content: "View members",
             },
           }}
         >
@@ -248,13 +237,12 @@ export function ChannelHeader(props: Props) {
           onChange={(e) =>
             e.currentTarget.value
               ? props.setSidebarState!({
-                  state: "search",
-                  query: e.currentTarget.value,
-                })
+                state: "search",
+                query: e.currentTarget.value,
+              })
               : props.setSidebarState!({
-                  state: "default",
-                })
-          }
+                state: "default",
+              })}
         />
       </Show>
     </>

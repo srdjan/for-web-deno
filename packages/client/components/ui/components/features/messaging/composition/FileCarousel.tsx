@@ -6,7 +6,7 @@ import { styled } from "styled-system/jsx";
 import { CONFIGURATION } from "@revolt/common";
 import { ALLOWED_IMAGE_TYPES } from "@revolt/state/stores/Draft";
 import { Ripple, typography } from "@revolt/ui/components/design";
-import { OverflowingText, iconSize } from "@revolt/ui/components/utils";
+import { iconSize, OverflowingText } from "@revolt/ui/components/utils";
 
 import MdAdd from "@material-design-icons/svg/outlined/add.svg?component-solid";
 import MdCancel from "@material-design-icons/svg/outlined/cancel.svg?component-solid";
@@ -132,7 +132,8 @@ const PreviewBox = styled("div", {
   base: {
     display: "grid",
     justifyItems: "center",
-    gridTemplate: `"main" var(--preview-size) / minmax(var(--preview-size), 1fr)`,
+    gridTemplate:
+      `"main" var(--preview-size) / minmax(var(--preview-size), 1fr)`,
 
     cursor: "pointer",
     overflow: "hidden",

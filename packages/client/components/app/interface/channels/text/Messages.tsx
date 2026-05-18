@@ -1,18 +1,18 @@
 import {
   Accessor,
-  For,
-  JSX,
-  Match,
-  Show,
-  Switch,
   batch,
   createEffect,
   createMemo,
   createSignal,
+  For,
+  JSX,
+  Match,
   on,
   onCleanup,
   onMount,
+  Show,
   splitProps,
+  Switch,
 } from "solid-js";
 
 import isEqual from "lodash.isequal";
@@ -248,12 +248,10 @@ export function Messages(props: Props) {
             (msg) => msg.id === props.channel.lastMessageId,
           ) !== -1,
         );
-      }
-      // Check if we're at the start of the conversation otherwise
+      } // Check if we're at the start of the conversation otherwise
       else if (!useExistingState && messages.length < INITIAL_FETCH_LIMIT) {
         setStart(true);
-      }
-      // Apply existing state if present
+      } // Apply existing state if present
       else if (existingState) {
         setStart(existingState.atStart);
         setEnd(existingState.atEnd);
@@ -266,8 +264,7 @@ export function Messages(props: Props) {
           collectedMessages!,
           messages.filter((x) => !knownIds.has(x.id)),
         );
-      }
-      // Otherwise just replace the whole list
+      } // Otherwise just replace the whole list
       else {
         setMessages(messages);
       }
@@ -284,16 +281,15 @@ export function Messages(props: Props) {
           listRef!.scrollTo({
             top: existingState.scrollTop!,
             behavior: "instant",
-          }),
+          })
         );
-      }
-      // Or... reset scroll to the end
+      } // Or... reset scroll to the end
       else if (atEnd()) {
         setTimeout(() =>
           listRef!.scrollTo({
             top: 9999999,
             behavior: "instant",
-          }),
+          })
         );
       }
     } catch {
@@ -467,8 +463,7 @@ export function Messages(props: Props) {
         behavior: "smooth",
         block: "end",
       });
-    }
-    // Otherwise fetch present messages
+    } // Otherwise fetch present messages
     else {
       // Pre-empty any fetches
       preempt();
@@ -667,7 +662,7 @@ export function Messages(props: Props) {
       messages().find((msg) => msg.id === message.id)
     ) {
       setMessages((messages) =>
-        messages.filter((msg) => msg.id !== message.id),
+        messages.filter((msg) => msg.id !== message.id)
       );
     }
   }
@@ -872,11 +867,11 @@ export function Messages(props: Props) {
     const lastMessage = messages[messages.length - 1];
 
     return lastMessage &&
-      lastMessage.t === 0 &&
-      // check if last message is authored by us
-      lastMessage.message.author?.self &&
-      // split up chains that are too far apart
-      Math.abs(+new Date() - +lastMessage.message.createdAt) < 420000
+        lastMessage.t === 0 &&
+        // check if last message is authored by us
+        lastMessage.message.author?.self &&
+        // split up chains that are too far apart
+        Math.abs(+new Date() - +lastMessage.message.createdAt) < 420000
       ? true
       : false;
   }
@@ -910,11 +905,10 @@ export function Messages(props: Props) {
                   <Entry
                     {...entry}
                     highlightedMessageId={props.highlightedMessageId}
-                    editingMessageId={
-                      typeof state.draft.editingMessageId === "string"
-                        ? state.draft.editingMessageId
-                        : undefined
-                    }
+                    editingMessageId={typeof state.draft.editingMessageId ===
+                        "string"
+                      ? state.draft.editingMessageId
+                      : undefined}
                   />
                 )}
               </For>
@@ -969,30 +963,32 @@ const Padding = styled("div", {
  */
 type ListEntry =
   | {
-      // Message
-      t: 0;
-      message: MessageInterface;
-      tail: boolean;
-      highlight: boolean;
-    }
+    // Message
+    t: 0;
+    message: MessageInterface;
+    tail: boolean;
+    highlight: boolean;
+  }
   | {
-      // Message Divider
-      t: 1;
-      date?: string;
-      unread?: boolean;
-    }
+    // Message Divider
+    t: 1;
+    date?: string;
+    unread?: boolean;
+  }
   | {
-      // Blocked messages
-      t: 2;
-      count: number;
-    };
+    // Blocked messages
+    t: 2;
+    count: number;
+  };
 
 /**
  * Render individual list entry
  */
 function Entry(
-  props: ListEntry &
-    Pick<Props, "highlightedMessageId"> & { editingMessageId?: string },
+  props:
+    & ListEntry
+    & Pick<Props, "highlightedMessageId">
+    & { editingMessageId?: string },
 ) {
   const [local, other] = splitProps(props, [
     "t",
@@ -1005,14 +1001,10 @@ function Entry(
       <Match when={local.t === 0}>
         <Message
           {...(other as ListEntry & { t: 0 })}
-          highlight={
-            (other as ListEntry & { t: 0 }).message.id ===
-            local.highlightedMessageId()
-          }
-          editing={
-            (other as ListEntry & { t: 0 }).message.id ===
-            local.editingMessageId
-          }
+          highlight={(other as ListEntry & { t: 0 }).message.id ===
+            local.highlightedMessageId()}
+          editing={(other as ListEntry & { t: 0 }).message.id ===
+            local.editingMessageId}
         />
       </Match>
       <Match when={local.t === 1}>

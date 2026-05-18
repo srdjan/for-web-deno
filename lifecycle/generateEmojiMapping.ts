@@ -1,7 +1,7 @@
-import { resolve } from "jsr:@std/path";
+import { resolve } from "@std/path";
 
 const ordering = await fetch(
-  "https://raw.githubusercontent.com/googlefonts/emoji-metadata/main/emoji_17_0_ordering.json"
+  "https://raw.githubusercontent.com/googlefonts/emoji-metadata/main/emoji_17_0_ordering.json",
 ).then((res) => res.json());
 
 const Mapping: Record<string, string> = {};
@@ -29,7 +29,7 @@ for (const group of Object.keys(ordering)) {
 Deno.writeTextFile(
   resolve(
     import.meta.dirname!,
-    "../packages/client/components/ui/emojiMapping.json"
+    "../packages/client/components/ui/emojiMapping.json",
   ),
-  JSON.stringify(Mapping)
+  JSON.stringify(Mapping),
 );

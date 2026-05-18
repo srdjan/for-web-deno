@@ -88,10 +88,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
     <Base style={{ "border-color": props.embed.colour }}>
       <Content gap="md" grow>
         <Show
-          when={
-            props.embed.type === "Website" &&
-            (props.embed as WebsiteEmbed).siteName
-          }
+          when={props.embed.type === "Website" &&
+            (props.embed as WebsiteEmbed).siteName}
         >
           <SiteInformation>
             <Show when={props.embed.iconUrl}>
@@ -129,9 +127,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
         </Show>
 
         <Show
-          when={
-            props.embed.type === "Text" && (props.embed as TextEmbedClass).media
-          }
+          when={props.embed.type === "Text" &&
+            (props.embed as TextEmbedClass).media}
         >
           <Attachment file={(props.embed as TextEmbedClass).media!} />
         </Show>
@@ -139,10 +136,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
         <Show when={props.embed.type === "Website"}>
           <Switch>
             <Match
-              when={
-                (props.embed as WebsiteEmbed).specialContent?.type &&
-                (props.embed as WebsiteEmbed).specialContent?.type !== "None"
-              }
+              when={(props.embed as WebsiteEmbed).specialContent?.type &&
+                (props.embed as WebsiteEmbed).specialContent?.type !== "None"}
             >
               <SpecialEmbed embed={props.embed as WebsiteEmbed} />
             </Match>
@@ -171,8 +166,7 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                     openModal({
                       type: "image_viewer",
                       embed: (props.embed as WebsiteEmbed).image!,
-                    })
-                  }
+                    })}
                 />
               </SizedContent>
             </Match>
@@ -181,11 +175,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
       </Content>
 
       <Show
-        when={
-          props.embed.type === "Website" &&
+        when={props.embed.type === "Website" &&
           (props.embed as WebsiteEmbed).image?.size === "Preview" &&
-          !(props.embed as WebsiteEmbed).video
-        }
+          !(props.embed as WebsiteEmbed).video}
       >
         <PreviewImage
           src={(props.embed as WebsiteEmbed).image!.proxiedURL}

@@ -45,7 +45,11 @@ export function codeMirrorAutoCompleteSource(
     return ([] as Completion[]).concat(
       MAPPED_EMOJI_KEYS.map((emoji) => ({
         ...emoji,
-        apply: `${UNICODE_EMOJI_PACK_PUA[state.settings.getValue("appearance:unicode_emoji")!] ?? ""}${emoji.apply as string}`,
+        apply: `${
+          UNICODE_EMOJI_PACK_PUA[
+            state.settings.getValue("appearance:unicode_emoji")!
+          ] ?? ""
+        }${emoji.apply as string}`,
         url: unicodeEmojiUrl(
           state.settings.getValue("appearance:unicode_emoji"),
           emoji.apply as string,
@@ -63,8 +67,8 @@ export function codeMirrorAutoCompleteSource(
   const users = createMemo(() =>
     (
       searchSpace()?.members ??
-      searchSpace()?.users ??
-      client().users.toList()
+        searchSpace()?.users ??
+        client().users.toList()
     ).map((entry) => {
       // avoiding using `instanceof`, presumed slow
       const user = ((entry as { user: User })?.user ?? entry) as User;
@@ -73,14 +77,13 @@ export function codeMirrorAutoCompleteSource(
         type: "user",
         label: "@" + entry.displayName,
         displayLabel: entry.displayName,
-        detail:
-          entry.displayName !== user.username
-            ? `${user.username}#${user.discriminator}`
-            : undefined,
+        detail: entry.displayName !== user.username
+          ? `${user.username}#${user.discriminator}`
+          : undefined,
         apply: `<@${typeof entry.id === "string" ? entry.id : entry.id.user}> `,
         url: entry.animatedAvatarURL,
       };
-    }),
+    })
   );
 
   const roles = createMemo(() => {
@@ -106,7 +109,7 @@ export function codeMirrorAutoCompleteSource(
           label: "#" + entry.name,
           apply: `<#${entry.id}> `,
         }) as Completion,
-    ),
+    )
   );
 
   // eslint-disable-next-line solid/reactivity

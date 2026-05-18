@@ -1,5 +1,7 @@
 import {
+  argbFromHex,
   Hct,
+  hexFromArgb,
   SchemeContent,
   SchemeExpressive,
   SchemeFidelity,
@@ -9,8 +11,6 @@ import {
   SchemeRainbow,
   SchemeTonalSpot,
   SchemeVibrant,
-  argbFromHex,
-  hexFromArgb,
 } from "@material/material-color-utilities";
 
 import { SelectedTheme, TypeTheme } from "@revolt/state/stores/Theme";
@@ -59,8 +59,9 @@ export function createMduiColourTriplets<P extends string>(
       variables[key as keyof typeof variables] as string,
     )!;
 
-    variables[key as keyof typeof variables] =
-      `${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(b, 16)}` as never;
+    variables[key as keyof typeof variables] = `${parseInt(r, 16)}, ${
+      parseInt(g, 16)
+    }, ${parseInt(b, 16)}` as never;
   }
 
   return variables;

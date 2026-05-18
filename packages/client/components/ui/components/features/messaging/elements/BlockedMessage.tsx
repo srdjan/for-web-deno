@@ -1,4 +1,3 @@
-import { Plural } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { iconSize } from "@revolt/ui/components/utils";
@@ -22,7 +21,7 @@ const Base = styled("div", {
     borderRadius: "var(--borderRadius-md)",
     padding: "var(--gap-sm) var(--gap-xxl)",
 
-    fontSize: "0.8em" /* TODO should be in typography */,
+    fontSize: "0.8em", /* TODO should be in typography */
     color: "var(--md-sys-color-outline)",
     fill: "var(--md-sys-color-outline)",
   },
@@ -42,12 +41,9 @@ export function BlockedMessage(props: Props) {
   return (
     <Base>
       <Ripple />
-      <MdClose {...iconSize(16)} />{" "}
-      <Plural
-        value={props.count}
-        one="# blocked message"
-        other="# blocked messages"
-      />
+      <MdClose {...iconSize(16)} /> {props.count === 1
+        ? `${props.count} blocked message`
+        : `${props.count} blocked messages`}
     </Base>
   );
 }

@@ -78,10 +78,10 @@ export const remarkTimestamps: Plugin = () => (tree) => {
       const newNodes: (
         | { type: "text"; value: string }
         | {
-            type: "timestamp";
-            format: string;
-            date: Dayjs;
-          }
+          type: "timestamp";
+          format: string;
+          date: Dayjs;
+        }
       )[] = [
         {
           type: "text",

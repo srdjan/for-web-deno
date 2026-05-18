@@ -30,10 +30,10 @@
 export { Avatar } from "./Avatar";
 export { Badge } from "./Badge";
 export { Button } from "./Button";
-export { type CategorySelectOption, CategoryButton } from "./CategoryButton";
+export { CategoryButton, type CategorySelectOption } from "./CategoryButton";
 export { Checkbox } from "./Checkbox";
 export { DataTable } from "./DataTable";
-export { type DialogProps, Dialog } from "./Dialog";
+export { Dialog, type DialogProps } from "./Dialog";
 export { FloatingSelect } from "./FloatingSelect";
 export { IconButton } from "./IconButton";
 export { List } from "./List";
@@ -45,9 +45,9 @@ export { Ripple } from "./Ripple";
 export { Slider } from "./Slider";
 export {
   type ShowSnackbarOptions,
-  type SnackbarItem,
   SnackbarContext,
   SnackbarController,
+  type SnackbarItem,
   SnackbarProvider,
   useSnackbar,
 } from "./Snackbar";

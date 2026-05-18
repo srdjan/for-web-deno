@@ -361,6 +361,5 @@ const editor = css({
         "--border": "var(--md-sys-color-tertiary)",
       },
   },
-
   // "& .md-comment": {},
 });

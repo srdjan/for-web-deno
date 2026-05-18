@@ -1,6 +1,4 @@
-import { Match, Show, Switch, createMemo, createSignal } from "solid-js";
-
-import { Trans } from "@lingui-solid/solid/macro";
+import { createMemo, createSignal, Match, Show, Switch } from "solid-js";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
 import {
@@ -8,7 +6,7 @@ import {
   createOwnProfileResource,
 } from "@revolt/client/resources";
 import { useModals } from "@revolt/modal";
-import { CategoryButton, Column, Row, iconSize } from "@revolt/ui";
+import { CategoryButton, Column, iconSize, Row } from "@revolt/ui";
 
 import MdAlternateEmail from "@material-design-icons/svg/outlined/alternate_email.svg?component-solid";
 import MdBlock from "@material-design-icons/svg/outlined/block.svg?component-solid";
@@ -61,12 +59,11 @@ function EditAccount() {
           openModal({
             type: "edit_username",
             client: client(),
-          })
-        }
+          })}
         icon={<MdAlternateEmail {...iconSize(22)} />}
         description={client().user?.username}
       >
-        <Trans>Username</Trans>
+        <>Username</>
       </CategoryButton>
       <CategoryButton
         action="chevron"
@@ -74,8 +71,7 @@ function EditAccount() {
           openModal({
             type: "edit_email",
             client: client(),
-          })
-        }
+          })}
         icon={<MdMail {...iconSize(22)} />}
         description={
           <Row>
@@ -93,7 +89,7 @@ function EditAccount() {
           </Row>
         }
       >
-        <Trans>Email</Trans>
+        <>Email</>
       </CategoryButton>
       <CategoryButton
         action="chevron"
@@ -101,12 +97,11 @@ function EditAccount() {
           openModal({
             type: "edit_password",
             client: client(),
-          })
-        }
+          })}
         icon={<MdPassword {...iconSize(22)} />}
         description={"•••••••••"}
       >
-        <Trans>Password</Trans>
+        <>Password</>
       </CategoryButton>
     </CategoryButton.Group>
   );
@@ -131,7 +126,7 @@ function MultiFactorAuth() {
         type: "mfa_recovery",
         mfa: mfa.data!,
         codes,
-      }),
+      })
     );
   }
 
@@ -146,7 +141,7 @@ function MultiFactorAuth() {
         type: "mfa_recovery",
         mfa: mfa.data!,
         codes,
-      }),
+      })
     );
   }
 
@@ -183,12 +178,12 @@ function MultiFactorAuth() {
     <CategoryButton.Group>
       <CategoryButton.Collapse
         icon={<MdVerifiedUser {...iconSize(22)} />}
-        title={<Trans>Recovery Codes</Trans>}
+        title={<>Recovery Codes</>}
         description={
-          <Trans>
+          <>
             Configure a way to get back into your account in case your 2FA is
             lost
-          </Trans>
+          </>
         }
       >
         <Switch
@@ -197,34 +192,34 @@ function MultiFactorAuth() {
               icon="blank"
               disabled={mfa.isLoading}
               onClick={generateRecoveryCodes}
-              description={<Trans>Setup recovery codes</Trans>}
+              description={<>Setup recovery codes</>}
             >
-              <Trans>Generate Recovery Codes</Trans>
+              <>Generate Recovery Codes</>
             </CategoryButton>
           }
         >
           <Match when={!mfa.isLoading && mfa.data?.recoveryEnabled}>
             <CategoryButton
               icon="blank"
-              description={<Trans>Get active recovery codes</Trans>}
+              description={<>Get active recovery codes</>}
               onClick={showRecoveryCodes}
             >
-              <Trans>View Recovery Codes</Trans>
+              <>View Recovery Codes</>
             </CategoryButton>
             <CategoryButton
               icon="blank"
-              description={<Trans>Get a new set of recovery codes</Trans>}
+              description={<>Get a new set of recovery codes</>}
               onClick={generateRecoveryCodes}
             >
-              <Trans>Reset Recovery Codes</Trans>
+              <>Reset Recovery Codes</>
             </CategoryButton>
           </Match>
         </Switch>
       </CategoryButton.Collapse>
       <CategoryButton.Collapse
         icon={<MdLock {...iconSize(22)} />}
-        title={<Trans>Authenticator App</Trans>}
-        description={<Trans>Configure one-time password authentication</Trans>}
+        title={<>Authenticator App</>}
+        description={<>Configure one-time password authentication</>}
       >
         <Switch
           fallback={
@@ -232,21 +227,19 @@ function MultiFactorAuth() {
               icon="blank"
               disabled={mfa.isLoading}
               onClick={setupAuthenticatorApp}
-              description={<Trans>Setup one-time password authenticator</Trans>}
+              description={<>Setup one-time password authenticator</>}
             >
-              <Trans>Enable Authenticator</Trans>
+              <>Enable Authenticator</>
             </CategoryButton>
           }
         >
           <Match when={!mfa.isLoading && mfa.data?.authenticatorEnabled}>
             <CategoryButton
               icon="blank"
-              description={
-                <Trans>Disable one-time password authenticator</Trans>
-              }
+              description={<>Disable one-time password authenticator</>}
               onClick={disableAuthenticatorApp}
             >
-              <Trans>Remove Authenticator</Trans>
+              <>Remove Authenticator</>
             </CategoryButton>
           </Match>
         </Switch>
@@ -267,7 +260,7 @@ function ManageAccount() {
   const stillOwnServers = createMemo(
     () =>
       client().servers.filter((server) => server.owner?.self || false).length >
-      0,
+        0,
   );
 
   /**
@@ -275,7 +268,7 @@ function ManageAccount() {
    */
   function disableAccount() {
     mfaFlow(mfa.data!).then((ticket) =>
-      ticket!.disableAccount().then(() => logout()),
+      ticket!.disableAccount().then(() => logout())
     );
   }
 
@@ -284,7 +277,7 @@ function ManageAccount() {
    */
   function deleteAccount() {
     mfaFlow(mfa.data!).then((ticket) =>
-      ticket!.deleteAccount().then(() => logout()),
+      ticket!.deleteAccount().then(() => logout())
     );
   }
 
@@ -296,13 +289,13 @@ function ManageAccount() {
         onClick={disableAccount}
         icon={<MdBlock {...iconSize(22)} fill="var(--md-sys-color-error)" />}
         description={
-          <Trans>
+          <>
             You won't be able to access your account unless you contact support
             - however, your data will not be deleted.
-          </Trans>
+          </>
         }
       >
-        <Trans>Disable Account</Trans>
+        <>Disable Account</>
       </CategoryButton>
       <CategoryButton
         action={stillOwnServers() ? undefined : "chevron"}
@@ -310,18 +303,18 @@ function ManageAccount() {
         onClick={deleteAccount}
         icon={<MdDelete {...iconSize(22)} fill="var(--md-sys-color-error)" />}
         description={
-          <Trans>
+          <>
             Your account and all of your data (including your messages and
             friends list) will be queued for deletion. A confirmation email will
             be sent - you can cancel this within 7 days by contacting support.
-          </Trans>
+          </>
         }
       >
-        <Switch fallback={<Trans>Delete Account</Trans>}>
+        <Switch fallback={<>Delete Account</>}>
           <Match when={stillOwnServers()}>
-            <Trans>
+            <>
               Cannot delete account until servers are deleted or transferred
-            </Trans>
+            </>
           </Match>
         </Switch>
       </CategoryButton>

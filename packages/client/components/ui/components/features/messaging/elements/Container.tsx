@@ -1,6 +1,5 @@
 import { JSX, Match, Show, Switch } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { Message } from "stoat.js";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -305,23 +304,19 @@ const CompactInfo = styled(Row, {
  * Component to show avatar, username, timestamp and content
  */
 export function MessageContainer(props: Props) {
-  const { t } = useLingui();
-
   return (
     <div
       id={props.message?.id}
       onMouseEnter={() => props.onHover && props.onHover(true)}
       onMouseLeave={() => props.onHover && props.onHover(false)}
-      class={
-        "group " +
+      class={"group " +
         base({
           tail: props.tail,
           mentioned: props.mentioned,
           highlight: props.highlight,
           sendStatus: props.sendStatus,
           isLink: props.isLink,
-        })
-      }
+        })}
       use:floating={{ contextMenu: props.contextMenu }}
     >
       <Show
@@ -348,7 +343,7 @@ export function MessageContainer(props: Props) {
                       placement: "top",
                       content: (
                         <>
-                          {t`Sent`}{" "}
+                          {"Sent"}{" "}
                           <Time
                             format="datetime"
                             value={props.timestamp}
@@ -378,7 +373,7 @@ export function MessageContainer(props: Props) {
                     content: (
                       <Column>
                         <span>
-                          {t`Sent`}{" "}
+                          {"Sent"}{" "}
                           <Time
                             format="datetime"
                             value={props.timestamp}
@@ -387,7 +382,7 @@ export function MessageContainer(props: Props) {
                         </span>
                         <Show when={props.edited}>
                           <span>
-                            {t`Edited`}{" "}
+                            {"Edited"}{" "}
                             <Time
                               format="datetime"
                               value={props.edited}
@@ -427,7 +422,7 @@ export function MessageContainer(props: Props) {
                             placement: "top",
                             content: (
                               <>
-                                {t`Sent`}{" "}
+                                {"Sent"}{" "}
                                 <Time
                                   format="datetime"
                                   value={props.timestamp}
@@ -453,7 +448,7 @@ export function MessageContainer(props: Props) {
                           placement: "top",
                           content: (
                             <>
-                              {t`Edited`}{" "}
+                              {"Edited"}{" "}
                               <Time
                                 format="datetime"
                                 value={props.edited}

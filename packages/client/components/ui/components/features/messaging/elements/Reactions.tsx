@@ -1,6 +1,5 @@
-import { For, Show, createMemo } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { API } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -128,10 +127,9 @@ export function Reactions(props: Props) {
               emoji.startsWith(":")
                 ? emoji.slice(1, emoji.length - 1)
                 : startsWithPackPUA(emoji)
-                  ? emoji.slice(1)
-                  : emoji,
-            )
-          }
+                ? emoji.slice(1)
+                : emoji,
+            )}
         >
           {(triggerProps) => (
             <div ref={triggerProps.ref} onClick={triggerProps.onClickEmoji}>
@@ -157,7 +155,6 @@ function Reaction(props: {
   addReaction(id: string): void;
   removeReaction(id: string): void;
 }) {
-  const { t } = useLingui();
   const users = useUsers(() => [...(props.users?.values() ?? [])]);
 
   /**
@@ -177,8 +174,8 @@ function Reaction(props: {
   const peopleList = () => {
     const all = users();
     const list = all.filter((user) => user);
-    const unknown =
-      all.filter((user) => !user).length + Math.max(0, list.length - 3);
+    const unknown = all.filter((user) => !user).length +
+      Math.max(0, list.length - 3);
 
     const usernames = list
       .slice(0, 2)
@@ -187,14 +184,14 @@ function Reaction(props: {
 
     if (unknown) {
       if (usernames) {
-        return t`${usernames} and ${unknown} others reacted`;
+        return `${usernames} and ${unknown} others reacted`;
       } else if (unknown === 1) {
-        return t`1 person reacted`;
+        return "1 person reacted";
       } else {
-        return t`${unknown} reacted`;
+        return `${unknown} reacted`;
       }
     } else {
-      return t`${usernames} reacted`;
+      return `${usernames} reacted`;
     }
   };
 

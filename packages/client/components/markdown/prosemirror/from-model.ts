@@ -121,7 +121,9 @@ function map(node: Node): RootContent {
     case "rfm_unicode_emoji":
       return {
         type: "text",
-        value: `${UNICODE_EMOJI_PACK_PUA[node.attrs.pack as never] ?? ""}${node.attrs.id}`,
+        value: `${
+          UNICODE_EMOJI_PACK_PUA[node.attrs.pack as never] ?? ""
+        }${node.attrs.id}`,
       };
     case "rfm_user_mention":
       return {

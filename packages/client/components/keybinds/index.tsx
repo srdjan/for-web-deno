@@ -1,2 +1,2 @@
 export { KeybindAction } from "./keybindActions";
-export { Keybind, KeybindContext, createKeybind } from "./keybindHandler";
+export { createKeybind, Keybind, KeybindContext } from "./keybindHandler";

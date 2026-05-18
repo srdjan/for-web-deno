@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -13,7 +11,6 @@ import { Modals } from "../types";
 export function AddFriendModal(
   props: DialogProps & Modals & { type: "add_friend" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   const group = createFormGroup({
@@ -38,11 +35,11 @@ export function AddFriendModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Add a new friend</Trans>}
+      title={<>Add a new friend</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Send Request</Trans>,
+          text: <>Send Request</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -56,8 +53,8 @@ export function AddFriendModal(
         <Form2.TextField
           name="username"
           control={group.controls.username}
-          label={t`Username`}
-          placeholder={t`username#1234`}
+          label={"Username"}
+          placeholder={"username#1234"}
         />
       </form>
     </Dialog>

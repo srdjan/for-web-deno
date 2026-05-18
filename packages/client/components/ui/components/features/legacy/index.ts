@@ -1,5 +1,5 @@
 import { Checkbox, List, Switch } from "../../design";
-import { type DialogProps, Dialog } from "../../design/Dialog";
+import { Dialog, type DialogProps } from "../../design/Dialog";
 import { TextField } from "../../design/TextField";
 import { NavigationRail } from "../../navigation";
 

@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { Column, Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -15,7 +13,6 @@ import { Modals } from "../types";
 export function OnboardingModal(
   props: DialogProps & Modals & { type: "onboarding" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   const group = createFormGroup({
@@ -37,11 +34,11 @@ export function OnboardingModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Choose username</Trans>}
+      title={<>Choose username</>}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Good</Trans>,
+          text: <>Good</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -59,7 +56,7 @@ export function OnboardingModal(
             counter
             name="username"
             control={group.controls.username}
-            label={t`Username`}
+            label={"Username"}
           />
         </Column>
       </form>

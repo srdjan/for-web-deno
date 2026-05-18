@@ -1,9 +1,9 @@
 import {
-  type JSX,
   Accessor,
   createContext,
   createMemo,
   createSignal,
+  type JSX,
   untrack,
   useContext,
 } from "solid-js";
@@ -48,8 +48,9 @@ export function Settings(props: SettingsProps & SettingsConfiguration<never>) {
     // eslint-disable-next-line
     (props.context as any)?.page,
   );
-  const [transition, setTransition] =
-    createSignal<SettingsTransition>("normal");
+  const [transition, setTransition] = createSignal<SettingsTransition>(
+    "normal",
+  );
 
   /**
    * Navigate to a certain page
@@ -102,38 +103,31 @@ export function Settings(props: SettingsProps & SettingsConfiguration<never>) {
               <Presence exitBeforeEnter>
                 <Rerun on={page}>
                   <Motion.div
-                    style={
-                      untrack(transition) === "normal"
-                        ? {}
-                        : { visibility: "hidden" }
-                    }
+                    style={untrack(transition) === "normal"
+                      ? {}
+                      : { visibility: "hidden" }}
                     ref={(el) =>
                       untrack(transition) !== "normal" &&
-                      setTimeout(() => (el.style.visibility = "visible"), 250)
-                    }
-                    initial={
-                      transition() === "normal"
-                        ? { opacity: 0, y: 50 }
-                        : transition() === "to-child"
-                          ? {
-                              x: "100vw",
-                            }
-                          : { x: "-100vw" }
-                    }
+                      setTimeout(() => (el.style.visibility = "visible"), 250)}
+                    initial={transition() === "normal"
+                      ? { opacity: 0, y: 50 }
+                      : transition() === "to-child"
+                      ? {
+                        x: "100vw",
+                      }
+                      : { x: "-100vw" }}
                     animate={{
                       opacity: 1,
                       x: 0,
                       y: 0,
                     }}
-                    exit={
-                      transition() === "normal"
-                        ? undefined
-                        : transition() === "to-child"
-                          ? {
-                              x: "-100vw",
-                            }
-                          : { x: "100vw" }
-                    }
+                    exit={transition() === "normal"
+                      ? undefined
+                      : transition() === "to-child"
+                      ? {
+                        x: "-100vw",
+                      }
+                      : { x: "100vw" }}
                     transition={{
                       duration: 0.2,
                       easing: [0.17, 0.67, 0.58, 0.98],

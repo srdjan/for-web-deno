@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { Dialog, DialogProps } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -39,7 +37,7 @@ export function CreateGroupOrServer(
         },
       ]}
     >
-      <Trans>Would you like to create a new group or server?</Trans>
+      <>Would you like to create a new group or server?</>
     </Dialog>
   );
 }

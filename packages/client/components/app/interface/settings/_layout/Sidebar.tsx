@@ -1,4 +1,4 @@
-import { Accessor, For, Setter, Show, onMount } from "solid-js";
+import { Accessor, For, onMount, Setter, Show } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
@@ -54,10 +54,8 @@ export function SettingsSidebar(props: {
                           <Show when={!entry.hidden}>
                             <SidebarButton
                               onClick={() => navigate(entry)}
-                              aria-selected={
-                                props.page()?.split("/")[0] ===
-                                entry.id?.split("/")[0]
-                              }
+                              aria-selected={props.page()?.split("/")[0] ===
+                                entry.id?.split("/")[0]}
                             >
                               <Ripple />
                               <SidebarButtonTitle>
@@ -68,7 +66,8 @@ export function SettingsSidebar(props: {
                                   </OverflowingText>
                                 </SidebarButtonContent>
                               </SidebarButtonTitle>
-                              {/*<SidebarButtonIcon>
+                              {
+                                /*<SidebarButtonIcon>
                                 <MdOpenInNew
                                   {...iconSize(20)}
                                   fill={theme!.colour("primary")}
@@ -77,7 +76,8 @@ export function SettingsSidebar(props: {
                                   {...iconSize(20)}
                                   fill={theme!.colour("primary")}
                                 />
-                              </SidebarButtonIcon>*/}
+                              </SidebarButtonIcon>*/
+                              }
                             </SidebarButton>
                           </Show>
                         )}

@@ -22,23 +22,23 @@ interface Context {
 
 type RfmComponents =
   | {
-      type: "mention";
-      mentions: string;
-    }
+    type: "mention";
+    mentions: string;
+  }
   | {
-      type: "customEmoji";
-      id: string;
-    }
+    type: "customEmoji";
+    id: string;
+  }
   | {
-      type: "unicodeEmoji";
-      str: string;
-      pack?: UnicodeEmojiPacks;
-    }
+    type: "unicodeEmoji";
+    str: string;
+    pack?: UnicodeEmojiPacks;
+  }
   | {
-      type: "timestamp";
-      format: string;
-      date: Dayjs;
-    };
+    type: "timestamp";
+    format: string;
+    date: Dayjs;
+  };
 
 function map(
   node: RootContent | RfmComponents,
@@ -50,7 +50,7 @@ function map(
       return schema.nodes.paragraph.createChecked(
         null,
         node.children.flatMap((child) =>
-          map(child, client, { parent: "paragraph" }),
+          map(child, client, { parent: "paragraph" })
         ),
       );
     case "text": {
@@ -61,13 +61,13 @@ function map(
       return node.children.flatMap((child) =>
         map(child, client, {
           marks: [...(context.marks ?? []), schema.marks.strong.create()],
-        }),
+        })
       );
     case "emphasis":
       return node.children.flatMap((child) =>
         map(child, client, {
           marks: [...(context.marks ?? []), schema.marks.em.create()],
-        }),
+        })
       );
     case "link":
       return node.children.flatMap((child) =>
@@ -78,7 +78,7 @@ function map(
               href: node.url,
             }),
           ],
-        }),
+        })
       );
     case "delete":
       return node.children.flatMap((child) =>
@@ -87,13 +87,13 @@ function map(
             ...(context.marks ?? []),
             schema.marks.strikethrough.create(),
           ],
-        }),
+        })
       );
     case "heading":
       return schema.nodes.heading.createChecked(
         { level: node.depth },
         node.children.flatMap((child) =>
-          map(child, client, { parent: "heading" }),
+          map(child, client, { parent: "heading" })
         ),
       );
     case "list":
@@ -103,14 +103,14 @@ function map(
             start: node.start,
           },
           node.children.flatMap((child) =>
-            map(child, client, { parent: "list" }),
+            map(child, client, { parent: "list" })
           ),
         );
       } else {
         return schema.nodes.bullet_list.createChecked(
           null,
           node.children.flatMap((child) =>
-            map(child, client, { parent: "list" }),
+            map(child, client, { parent: "list" })
           ),
         );
       }
@@ -118,7 +118,7 @@ function map(
       return schema.nodes.list_item.createChecked(
         null,
         node.children.flatMap((child) =>
-          map(child, client, { parent: "listItem" }),
+          map(child, client, { parent: "listItem" })
         ),
       );
     case "inlineCode":

@@ -1,7 +1,6 @@
 import { useNavigate } from "@solidjs/router";
 import { Match, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { PublicChannelInvite } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -30,7 +29,8 @@ export function Feedback() {
   return (
     <Column gap="lg">
       <CategoryButton.Group>
-        {/* <Link
+        {
+          /* <Link
           href="https://example.com"
           target="_blank"
         >
@@ -38,11 +38,12 @@ export function Feedback() {
             action="external"
             icon={<MdViewKanban {...iconSize(22)} />}
             onClick={() => void 0}
-            description={<Trans>See what we're currently working on.</Trans>}
+            description={<>See what we're currently working on.</>}
           >
-            <Trans>Roadmap</Trans>
+            <>Roadmap</>
           </CategoryButton>
-        </Link> */}
+        </Link> */
+        }
         <Link
           href="https://github.com/orgs/stoatchat/discussions/categories/feature-suggestions"
           target="_blank"
@@ -51,11 +52,9 @@ export function Feedback() {
             action="external"
             icon={<MdStar {...iconSize(22)} />}
             onClick={() => void 0}
-            description={
-              <Trans>Suggest new Stoat features on GitHub discussions.</Trans>
-            }
+            description={<>Suggest new Stoat features on GitHub discussions.</>}
           >
-            <Trans>Submit feature suggestion</Trans>
+            <>Submit feature suggestion</>
           </CategoryButton>
         </Link>
         <Link
@@ -66,9 +65,9 @@ export function Feedback() {
             action="external"
             icon={<MdFormatListNumbered {...iconSize(22)} />}
             onClick={() => void 0}
-            description={<Trans>Submit feedback</Trans>}
+            description={<>Submit feedback</>}
           >
-            <Trans>Feedback</Trans>
+            <>Feedback</>
           </CategoryButton>
         </Link>
         <Link
@@ -79,9 +78,9 @@ export function Feedback() {
             action="external"
             icon={<MdBugReport {...iconSize(22)} />}
             onClick={() => void 0}
-            description={<Trans>View currently active bug reports here.</Trans>}
+            description={<>View currently active bug reports here.</>}
           >
-            <Trans>Bug Tracker</Trans>
+            <>Bug Tracker</>
           </CategoryButton>
         </Link>
         <Switch fallback={null}>
@@ -92,14 +91,14 @@ export function Feedback() {
                 pop();
               }}
               description={
-                <Trans>
+                <>
                   You can report issues and discuss improvements with us
                   directly here.
-                </Trans>
+                </>
               }
               icon={<MdGroups3 />}
             >
-              <Trans>Go to the Stoat Lounge</Trans>
+              <>Go to the Stoat Lounge</>
             </CategoryButton>
           </Match>
           <Match when={showLoungeButton && !isInLounge}>
@@ -111,14 +110,14 @@ export function Feedback() {
                   .then((invite) => openModal({ type: "invite", invite }));
               }}
               description={
-                <Trans>
+                <>
                   You can report issues and discuss improvements with us
                   directly here.
-                </Trans>
+                </>
               }
               icon={<MdGroups3 />}
             >
-              <Trans>Join the Stoat Lounge</Trans>
+              <>Join the Stoat Lounge</>
             </CategoryButton>
           </Match>
         </Switch>

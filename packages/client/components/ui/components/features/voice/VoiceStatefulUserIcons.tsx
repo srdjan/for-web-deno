@@ -1,7 +1,5 @@
 import { Show } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
-
 import { useState } from "@revolt/state";
 
 import { Symbol } from "../../utils/Symbol";
@@ -16,7 +14,6 @@ export function VoiceStatefulUserIcons(props: {
   camera?: boolean;
   screenshare?: boolean;
 }) {
-  const { t } = useLingui();
   const state = useState();
 
   const isMuted = () =>
@@ -27,17 +24,16 @@ export function VoiceStatefulUserIcons(props: {
       <Show when={isMuted()}>
         <Symbol
           size={16}
-          color={
-            isMuted() === "by-user" ? "var(--md-sys-color-error)" : undefined
-          }
+          color={isMuted() === "by-user"
+            ? "var(--md-sys-color-error)"
+            : undefined}
           use:floating={{
-            tooltip:
-              isMuted() === "by-user"
-                ? {
-                    placement: "top",
-                    content: t`You muted this user.`,
-                  }
-                : undefined,
+            tooltip: isMuted() === "by-user"
+              ? {
+                placement: "top",
+                content: "You muted this user.",
+              }
+              : undefined,
           }}
         >
           mic_off

@@ -162,7 +162,7 @@ class Voice {
 
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
-      if (this.speakingPermission)
+      if (this.speakingPermission) {
         room.localParticipant
           .setMicrophoneEnabled(this.#settings.micOn)
           .then((track) => {
@@ -175,6 +175,7 @@ class Voice {
               );
             }
           });
+      }
     });
 
     room.addListener("disconnected", () => this.#setState("DISCONNECTED"));
@@ -266,9 +267,8 @@ class Voice {
 
     if (this.getClient().configured()) {
       // TODO: Use new user limits if the user is new - I don't think there's a way to do that now?
-      const limit =
-        this.getClient().configuration?.features.limits.default
-          .video_resolution;
+      const limit = this.getClient().configuration?.features.limits.default
+        .video_resolution;
 
       // TODO: Add more resolutions to stream from if they're enabled. May tie into premium users in the future?
       if (limit) {
@@ -287,9 +287,9 @@ class Voice {
           originalResolution.aspectRatio = 0;
           if (this.getClient().configured()) {
             // TODO: Use new user limits if the user is new - I don't think there's a way to do that now?
-            const limit =
-              this.getClient().configuration?.features.limits.default
-                .video_resolution;
+            const limit = this.getClient().configuration?.features.limits
+              .default
+              .video_resolution;
             if (limit) {
               originalResolution.width = limit[0];
               originalResolution.height = limit[1];
@@ -298,8 +298,8 @@ class Voice {
                 originalResolution.height !== 0 &&
                 originalResolution.width !== 0
               ) {
-                originalResolution.aspectRatio =
-                  originalResolution.width / originalResolution.height;
+                originalResolution.aspectRatio = originalResolution.width /
+                  originalResolution.height;
               }
             }
           }
@@ -353,10 +353,9 @@ class Voice {
         const localTrack = await room.localParticipant.setScreenShareEnabled(
           true,
           {
-            resolution:
-              this.getEnabledScreenShareQualities()[
-                this.#settings.screenShareQuality || "low"
-              ]?.resolution,
+            resolution: this.getEnabledScreenShareQualities()[
+              this.#settings.screenShareQuality || "low"
+            ]?.resolution,
             // TODO: Change this to true when enabling screen share audio.
             audio: false,
           },
@@ -371,14 +370,12 @@ class Voice {
             if (localTrack.videoTrack) {
               await localTrack.videoTrack.mediaStreamTrack.applyConstraints({
                 frameRate: { max: quality.resolution.frameRate },
-                width:
-                  quality.resolution.width === 0
-                    ? undefined
-                    : { max: quality.resolution.width },
-                height:
-                  quality.resolution.width === 0
-                    ? undefined
-                    : { max: quality.resolution.height },
+                width: quality.resolution.width === 0
+                  ? undefined
+                  : { max: quality.resolution.width },
+                height: quality.resolution.width === 0
+                  ? undefined
+                  : { max: quality.resolution.height },
               });
               localTrack.videoTrack.mediaStreamTrack.contentHint =
                 quality.contentHint;
@@ -466,8 +463,9 @@ class Voice {
   }
 
   private onErr(e: unknown) {
-    if ((e as Error).name !== "NotAllowedError")
+    if ((e as Error).name !== "NotAllowedError") {
       this.openModal({ type: "error2", error: e });
+    }
   }
 }
 

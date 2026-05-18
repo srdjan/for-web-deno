@@ -23,7 +23,7 @@ import FlowResend from "@revolt/auth/src/flows/FlowResend";
 import FlowReset from "@revolt/auth/src/flows/FlowReset";
 import FlowVerify from "@revolt/auth/src/flows/FlowVerify";
 import { ClientContext, useClient } from "@revolt/client";
-import { I18nProvider } from "@revolt/i18n";
+import "@revolt/i18n";
 import { KeybindContext } from "@revolt/keybinds";
 import { ModalContext, ModalRenderer, useModals } from "@revolt/modal";
 import { VoiceContext } from "@revolt/rtc";
@@ -130,17 +130,15 @@ function MountContext(props: { children?: JSX.Element }) {
     <KeybindContext>
       <ModalContext>
         <ClientContext state={state}>
-          <I18nProvider>
-            <VoiceContext>
-              <QueryClientProvider client={client}>
-                <SnackbarProvider controller={snackbarController}>
-                  {props.children}
-                  <ModalRenderer />
-                  <FloatingManager />
-                </SnackbarProvider>
-              </QueryClientProvider>
-            </VoiceContext>
-          </I18nProvider>
+          <VoiceContext>
+            <QueryClientProvider client={client}>
+              <SnackbarProvider controller={snackbarController}>
+                {props.children}
+                <ModalRenderer />
+                <FloatingManager />
+              </SnackbarProvider>
+            </QueryClientProvider>
+          </VoiceContext>
           <SyncWorker />
         </ClientContext>
       </ModalContext>

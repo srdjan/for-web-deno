@@ -2,9 +2,9 @@ import { useFloating } from "solid-floating-ui";
 import {
   Component,
   ComponentProps,
+  createSignal,
   JSX,
   Show,
-  createSignal,
   splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
@@ -13,7 +13,7 @@ import { Motion, Presence } from "solid-motionone";
 import { autoUpdate, offset, shift } from "@floating-ui/dom";
 import { styled } from "styled-system/jsx";
 
-import { Text, iconSize, symbolSize } from "@revolt/ui";
+import { iconSize, symbolSize, Text } from "@revolt/ui";
 
 import MdChevronRight from "@material-design-icons/svg/outlined/chevron_right.svg?component-solid";
 
@@ -150,13 +150,15 @@ export function ContextMenuButton(props: ButtonProps) {
 }
 
 export function ContextMenuSubMenu(
-  props: Omit<
-    ButtonProps,
-    "ref" | "onClick" | "onMouseEnter" | "onMouseLeave"
-  > & {
-    buttonContent: JSX.Element;
-    onClick?: () => void;
-  },
+  props:
+    & Omit<
+      ButtonProps,
+      "ref" | "onClick" | "onMouseEnter" | "onMouseLeave"
+    >
+    & {
+      buttonContent: JSX.Element;
+      onClick?: () => void;
+    },
 ) {
   const [anchor, setAnchor] = createSignal<HTMLDivElement>();
   const [ref, setRef] = createSignal<HTMLDivElement>();
@@ -216,8 +218,7 @@ export function ContextMenuSubMenu(
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, easing: [0.87, 0, 0.13, 1] }}
               onMouseLeave={() =>
-                setShow((show) => (show === true ? false : show))
-              }
+                setShow((show) => (show === true ? false : show))}
               // stop submenu from closing context menu
               onMouseDown={(e) => e.stopImmediatePropagation()}
             >

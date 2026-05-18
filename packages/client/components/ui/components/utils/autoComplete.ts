@@ -47,7 +47,7 @@ export function useSearchSpace(
   client: Accessor<Client>,
 ): Accessor<AutoCompleteSearchSpace> {
   const memoised = createMemo(() =>
-    generateSearchSpaceFrom(object(), client()),
+    generateSearchSpaceFrom(object(), client())
   );
 
   return memoised;

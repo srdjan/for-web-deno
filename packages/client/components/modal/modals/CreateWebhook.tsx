@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -13,7 +11,6 @@ import { Modals } from "../types";
 export function CreateWebhookModal(
   props: DialogProps & Modals & { type: "create_webhook" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   const group = createFormGroup({
@@ -40,11 +37,11 @@ export function CreateWebhookModal(
       minWidth={420}
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Create a webhook</Trans>}
+      title={<>Create a webhook</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Create</Trans>,
+          text: <>Create</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -61,7 +58,7 @@ export function CreateWebhookModal(
           counter
           name="name"
           control={group.controls.name}
-          label={t`Webhook Name`}
+          label={"Webhook Name"}
         />
       </form>
     </Dialog>

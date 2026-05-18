@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import {
   Avatar,
   Column,
@@ -22,7 +20,6 @@ import { Modals } from "../types";
 export function BanMemberModal(
   props: DialogProps & Modals & { type: "ban_member" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   const group = createFormGroup({
@@ -50,11 +47,11 @@ export function BanMemberModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Ban Member</Trans>}
+      title={<>Ban Member</>}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Ban</Trans>,
+          text: <>Ban</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -68,44 +65,43 @@ export function BanMemberModal(
         <Column align>
           <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
           <Text>
-            <Trans>You are about to ban {props.member.user?.username}</Trans>
+            <>You are about to ban {props.member.user?.username}</>
           </Text>
           <Form2.TextField
             maxlength={1024}
             counter
             name="reason"
             control={group.controls.reason}
-            label={t`Reason`}
-            placeholder={t`User broke a certain rule…`}
+            label={"Reason"}
+            placeholder={"User broke a certain rule…"}
           />
           <FloatingSelect
-            label={t`Delete Message History`}
+            label={"Delete Message History"}
             value={group.controls.deleteMessageSeconds.value}
             onChange={(
               e: Event & { currentTarget: HTMLElement; target: Element },
             ) =>
               group.controls.deleteMessageSeconds.setValue(
                 e.currentTarget.getAttribute("value") || "0",
-              )
-            }
+              )}
           >
             <MenuItem value="0">
-              <Trans>Don't delete messages</Trans>
+              <>Don't delete messages</>
             </MenuItem>
             <MenuItem value="3600">
-              <Trans>1 hour</Trans>
+              <>1 hour</>
             </MenuItem>
             <MenuItem value="21600">
-              <Trans>6 hours</Trans>
+              <>6 hours</>
             </MenuItem>
             <MenuItem value="86400">
-              <Trans>1 day</Trans>
+              <>1 day</>
             </MenuItem>
             <MenuItem value="259200">
-              <Trans>3 days</Trans>
+              <>3 days</>
             </MenuItem>
             <MenuItem value="604800">
-              <Trans>7 days</Trans>
+              <>7 days</>
             </MenuItem>
           </FloatingSelect>
         </Column>

@@ -1,6 +1,5 @@
 import { For, Match, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import type { Channel } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -37,19 +36,14 @@ export function DraftMessage(props: Props) {
 
   return (
     <MessageContainer
-      tail={
-        props.tail && (!props.draft.replies || props.draft.replies.length === 0)
-      }
+      tail={props.tail &&
+        (!props.draft.replies || props.draft.replies.length === 0)}
       avatar={<Avatar src={userInfo().avatar} size={36} />}
-      timestamp={
-        props.draft.status === "sending" ? (
-          <Trans>Sending...</Trans>
-        ) : props.draft.status === "failed" ? (
-          <Trans>Failed to send</Trans>
-        ) : (
-          <Trans>Unsent message</Trans>
-        )
-      }
+      timestamp={props.draft.status === "sending"
+        ? <>Sending...</>
+        : props.draft.status === "failed"
+        ? <>Failed to send</>
+        : <>Unsent message</>}
       sendStatus={props.draft.status === "sending" ? "sending" : "failed"}
       username={<Username username={userInfo().username} />}
       header={

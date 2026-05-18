@@ -1,7 +1,5 @@
 import { BiSolidCloud } from "solid-icons/bi";
-import { For, Match, Show, Switch, createMemo, onMount } from "solid-js";
-
-import { Trans } from "@lingui-solid/solid/macro";
+import { createMemo, For, Match, onMount, Show, Switch } from "solid-js";
 
 import { useClient } from "@revolt/client";
 import { useModals } from "@revolt/modal";
@@ -21,7 +19,7 @@ export function WebhooksList(props: ChannelSettingsProps) {
   const webhooks = createMemo(() =>
     client().channelWebhooks.filter(
       (webhook) => webhook.channelId === props.channel.id,
-    ),
+    )
   );
 
   onMount(() => {
@@ -42,10 +40,9 @@ export function WebhooksList(props: ChannelSettingsProps) {
             callback(webhookId) {
               navigate(`webhooks/${webhookId}`);
             },
-          })
-        }
+          })}
       >
-        <Trans>Create Webhook</Trans>
+        <>Create Webhook</>
       </CategoryButton>
 
       <Show when={!webhooks() || webhooks()!.length !== 0}>

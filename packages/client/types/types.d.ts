@@ -18,52 +18,54 @@ declare module "solid-js" {
       scrollable:
         | true
         | {
-            /**
-             * Colour customisation
-             */
-            palette?: "default" | "settings";
+          /**
+           * Colour customisation
+           */
+          palette?: "default" | "settings";
 
-            /**
-             * Scroll direction
-             */
-            direction?: "x" | "y";
+          /**
+           * Scroll direction
+           */
+          direction?: "x" | "y";
 
-            /**
-             * Offset to apply to top of scroll container
-             */
-            offsetTop?: number;
+          /**
+           * Offset to apply to top of scroll container
+           */
+          offsetTop?: number;
 
-            /**
-             * Whether to only show scrollbar on hover
-             */
-            showOnHover?: boolean;
+          /**
+           * Whether to only show scrollbar on hover
+           */
+          showOnHover?: boolean;
 
-            /**
-             * Pass-through class names
-             */
-            class?: string;
-          };
+          /**
+           * Pass-through class names
+           */
+          class?: string;
+        };
       invisibleScrollable:
         | true
         | {
-            /**
-             * Scroll direction
-             */
-            direction?: "x" | "y";
-
-            /**
-             * Pass-through class names
-             */
-            class?: string;
-          };
-      floating: {
-        tooltip?: {
           /**
-           * Where the tooltip should be placed
+           * Scroll direction
            */
-          placement: Placement;
-        } & (
-          | {
+          direction?: "x" | "y";
+
+          /**
+           * Pass-through class names
+           */
+          class?: string;
+        };
+      floating: {
+        tooltip?:
+          & {
+            /**
+             * Where the tooltip should be placed
+             */
+            placement: Placement;
+          }
+          & (
+            | {
               /**
                * Tooltip content
                */
@@ -74,7 +76,7 @@ declare module "solid-js" {
                */
               aria: string;
             }
-          | {
+            | {
               /**
                * Tooltip content
                */
@@ -85,7 +87,7 @@ declare module "solid-js" {
                */
               aria?: undefined;
             }
-        );
+          );
         userCard?: {
           /**
            * User to display
@@ -109,17 +111,35 @@ declare module "solid-js" {
       autoComplete:
         | true
         | {
-            client?: Client;
-            onKeyDown?: (
-              event: KeyboardEvent & { currentTarget: HTMLTextAreaElement },
-            ) => void;
-            searchSpace?: {
-              users?: User[];
-              members?: ServerMember[];
-              channels?: Channel[];
-              roles?: ServerRole[];
-            };
+          client?: Client;
+          onKeyDown?: (
+            event: KeyboardEvent & { currentTarget: HTMLTextAreaElement },
+          ) => void;
+          searchSpace?: {
+            users?: User[];
+            members?: ServerMember[];
+            channels?: Channel[];
+            roles?: ServerRole[];
           };
+        };
     }
   }
 }
+
+declare module "*.svg?component-solid" {
+  import type { Component, JSX } from "solid-js";
+  const c: Component<JSX.SvgSVGAttributes<SVGSVGElement>>;
+  export default c;
+}
+
+declare module "*.svg" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.png" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.css";

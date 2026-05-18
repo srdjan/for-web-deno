@@ -1,9 +1,9 @@
 import {
+  createMemo,
+  createSignal,
   Match,
   Show,
   Switch,
-  createMemo,
-  createSignal,
   useContext,
 } from "solid-js";
 
@@ -22,46 +22,46 @@ import { Row } from "@revolt/ui/components/layout";
 import emojiMapping from "../../../../../emojiMapping.json";
 
 import {
-  CompositionMediaPickerContext,
   compositionContent,
+  CompositionMediaPickerContext,
 } from "./CompositionMediaPicker";
 
 type Item =
   | {
-      /**
-       * Server header
-       */
-      t: 0;
-      server: Server;
-    }
+    /**
+     * Server header
+     */
+    t: 0;
+    server: Server;
+  }
   | {
-      /**
-       * Spacing element
-       */
-      t: 1;
-    }
+    /**
+     * Spacing element
+     */
+    t: 1;
+  }
   | {
-      /**
-       * Custom emoji
-       */
-      t: 2;
-      emoji: Emoji;
-    }
+    /**
+     * Custom emoji
+     */
+    t: 2;
+    emoji: Emoji;
+  }
   | {
-      /**
-       * Title header
-       */
-      t: 3;
-      title: string;
-    }
+    /**
+     * Title header
+     */
+    t: 3;
+    title: string;
+  }
   | {
-      /**
-       * Unicode emoji
-       */
-      t: 4;
-      name: string;
-      text: string;
-    };
+    /**
+     * Unicode emoji
+     */
+    t: 4;
+    name: string;
+    text: string;
+  };
 
 const COLUMNS = 10;
 
@@ -84,7 +84,7 @@ export function EmojiPicker() {
           .flatMap((server) =>
             server.emojis
               .filter((emoji) => emoji.name.toLowerCase().includes(filterText))
-              .map((emoji) => ({ t: 2, emoji })),
+              .map((emoji) => ({ t: 2, emoji }))
           ),
         ...Object.entries(emojiMapping)
           .filter(([name]) => name.toLowerCase().includes(filterText))
@@ -179,8 +179,7 @@ export function EmojiPicker() {
             crossAxisCount={(measurements) =>
               Math.floor(
                 measurements.container.cross / measurements.itemSize.cross,
-              )
-            }
+              )}
           >
             {EmojiItem}
           </VirtualContainer>
@@ -251,7 +250,11 @@ const EmojiItem = (props: { style: unknown; tabIndex: number; item: Item }) => {
 
         if (props.item.t === 4) {
           onTextReplacement(
-            `${UNICODE_EMOJI_PACK_PUA[state.settings.getValue("appearance:unicode_emoji")!] ?? ""}${props.item.text}`,
+            `${
+              UNICODE_EMOJI_PACK_PUA[
+                state.settings.getValue("appearance:unicode_emoji")!
+              ] ?? ""
+            }${props.item.text}`,
           );
         }
       }}

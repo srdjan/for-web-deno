@@ -1,12 +1,12 @@
 import {
+  batch,
+  createContext,
   For,
   JSXElement,
   Show,
-  batch,
-  createContext,
   useContext,
 } from "solid-js";
-import { SetStoreFunction, createStore } from "solid-js/store";
+import { createStore, SetStoreFunction } from "solid-js/store";
 
 import type { MFA, MFATicket } from "stoat.js";
 
@@ -155,7 +155,7 @@ export class ModalControllerExtended extends ModalController {
         state: "known",
         mfa,
         callback,
-      }),
+      })
     );
   }
 
@@ -170,7 +170,7 @@ export class ModalControllerExtended extends ModalController {
         identifier,
         secret,
         callback,
-      }),
+      })
     );
   }
 

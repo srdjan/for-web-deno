@@ -28,12 +28,10 @@ export function UserProfileModal(
           width={3}
           user={props.user}
           bannerUrl={query.data?.animatedBannerURL}
-          onClick={
-            query.data?.banner
-              ? () =>
-                  openModal({ type: "image_viewer", file: query.data!.banner! })
-              : undefined
-          }
+          onClick={query.data?.banner
+            ? () =>
+              openModal({ type: "image_viewer", file: query.data!.banner! })
+            : undefined}
           onClickAvatar={(e) => {
             e.stopPropagation();
 

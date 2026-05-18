@@ -88,9 +88,9 @@ export function TextField(props: Props) {
   return (
     <mdui-text-field
       {...props}
-      // @codegen directives props=props include=autoComplete
     />
-  );
+  ) // @codegen directives props=props include=autoComplete
+  ;
 }
 
 function Select(

@@ -19,13 +19,14 @@ export function UserSummary(props: {
   const bannerStyle = () =>
     props.bannerUrl
       ? {
-          "background-image": `linear-gradient(color-mix(in srgb, var(--md-sys-color-surface-container-low) 70%, transparent), color-mix(in srgb, var(--md-sys-color-surface-container-low) 70%, transparent)), url("${props.bannerUrl}")`,
-          color: "black",
-        }
+        "background-image":
+          `linear-gradient(color-mix(in srgb, var(--md-sys-color-surface-container-low) 70%, transparent), color-mix(in srgb, var(--md-sys-color-surface-container-low) 70%, transparent)), url("${props.bannerUrl}")`,
+        color: "black",
+      }
       : {
-          background: `var(--md-sys-color-primary-container)`,
-          color: "var(--md-sys-color-on-primary)",
-        };
+        background: `var(--md-sys-color-primary-container)`,
+        color: "var(--md-sys-color-on-primary)",
+      };
 
   return (
     <CategoryButton.Group>
@@ -47,11 +48,13 @@ export function UserSummary(props: {
         <Show when={props.showBadges}>
           <BottomBar>
             <DummyPadding />
-            {/* <ProfileBadges>
+            {
+              /* <ProfileBadges>
               <MdDraw {...iconSize(20)} />
               <MdDraw {...iconSize(20)} />
               <MdDraw {...iconSize(20)} />
-            </ProfileBadges> */}
+            </ProfileBadges> */
+            }
             <ProfileBadges>
               <span
                 use:floating={{

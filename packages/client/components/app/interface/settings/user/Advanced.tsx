@@ -22,16 +22,17 @@ export default function AdvancedSettings() {
             state.settings.setValue(
               "appearance:compact_mode",
               e.currentTarget.checked,
-            )
-          }
+            )}
         >
           Compact mode
         </Checkbox>
         <Checkbox
           checked={state.settings.getValue("advanced:copy_id")}
           onChange={(e) =>
-            state.settings.setValue("advanced:copy_id", e.currentTarget.checked)
-          }
+            state.settings.setValue(
+              "advanced:copy_id",
+              e.currentTarget.checked,
+            )}
         >
           Show 'copy ID' in context menus
         </Checkbox>
@@ -41,8 +42,7 @@ export default function AdvancedSettings() {
             state.settings.setValue(
               "advanced:admin_panel",
               e.currentTarget.checked,
-            )
-          }
+            )}
         >
           Show admin panel shortcuts in context menus
         </Checkbox>
@@ -58,8 +58,7 @@ export default function AdvancedSettings() {
                     state.experiments.setEnabled(
                       key,
                       event.currentTarget.checked,
-                    )
-                  }
+                    )}
                 />
               }
               description={EXPERIMENTS[key].description}

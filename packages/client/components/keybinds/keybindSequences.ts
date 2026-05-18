@@ -24,16 +24,16 @@ export const DEFAULT_SEQUENCES: Record<KeybindAction, (string | RegExp)[]> = {
  */
 export const DEFAULT_MAC_SEQUENCES: Record<KeybindAction, (string | RegExp)[]> =
   {
-    [KeybindAction.NAVIGATION_CHANNEL_UP]: ["Alt" /* Command */, "ArrowUp"],
-    [KeybindAction.NAVIGATION_CHANNEL_DOWN]: ["Alt" /* Command */, "ArrowDown"],
+    [KeybindAction.NAVIGATION_CHANNEL_UP]: ["Alt", /* Command */ "ArrowUp"],
+    [KeybindAction.NAVIGATION_CHANNEL_DOWN]: ["Alt", /* Command */ "ArrowDown"],
     [KeybindAction.NAVIGATION_SERVER_UP]: [
       "Control",
-      "Alt" /* Command */,
+      "Alt", /* Command */
       "ArrowUp",
     ],
     [KeybindAction.NAVIGATION_SERVER_DOWN]: [
       "Control",
-      "Alt" /* Command */,
+      "Alt", /* Command */
       "ArrowDown",
     ],
     [KeybindAction.CHAT_JUMP_END]: ["Escape"],

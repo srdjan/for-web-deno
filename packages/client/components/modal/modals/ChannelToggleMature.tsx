@@ -1,6 +1,5 @@
 import { Match, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
 import { Dialog, DialogProps } from "@revolt/ui";
@@ -23,19 +22,19 @@ export function ChannelToggleMatureModal(
       show={props.show}
       onClose={props.onClose}
       title={
-        <Switch fallback={<Trans>Mark this channel as mature?</Trans>}>
+        <Switch fallback={<>Mark this channel as mature?</>}>
           <Match when={props.channel.mature}>
-            <Trans>Unmark this channel as mature?</Trans>
+            <>Unmark this channel as mature?</>
           </Match>
         </Switch>
       }
       actions={[
-        { text: <Trans>Keep as is</Trans> },
+        { text: <>Keep as is</> },
         {
           text: (
-            <Switch fallback={<Trans>Mark as mature</Trans>}>
+            <Switch fallback={<>Mark as mature</>}>
               <Match when={props.channel.mature}>
-                <Trans>Unmark as mature</Trans>
+                <>Unmark as mature</>
               </Match>
             </Switch>
           ),
@@ -46,18 +45,18 @@ export function ChannelToggleMatureModal(
     >
       <Switch
         fallback={
-          <Trans>
+          <>
             Users will be asked to confirm their age before joining this
             channel.
-          </Trans>
+          </>
         }
       >
         <Match when={props.channel.mature}>
-          <Trans>
+          <>
             Users will no longer be asked to confirm their age before joining
             this channel.
             <wbr /> Please ensure the content is appropriate for all ages.
-          </Trans>
+          </>
         </Match>
       </Switch>
     </Dialog>

@@ -4,7 +4,8 @@ WIP: currently undergoing some work on this...
 
 ## Colour
 
-The following Material colour roles are accessible through the CSS variables `var(--md-sys-color-*)`:
+The following Material colour roles are accessible through the CSS variables
+`var(--md-sys-color-*)`:
 
 ![M3 Colour Roles](./material-colour-roles.png)
 
@@ -12,9 +13,12 @@ TODO: extension with online,idle,focus,busy,invisible
 
 ## Roundness
 
-Border radius values are provided as `var(--borderRadius-none|xs|sm|md|lg|li|xl|xli|xxl|full|circle)`, these correspond to the corner radius scale in Material 3 expressive design.
+Border radius values are provided as
+`var(--borderRadius-none|xs|sm|md|lg|li|xl|xli|xxl|full|circle)`, these
+correspond to the corner radius scale in Material 3 expressive design.
 
-Learn more here about how to apply the scale: https://m3.material.io/styles/shape/corner-radius-scale
+Learn more here about how to apply the scale:
+https://m3.material.io/styles/shape/corner-radius-scale
 
 ## Gaps
 

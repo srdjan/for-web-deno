@@ -6,7 +6,8 @@ The conversations sidebar shows a short navigation menu to:
 - Friends
 - Saved Notes
 
-With a list of direct and group conversations below (descending order by last message ID with a fallback to channel ID).
+With a list of direct and group conversations below (descending order by last
+message ID with a fallback to channel ID).
 
 <img src="./conversations.webp" width="200px" style="margin:auto;display:block" />
 

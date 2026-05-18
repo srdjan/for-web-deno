@@ -1,19 +1,18 @@
 import { BiRegularCheckCircle, BiSolidCheckCircle } from "solid-icons/bi";
 import {
   Accessor,
+  createMemo,
   JSX,
   Match,
   Setter,
   Show,
   Switch,
-  createMemo,
 } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import type { API, Channel, Server, ServerFlags } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
-import { KeybindAction, createKeybind } from "@revolt/keybinds";
+import { createKeybind, KeybindAction } from "@revolt/keybinds";
 import { TextWithEmoji } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -24,12 +23,12 @@ import {
   Draggable,
   Header,
   IconButton,
+  iconSize,
   MenuButton,
   OverflowingText,
   Row,
-  Tooltip,
-  iconSize,
   symbolSize,
+  Tooltip,
   typography,
 } from "@revolt/ui";
 import { VoiceChannelPreview } from "@revolt/ui/components/features/voice/VoiceChannelPreview";
@@ -76,15 +75,15 @@ type CategoryData = Omit<API.Category, "channels"> & { channels: Channel[] };
 
 type OrderingEvent =
   | {
-      type: "categories";
-      ids: string[];
-    }
+    type: "categories";
+    ids: string[];
+  }
   | {
-      type: "category";
-      id: string;
-      channelIds: string[];
-      moved: boolean;
-    };
+    type: "category";
+    id: string;
+    channelIds: string[];
+    moved: boolean;
+  };
 
 /**
  * Display server information and channels
@@ -298,19 +297,15 @@ const ServerName = styled("a", {
  * Server badge
  */
 function ServerBadge(props: { flags: ServerFlags }) {
-  const { t } = useLingui();
-
   return (
     <Show when={props.flags}>
       <Tooltip
-        content={props.flags === 1 ? t`Official Server` : t`Verified`}
+        content={props.flags === 1 ? "Official Server" : "Verified"}
         placement="top"
       >
-        {props.flags === 1 ? (
-          <BiSolidCheckCircle size={12} />
-        ) : (
-          <BiRegularCheckCircle size={12} />
-        )}
+        {props.flags === 1
+          ? <BiSolidCheckCircle size={12} />
+          : <BiRegularCheckCircle size={12} />}
       </Tooltip>
     </Show>
   );
@@ -320,13 +315,16 @@ function ServerBadge(props: { flags: ServerFlags }) {
  * Single category entry
  */
 function Category(
-  props: {
-    server: Server;
-    category: CategoryData;
-    channelId: string | undefined;
-    noOrdering: Accessor<boolean>;
-    handleOrdering: (event: OrderingEvent) => void;
-  } & Pick<Props, "menuGenerator"> & {
+  props:
+    & {
+      server: Server;
+      category: CategoryData;
+      channelId: string | undefined;
+      noOrdering: Accessor<boolean>;
+      handleOrdering: (event: OrderingEvent) => void;
+    }
+    & Pick<Props, "menuGenerator">
+    & {
       dragDisabled: Accessor<boolean>;
       setDragDisabled: Setter<boolean>;
     },
@@ -341,7 +339,7 @@ function Category(
         isOpen() ||
         channel.unread ||
         channel.id === props.channelId,
-    ),
+    )
   );
 
   return (
@@ -454,11 +452,11 @@ function Entry(
   const canEditChannel = createMemo(() =>
     (["ManageChannel", "ManagePermissions", "ManageWebhooks"] as const).some(
       (perm) => props.channel.server?.havePermission(perm),
-    ),
+    )
   );
 
   const canInvite = createMemo(() =>
-    props.channel.server?.havePermission("InviteOthers"),
+    props.channel.server?.havePermission("InviteOthers")
   );
 
   const alertState = createMemo(
@@ -474,12 +472,12 @@ function Entry(
     props.active
       ? "selected"
       : inCall()
-        ? "active"
-        : state.notifications.isChannelMuted(props.channel)
-          ? "muted"
-          : props.channel.unread
-            ? "active"
-            : "normal",
+      ? "active"
+      : state.notifications.isChannelMuted(props.channel)
+      ? "muted"
+      : props.channel.unread
+      ? "active"
+      : "normal"
   );
 
   return (

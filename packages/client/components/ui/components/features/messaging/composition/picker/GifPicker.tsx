@@ -1,14 +1,13 @@
 import {
-  Match,
-  Suspense,
-  Switch,
   createContext,
   createMemo,
   createSignal,
+  Match,
+  Suspense,
+  Switch,
   useContext,
 } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { useQuery } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
@@ -78,19 +77,19 @@ const Stack = styled("div", {
 
 type CategoryItem =
   | {
-      /**
-       * Category entry
-       */
-      t: 0;
-      category: GifCategory;
-    }
+    /**
+     * Category entry
+     */
+    t: 0;
+    category: GifCategory;
+  }
   | {
-      /**
-       * Trending entry
-       */
-      t: 1;
-      gif: GifResult | null;
-    };
+    /**
+     * Trending entry
+     */
+    t: 1;
+    gif: GifResult | null;
+  };
 
 function Categories() {
   let targetElement!: HTMLDivElement;
@@ -148,8 +147,9 @@ function Categories() {
         scrollTarget={targetElement}
         itemSize={{ height: 120, width: 200 }}
         crossAxisCount={(measurements) =>
-          Math.floor(measurements.container.cross / measurements.itemSize.cross)
-        }
+          Math.floor(
+            measurements.container.cross / measurements.itemSize.cross,
+          )}
       >
         {CategoryItem}
       </VirtualContainer>
@@ -168,20 +168,21 @@ const CategoryItem = (props: {
     <Category
       style={{
         ...(props.style as object),
-        "background-image": `linear-gradient(to right, #0006, #0006), url("${props.item.t === 0 ? props.item.category.image : props.item.gif?.url}")`,
+        "background-image": `linear-gradient(to right, #0006, #0006), url("${
+          props.item.t === 0 ? props.item.category.image : props.item.gif?.url
+        }")`,
       }}
       tabIndex={props.tabIndex}
       role="listitem"
       onClick={() =>
-        setFilter!(props.item.t === 0 ? props.item.category.title : "trending")
-      }
+        setFilter!(props.item.t === 0 ? props.item.category.title : "trending")}
       onMouseDown={(e) => {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
       }}
     >
-      <Switch fallback={<Trans>Trending GIFs</Trans>}>
+      <Switch fallback={<>Trending GIFs</>}>
         <Match when={props.item.t === 0}>
           {(props.item as CategoryItem & { t: 0 }).category.title}
         </Match>
@@ -245,8 +246,9 @@ function GifSearch(props: { query: string }) {
         scrollTarget={targetElement}
         itemSize={{ height: 120, width: 200 }}
         crossAxisCount={(measurements) =>
-          Math.floor(measurements.container.cross / measurements.itemSize.cross)
-        }
+          Math.floor(
+            measurements.container.cross / measurements.itemSize.cross,
+          )}
       >
         {GifItem}
       </VirtualContainer>

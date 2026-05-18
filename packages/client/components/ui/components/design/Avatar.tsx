@@ -129,11 +129,9 @@ export function Avatar(props: Props) {
       onClick={props.onClick}
     >
       <g
-        mask={
-          props.holepunch && props.holepunch !== "none"
-            ? `url(#holepunch-${props.holepunch})`
-            : undefined
-        }
+        mask={props.holepunch && props.holepunch !== "none"
+          ? `url(#holepunch-${props.holepunch})`
+          : undefined}
       >
         <foreignObject
           x="0"
@@ -151,11 +149,11 @@ export function Avatar(props: Props) {
               keyed
               fallback={
                 <FallbackBase contrast={props.primaryContrast}>
-                  {typeof props.fallback === "string" ? (
-                    <Initials input={props.fallback} maxLength={2} />
-                  ) : (
-                    props.fallback
-                  )}
+                  {typeof props.fallback === "string"
+                    ? <Initials input={props.fallback} maxLength={2} />
+                    : (
+                      props.fallback
+                    )}
                 </FallbackBase>
               }
             >

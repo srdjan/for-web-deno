@@ -1,7 +1,7 @@
 import {
-  type JSX,
   createContext,
   createEffect,
+  type JSX,
   on,
   onCleanup,
   onMount,

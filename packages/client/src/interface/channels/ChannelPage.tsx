@@ -1,4 +1,4 @@
-import { Component, Match, Switch, createMemo } from "solid-js";
+import { Component, createMemo, Match, Switch } from "solid-js";
 
 import { Channel } from "stoat.js";
 import { styled } from "styled-system/jsx";
@@ -57,11 +57,13 @@ export const ChannelPage: Component = () => {
             <TextChannel channel={channel()} />
           </AgeGate>
         </Match>
-        {/* <Match when={channel()!.type === "VoiceChannel"}>
+        {
+          /* <Match when={channel()!.type === "VoiceChannel"}>
             <Header placement="primary">
               <ChannelHeader channel={channel()} />
             </Header>
-          </Match> */}
+          </Match> */
+        }
       </Switch>
     </Base>
   );

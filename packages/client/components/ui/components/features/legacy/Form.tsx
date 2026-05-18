@@ -1,16 +1,16 @@
 /* eslint-disable solid/reactivity */
 import { ComponentProps, For, JSX, Match, Show, Switch } from "solid-js";
-import { SetStoreFunction, createStore } from "solid-js/store";
+import { createStore, SetStoreFunction } from "solid-js/store";
 
 import { Button } from "../../design";
 import { Column } from "../../layout";
 
 import {
+  emptyValue,
   InputElement,
   Type,
   TypeProps,
   Value,
-  emptyValue,
 } from "./InputElement";
 
 /**
@@ -100,9 +100,10 @@ export function getInitialValues<T extends FormTemplate>(
   const values: Partial<MapFormToValues<T>> = {};
 
   Object.keys(schema).forEach(
-    (key) =>
-      (values[key as keyof typeof values] =
-        defaults?.[key] ?? emptyValue(schema[key])),
+    (
+      key,
+    ) => (values[key as keyof typeof values] = defaults?.[key] ??
+      emptyValue(schema[key])),
   );
 
   return values as MapFormToValues<T>;
@@ -144,8 +145,7 @@ export function Form<T extends FormTemplate>(props: Props<T>) {
                   type={props.schema[key]}
                   disabled={props.disabled}
                   value={() =>
-                    store[key] as Value<(typeof props.schema)[typeof key]>
-                  }
+                    store[key] as Value<(typeof props.schema)[typeof key]>}
                   onChange={(value) => {
                     setStore(key as never, value as never);
                     props.onChange?.(store, key);

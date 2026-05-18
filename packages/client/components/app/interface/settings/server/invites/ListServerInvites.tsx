@@ -1,6 +1,5 @@
 import { For, Match, Switch } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { useQuery, useQueryClient } from "@tanstack/solid-query";
 import { Server, ServerInvite } from "stoat.js";
 
@@ -21,7 +20,6 @@ import MdDelete from "@material-design-icons/svg/outlined/delete.svg?component-s
  * List and invalidate server invites
  */
 export function ListServerInvites(props: { server: Server }) {
-  const { t } = useLingui();
   const client = useQueryClient();
   const { showError, openModal } = useModals();
   const query = useQuery(() => ({
@@ -45,8 +43,8 @@ export function ListServerInvites(props: { server: Server }) {
   }
 
   async function createInvite() {
-    const defaultChannel =
-      props.server.defaultChannel || props.server.channels[0] || null;
+    const defaultChannel = props.server.defaultChannel ||
+      props.server.channels[0] || null;
     if (defaultChannel) {
       openModal({
         type: "create_invite",
@@ -64,16 +62,16 @@ export function ListServerInvites(props: { server: Server }) {
         use:floating={{
           tooltip: serverDoesntHaveChannels()
             ? {
-                content: t`Create a channel before inviting others!`,
-                placement: "bottom",
-              }
+              content: "Create a channel before inviting others!",
+              placement: "bottom",
+            }
             : undefined,
         }}
       >
-        <Trans>Create invite</Trans>
+        <>Create invite</>
       </Button>
       <DataTable
-        columns={[<Trans>Inviter</Trans>, <Trans>Invite Code</Trans>, <></>]}
+        columns={[<>Inviter</>, <>Invite Code</>, <></>]}
         itemCount={query.data?.length}
       >
         {(page, itemsPerPage) => (
@@ -116,7 +114,7 @@ export function ListServerInvites(props: { server: Server }) {
                         use:floating={{
                           tooltip: {
                             placement: "bottom",
-                            content: t`Delete Invite`,
+                            content: "Delete Invite",
                           },
                         }}
                         onPress={() => deleteInvite(item)}

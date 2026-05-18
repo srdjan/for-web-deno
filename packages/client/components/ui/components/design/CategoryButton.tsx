@@ -1,15 +1,15 @@
 import {
   ComponentProps,
-  For,
-  JSX,
-  Match,
-  Show,
-  Switch,
   createEffect,
   createMemo,
   createRenderEffect,
   createSignal,
+  For,
+  JSX,
+  Match,
+  Show,
   splitProps,
+  Switch,
 } from "solid-js";
 
 import { cva } from "styled-system/css";
@@ -20,7 +20,7 @@ import MdContentCopy from "@material-design-icons/svg/outlined/content_copy.svg?
 import MdKeyboardDown from "@material-design-icons/svg/outlined/keyboard_arrow_down.svg?component-solid";
 import MdOpenInNew from "@material-design-icons/svg/outlined/open_in_new.svg?component-solid";
 
-import { OverflowingText, iconSize } from "../utils";
+import { iconSize, OverflowingText } from "../utils";
 
 import { Radio2 } from "./Radio";
 import { Ripple } from "./Ripple";
@@ -274,15 +274,17 @@ CategoryButton.Group = styled("div", {
   },
 });
 
-type CollapseProps = Omit<
-  ComponentProps<typeof CategoryButton>,
-  "onClick" | "children"
-> & {
-  children?: JSX.Element;
-  title?: JSX.Element;
+type CollapseProps =
+  & Omit<
+    ComponentProps<typeof CategoryButton>,
+    "onClick" | "children"
+  >
+  & {
+    children?: JSX.Element;
+    title?: JSX.Element;
 
-  scrollable?: boolean;
-};
+    scrollable?: boolean;
+  };
 
 const MAX_HEIGHT = 340;
 
@@ -346,30 +348,33 @@ CategoryButton.Collapse = (props: CollapseProps) => {
   );
 };
 
-export type CategorySelectOption = Omit<
-  ComponentProps<typeof CategoryButton>,
-  "onClick" | "children"
-> &
-  (
+export type CategorySelectOption =
+  & Omit<
+    ComponentProps<typeof CategoryButton>,
+    "onClick" | "children"
+  >
+  & (
     | {
-        title: JSX.Element;
-        shortDesc?: JSX.Element;
-      }
+      title: JSX.Element;
+      shortDesc?: JSX.Element;
+    }
     | {
-        title?: JSX.Element;
-        shortDesc: JSX.Element;
-      }
+      title?: JSX.Element;
+      shortDesc: JSX.Element;
+    }
   );
 
-type SelectProps<T extends string> = Omit<
-  ComponentProps<typeof CategoryButton>,
-  "onClick" | "children" | "description"
-> & {
-  title?: JSX.Element;
-  options: { [k in T]: CategorySelectOption };
-  value?: T;
-  onUpdate: (v: T) => void;
-};
+type SelectProps<T extends string> =
+  & Omit<
+    ComponentProps<typeof CategoryButton>,
+    "onClick" | "children" | "description"
+  >
+  & {
+    title?: JSX.Element;
+    options: { [k in T]: CategorySelectOption };
+    value?: T;
+    onUpdate: (v: T) => void;
+  };
 
 /**
  * Select dropdown with options from a dictionary
@@ -392,20 +397,21 @@ CategoryButton.Select = <T extends string>(props: SelectProps<T>) => {
   //Update if props.value changes, but don't run onUpdate
   createRenderEffect(() => {
     //@ts-expect-error Type check breaks
-    setValue((lastVal = props.value ?? opts()[0]));
+    setValue(lastVal = props.value ?? opts()[0]);
   });
 
   //Send user input to onUpdate
   createEffect(() => {
     const val = value();
-    if (val !== lastVal) props.onUpdate((lastVal = val));
+    if (val !== lastVal) props.onUpdate(lastVal = val);
   });
 
   //Toggle the opened state and scroll to the beginning of contents
   const toggleOpened = () => {
     const open = !opened();
-    if (open && column && column.scrollHeight > MAX_HEIGHT)
+    if (open && column && column.scrollHeight > MAX_HEIGHT) {
       column.children[opts().indexOf(value())]?.scrollIntoView();
+    }
     setOpened(open);
   };
 
@@ -516,7 +522,6 @@ const Details = styled("div", {
     "& summary::marker, summary::-webkit-details-marker": {
       display: "none",
     },
-
     /* connect elements vertically */
     // "& > :not(summary) .CategoryButton": {
     //   /* and set child backgrounds */

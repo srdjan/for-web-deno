@@ -1,7 +1,6 @@
 import { BiRegularBlock } from "solid-icons/bi";
-import { Accessor, JSX, Match, Show, Switch, onMount } from "solid-js";
+import { Accessor, JSX, Match, onMount, Show, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { Row } from "@revolt/ui";
@@ -224,7 +223,7 @@ export function MessageBox(props: Props) {
    * Set initial draft selection
    */
   onMount(() =>
-    props.updateDraftSelection?.(props.content.length, props.content.length),
+    props.updateDraftSelection?.(props.content.length, props.content.length)
   );
 
   return (
@@ -258,9 +257,9 @@ export function MessageBox(props: Props) {
         >
           <Match when={!props.sendingAllowed}>
             <Blocked align>
-              <Trans>
+              <>
                 You don't have permission to send messages in this channel.
-              </Trans>
+              </>
             </Blocked>
           </Match>
         </Switch>

@@ -1,4 +1,3 @@
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { createFormControl, createFormGroup } from "solid-forms";
 
 import { useState } from "@revolt/state";
@@ -13,8 +12,6 @@ export function ScreenSharePickerModal(
   props: DialogProps & Modals & { type: "screen_share_picker" },
 ) {
   const { voice } = useState();
-  const { t } = useLingui();
-
   const group = createFormGroup({
     qualityName: createFormControl<ScreenShareQualityName>(
       voice.screenShareQuality || "low",
@@ -35,7 +32,7 @@ export function ScreenSharePickerModal(
   const sources = createMemo(() =>
     props.sources.map((source) => {
       return { item: source, value: source.idx };
-    }),
+    })
   );
 
   return (
@@ -46,11 +43,11 @@ export function ScreenSharePickerModal(
         props.onCancel();
         props.onClose();
       }}
-      title={t`Pick a Screen to Share`}
+      title={"Pick a Screen to Share"}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Go</Trans>,
+          text: <>Go</>,
           onClick: () => {
             onSubmit();
             return false;

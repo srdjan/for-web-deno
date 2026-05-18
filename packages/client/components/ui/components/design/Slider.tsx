@@ -1,20 +1,22 @@
-import { type JSX, createEffect, createSignal, on, splitProps } from "solid-js";
+import { createEffect, createSignal, type JSX, on, splitProps } from "solid-js";
 
 import "mdui/components/slider.js";
 
-type Props = Omit<
-  JSX.HTMLAttributes<HTMLInputElement>,
-  "onChange" | "onInput"
-> & {
-  min?: number;
-  max?: number;
-  step?: number;
-  value: number;
-  tickmarks?: boolean;
-  labelFormatter?: (value: number) => string;
-  onChange?: (event: { currentTarget: { value: number } }) => void;
-  onInput?: (event: { currentTarget: { value: number } }) => void;
-};
+type Props =
+  & Omit<
+    JSX.HTMLAttributes<HTMLInputElement>,
+    "onChange" | "onInput"
+  >
+  & {
+    min?: number;
+    max?: number;
+    step?: number;
+    value: number;
+    tickmarks?: boolean;
+    labelFormatter?: (value: number) => string;
+    onChange?: (event: { currentTarget: { value: number } }) => void;
+    onInput?: (event: { currentTarget: { value: number } }) => void;
+  };
 
 /**
  * Sliders let users make selections from a range of values

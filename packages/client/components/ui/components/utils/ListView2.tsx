@@ -81,8 +81,8 @@ export function ListView2(props: Props) {
       queueMicrotask(() => {
         const updatedRect = update.scrollAnchorId
           ? document
-              .getElementById(update.scrollAnchorId)
-              ?.getBoundingClientRect()
+            .getElementById(update.scrollAnchorId)
+            ?.getBoundingClientRect()
           : null;
 
         if (updatedRect) {

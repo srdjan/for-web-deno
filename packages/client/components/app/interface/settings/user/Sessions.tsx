@@ -7,15 +7,14 @@ import {
 import { FaBrandsLinux } from "solid-icons/fa";
 import {
   Accessor,
+  createMemo,
   For,
   Match,
+  onMount,
   Show,
   Switch,
-  createMemo,
-  onMount,
 } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { Session } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -25,8 +24,8 @@ import {
   CategoryButton,
   CircularProgress,
   Column,
-  Time,
   iconSize,
+  Time,
 } from "@revolt/ui";
 
 import MdLogout from "@material-design-icons/svg/outlined/logout.svg?component-solid";
@@ -44,7 +43,7 @@ export function Sessions() {
   const otherSessions = createMemo(() =>
     client()
       .sessions.filter((session) => !session.current)
-      .sort((a, b) => +b.createdAt - +a.createdAt),
+      .sort((a, b) => +b.createdAt - +a.createdAt)
   );
 
   return (
@@ -74,7 +73,7 @@ function ManageCurrentSession(props: { otherSessions: Accessor<Session[]> }) {
   return (
     <CategoryButton.Group>
       <CategoryButton.Collapse
-        title={<Trans>Current Session</Trans>}
+        title={<>Current Session</>}
         description={currentSession()?.name}
         icon={<SessionIcon session={currentSession()} />}
       >
@@ -86,13 +85,13 @@ function ManageCurrentSession(props: { otherSessions: Accessor<Session[]> }) {
             openModal({
               type: "rename_session",
               session: currentSession()!,
-            })
-          }
+            })}
         >
-          <Trans>Rename</Trans>
+          <>Rename</>
         </CategoryButton>
       </CategoryButton.Collapse>
-      {/* <CategoryButton
+      {
+        /* <CategoryButton
         action="chevron"
         icon={
           <MdAutoMode
@@ -103,7 +102,8 @@ function ManageCurrentSession(props: { otherSessions: Accessor<Session[]> }) {
         description={Keeps your last sessions active and automatically logs you out of other ones"}
       >
         Keep Last Active Sessions
-      </CategoryButton> */}
+      </CategoryButton> */
+      }
       <Show when={props.otherSessions().length}>
         <CategoryButton
           action="chevron"
@@ -111,14 +111,11 @@ function ManageCurrentSession(props: { otherSessions: Accessor<Session[]> }) {
             openModal({
               type: "sign_out_sessions",
               client: client(),
-            })
-          }
+            })}
           icon={<MdLogout {...iconSize(24)} fill="var(--md-sys-color-error)" />}
-          description={
-            <Trans>Logs you out of all sessions except this device.</Trans>
-          }
+          description={<>Logs you out of all sessions except this device.</>}
         >
-          <Trans>Log Out Other Sessions</Trans>
+          <>Log Out Other Sessions</>
         </CategoryButton>
       </Show>
     </CategoryButton.Group>
@@ -141,9 +138,9 @@ function ListOtherSessions(props: { otherSessions: Accessor<Session[]> }) {
                 icon={<SessionIcon session={session} />}
                 title={<Capitalise>{session.name}</Capitalise>}
                 description={
-                  <Trans>
+                  <>
                     Created <Time value={session.createdAt} format="relative" />
-                  </Trans>
+                  </>
                 }
               >
                 <CategoryButton
@@ -153,17 +150,16 @@ function ListOtherSessions(props: { otherSessions: Accessor<Session[]> }) {
                     openModal({
                       type: "rename_session",
                       session,
-                    })
-                  }
+                    })}
                 >
-                  <Trans>Rename</Trans>
+                  <>Rename</>
                 </CategoryButton>
                 <CategoryButton
                   icon="blank"
                   action="chevron"
                   onClick={() => session.delete()}
                 >
-                  <Trans>Log Out</Trans>
+                  <>Log Out</>
                 </CategoryButton>
               </CategoryButton.Collapse>
             )}

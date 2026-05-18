@@ -104,23 +104,26 @@ export function keybindFilter(
       currentlyBound[KeybindAction.CLOSE_FLOATING] ||
       currentlyBound[KeybindAction.CLOSE_MODAL] ||
       currentlyBound[KeybindAction.CHAT_CANCEL_EDITING]
-    )
+    ) {
       return false;
+    }
 
     // don't allow focusing if another input element is currently being typed into
     if (
       target instanceof HTMLInputElement ||
       target instanceof HTMLTextAreaElement ||
       target?.nodeName === "MDUI-TEXT-FIELD"
-    )
+    ) {
       return false;
+    }
 
     // don't allow focusing if modifier key is pressed... except for paste
     if (
       (activeKeys.has("Control") || activeKeys.has("Meta")) &&
       !(activeKeys.has("v") || activeKeys.has("a"))
-    )
+    ) {
       return false;
+    }
   }
 
   return true;

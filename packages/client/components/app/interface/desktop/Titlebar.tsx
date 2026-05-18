@@ -1,4 +1,4 @@
-import { Match, Show, Switch, createSignal } from "solid-js";
+import { createSignal, Match, Show, Switch } from "solid-js";
 import { Motion, Presence } from "solid-motionone";
 
 import { css } from "styled-system/css";
@@ -40,10 +40,8 @@ export function Titlebar() {
   return (
     <Presence>
       <Show
-        when={
-          (window.native && window.desktopConfig?.get().customFrame) ||
-          isDisconnected()
-        }
+        when={(window.native && window.desktopConfig?.get().customFrame) ||
+          isDisconnected()}
       >
         <Motion.div
           initial={{ height: 0 }}
@@ -84,10 +82,9 @@ export function Titlebar() {
                     onClick={() =>
                       lifecycle.transition({
                         type: TransitionType.Retry,
-                      })
-                    }
+                      })}
                   >
-                    <strong> (reconnect now)</strong>
+                    <strong>(reconnect now)</strong>
                   </a>
                 </Match>
                 <Match when={lifecycle.state() === State.Reconnecting}>
@@ -99,13 +96,12 @@ export function Titlebar() {
                     onClick={() =>
                       lifecycle.transition({
                         type: TransitionType.Retry,
-                      })
-                    }
+                      })}
                     style={{
                       "-webkit-app-region": "no-drag",
                     }}
                   >
-                    <strong> (reconnect now)</strong>
+                    <strong>(reconnect now)</strong>
                   </a>
                 </Match>
               </Switch>

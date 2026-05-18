@@ -1,4 +1,4 @@
-import { Match, Switch, createSignal, onMount } from "solid-js";
+import { createSignal, Match, onMount, Switch } from "solid-js";
 
 import { Handler } from "mdast-util-to-hast";
 import { cva } from "styled-system/css";
@@ -73,12 +73,11 @@ export function RenderCustomEmoji(props: { id: string }) {
                   </Switch>
                 </Row>
               ),
-              aria:
-                emoji()?.parent.type === "Server"
-                  ? `:${emoji()!.name}: from ${
-                      server()?.name ?? "Private Server"
-                    }`
-                  : "Unknown emote",
+              aria: emoji()?.parent.type === "Server"
+                ? `:${emoji()!.name}: from ${
+                  server()?.name ?? "Private Server"
+                }`
+                : "Unknown emote",
             },
           }}
         >
@@ -123,9 +122,9 @@ export const remarkCustomEmoji: Plugin = () => (tree) => {
       const newNodes: (
         | { type: "text"; value: string }
         | {
-            type: "customEmoji";
-            id: string;
-          }
+          type: "customEmoji";
+          id: string;
+        }
       )[] = [
         {
           type: "text",

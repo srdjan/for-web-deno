@@ -1,4 +1,4 @@
-import { JSX, createSignal, createUniqueId } from "solid-js";
+import { createSignal, createUniqueId, JSX } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
@@ -44,8 +44,7 @@ export function ListView(props: Props) {
 
     // Calculate our current position in the scroll container
     const scrollHeight = event.currentTarget.scrollHeight;
-    const relativeY =
-      event.currentTarget.scrollTop -
+    const relativeY = event.currentTarget.scrollTop -
       event.currentTarget.getBoundingClientRect().height;
     const absoluteY = scrollHeight + relativeY;
 
@@ -65,8 +64,7 @@ export function ListView(props: Props) {
 
       // Offset the difference
       element.scrollBy({
-        top:
-          multiplier *
+        top: multiplier *
           (previousHeight -
             element.scrollHeight +
             previousTop -

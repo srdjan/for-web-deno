@@ -1,11 +1,11 @@
 import { dndzone } from "solid-dnd-directive";
 import {
   Accessor,
+  createEffect,
+  createSignal,
   For,
   JSX,
   Setter,
-  createEffect,
-  createSignal,
 } from "solid-js";
 
 interface Props<T> {
@@ -122,8 +122,7 @@ export function Draggable<T>(props: Props<T>) {
             item: containerItem.item,
             dragDisabled,
             setDragDisabled,
-          })
-        }
+          })}
       </For>
     </div>
   );
@@ -143,8 +142,9 @@ export function createDragHandle(
   }
 
   function handleKeyDown(e: KeyboardEvent) {
-    if ((e.key === "Enter" || e.key === " ") && dragDisabled())
+    if ((e.key === "Enter" || e.key === " ") && dragDisabled()) {
       setDragDisabled(false);
+    }
   }
 
   return {

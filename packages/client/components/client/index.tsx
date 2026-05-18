@@ -1,8 +1,8 @@
 import {
-  type JSXElement,
   Accessor,
   createContext,
   createEffect,
+  type JSXElement,
   on,
   onCleanup,
   useContext,

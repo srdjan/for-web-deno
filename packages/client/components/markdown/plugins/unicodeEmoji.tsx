@@ -59,10 +59,10 @@ export const remarkUnicodeEmoji: Plugin = () => (tree) => {
       const newNodes: (
         | { type: "text"; value: string }
         | {
-            type: "unicodeEmoji";
-            str: string;
-            pack?: UnicodeEmojiPacks;
-          }
+          type: "unicodeEmoji";
+          str: string;
+          pack?: UnicodeEmojiPacks;
+        }
       )[] = [
         {
           type: "text",

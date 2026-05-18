@@ -1,4 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
 import { Dialog, DialogProps } from "@revolt/ui";
@@ -23,17 +22,17 @@ export function DeleteMessageModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Delete message</Trans>}
+      title={<>Delete message</>}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Delete</Trans>,
+          text: <>Delete</>,
           onClick: () => deleteMessage.mutateAsync(),
         },
       ]}
       isDisabled={deleteMessage.isPending}
     >
-      <Trans>Are you sure you want to delete this?</Trans>
+      <>Are you sure you want to delete this?</>
     </Dialog>
   );
 }

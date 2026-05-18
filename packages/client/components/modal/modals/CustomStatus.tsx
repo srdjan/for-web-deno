@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { Column, Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -13,7 +11,6 @@ import { Modals } from "../types";
 export function CustomStatusModal(
   props: DialogProps & Modals & { type: "custom_status" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   /* eslint-disable solid/reactivity */
@@ -43,11 +40,11 @@ export function CustomStatusModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Set your status</Trans>}
+      title={<>Set your status</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Save</Trans>,
+          text: <>Save</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -64,7 +61,7 @@ export function CustomStatusModal(
             counter
             name="text"
             control={group.controls.text}
-            label={t`Custom status`}
+            label={"Custom status"}
           />
         </Column>
       </form>

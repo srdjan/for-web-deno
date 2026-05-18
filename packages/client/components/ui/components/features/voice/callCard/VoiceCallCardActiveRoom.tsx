@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui-solid/solid/macro";
 import { createResizeObserver } from "@solid-primitives/resize-observer";
 import { createEffect, For, onMount, Show } from "solid-js";
 import { TrackLoop } from "solid-livekit-components";
@@ -56,8 +55,6 @@ const TILE_MIN_WIDTH = "250px",
  */
 function Participants() {
   const voice = useVoice();
-  const { t } = useLingui();
-
   // Modify this value to get test tracks
   const testTrackCount = 0;
 
@@ -98,7 +95,7 @@ function Participants() {
                 use:floating={{
                   tooltip: {
                     placement: "top",
-                    content: voice.showBar() ? t`Hide Others` : t`Show Others`,
+                    content: voice.showBar() ? "Hide Others" : "Show Others",
                   },
                 }}
               >

@@ -1,18 +1,17 @@
 import { useFloating } from "solid-floating-ui";
 import {
   Accessor,
-  Show,
   createEffect,
   createSignal,
   on,
   onCleanup,
   onMount,
+  Show,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Motion, Presence } from "solid-motionone";
 
 import { autoUpdate, offset, shift } from "@floating-ui/dom";
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { API } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -25,7 +24,7 @@ import {
 import { useClient, useUser } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
-import { Avatar, Column, Row, Text, UserStatus, iconSize } from "@revolt/ui";
+import { Avatar, Column, iconSize, Row, Text, UserStatus } from "@revolt/ui";
 
 import MdContactPage from "@material-design-icons/svg/outlined/contact_page.svg?component-solid";
 import MdDelete from "@material-design-icons/svg/outlined/delete.svg?component-solid";
@@ -50,7 +49,6 @@ const TruncatedStatusText = styled("div", {
  * User menu attached to the server list
  */
 export function UserMenu(props: Props) {
-  const { t } = useLingui();
   const { openModal } = useModals();
   const client = useClient();
   const user = useUser();
@@ -142,7 +140,7 @@ export function UserMenu(props: Props) {
                 }
                 onClick={() => setPresence("Online")}
               >
-                <Trans>Online</Trans>
+                <>Online</>
               </ContextMenuButton>
               <ContextMenuButton
                 icon={
@@ -152,7 +150,7 @@ export function UserMenu(props: Props) {
                 }
                 onClick={() => setPresence("Idle")}
               >
-                <Trans>Idle</Trans>
+                <>Idle</>
               </ContextMenuButton>
               <ContextMenuButton
                 icon={
@@ -163,12 +161,12 @@ export function UserMenu(props: Props) {
                 onClick={() => setPresence("Focus")}
               >
                 <Row align gap="sm">
-                  <Trans>Focus</Trans>{" "}
+                  <>Focus</>{" "}
                   <div
                     use:floating={{
                       tooltip: {
                         placement: "top",
-                        content: t`Only mentions will notify you`,
+                        content: "Only mentions will notify you",
                       },
                     }}
                   >
@@ -185,12 +183,12 @@ export function UserMenu(props: Props) {
                 onClick={() => setPresence("Busy")}
               >
                 <Row align gap="sm">
-                  <Trans>Do Not Disturb</Trans>{" "}
+                  <>Do Not Disturb</>{" "}
                   <div
                     use:floating={{
                       tooltip: {
                         placement: "top",
-                        content: t`You will not receive any notifications`,
+                        content: "You will not receive any notifications",
                       },
                     }}
                   >
@@ -206,7 +204,7 @@ export function UserMenu(props: Props) {
                 }
                 onClick={() => setPresence("Invisible")}
               >
-                <Trans>Invisible</Trans>
+                <>Invisible</>
               </ContextMenuButton>
 
               <ContextMenuDivider />
@@ -217,18 +215,16 @@ export function UserMenu(props: Props) {
                   <ContextMenuButton
                     icon={MdEditNote}
                     onClick={() =>
-                      openModal({ type: "custom_status", client: client() })
-                    }
+                      openModal({ type: "custom_status", client: client() })}
                   >
-                    <Trans>Add status text</Trans>
+                    <>Add status text</>
                   </ContextMenuButton>
                 }
               >
                 <ContextMenuButton
                   icon={MdEditNote}
                   onClick={() =>
-                    openModal({ type: "custom_status", client: client() })
-                  }
+                    openModal({ type: "custom_status", client: client() })}
                   _titleCase={false}
                 >
                   <TruncatedStatusText>
@@ -239,13 +235,13 @@ export function UserMenu(props: Props) {
                   icon={MdDelete}
                   onClick={() => user()?.edit({ remove: ["StatusText"] })}
                 >
-                  <Trans>Clear status</Trans>
+                  <>Clear status</>
                 </ContextMenuButton>
               </Show>
 
               <Show when={state.settings.getValue("advanced:copy_id")}>
                 <ContextMenuButton icon={MdContactPage} onClick={copyId}>
-                  <Trans>Copy user ID</Trans>
+                  <>Copy user ID</>
                 </ContextMenuButton>
               </Show>
             </ContextMenu>

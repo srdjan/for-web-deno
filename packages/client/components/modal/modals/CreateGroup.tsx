@@ -1,8 +1,6 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 import { createMemo, createSignal } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { useClient } from "@revolt/client";
 import {
   Avatar,
@@ -24,7 +22,6 @@ import { Modals } from "../types";
 export function CreateGroupModal(
   props: DialogProps & Modals & { type: "create_group" },
 ) {
-  const { t } = useLingui();
   const client = useClient();
   const { showError } = useModals();
 
@@ -54,10 +51,10 @@ export function CreateGroupModal(
     client()
       .users.filter((user) => user.relationship === "Friend")
       .filter((user) =>
-        user.displayName.toLowerCase().includes(filterLowercase()),
+        user.displayName.toLowerCase().includes(filterLowercase())
       )
       .toSorted((a, b) => a.displayName.localeCompare(b.displayName))
-      .map((user) => ({ item: user, value: user.id })),
+      .map((user) => ({ item: user, value: user.id }))
   );
 
   const submit = Form2.useSubmitHandler(group, onSubmit);
@@ -67,11 +64,11 @@ export function CreateGroupModal(
       minWidth={420}
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Create a new group</Trans>}
+      title={<>Create a new group</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Create</Trans>,
+          text: <>Create</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -89,17 +86,17 @@ export function CreateGroupModal(
             counter
             name="name"
             control={group.controls.name}
-            label={t`Group Name`}
+            label={"Group Name"}
           />
 
           <Text class="label">
-            <Trans>Select members to add</Trans>
+            <>Select members to add</>
           </Text>
 
           <TextField
             value={filter()}
             variant="filled"
-            placeholder={t`Search for users...`}
+            placeholder={"Search for users..."}
             onKeyUp={(e) => setFilter(e.currentTarget.value)}
           />
 

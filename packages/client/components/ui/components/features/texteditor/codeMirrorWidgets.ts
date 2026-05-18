@@ -57,9 +57,9 @@ export function codeMirrorWidgets() {
       } else if (userId) {
         const member = serverId
           ? getClient().serverMembers.getByKey({
-              server: serverId,
-              user: userId,
-            })
+            server: serverId,
+            user: userId,
+          })
           : undefined;
 
         const user = getClient().users.get(userId);

@@ -59,8 +59,7 @@ export function Embed(props: { embed: MessageEmbed }) {
               openModal({
                 type: "image_viewer",
                 embed: image(),
-              })
-            }
+              })}
           />
         </SizedContent>
       </Match>
@@ -80,8 +79,7 @@ export function Embed(props: { embed: MessageEmbed }) {
               openModal({
                 type: "image_viewer",
                 gif: video(),
-              })
-            }
+              })}
           />
         </SizedContent>
       </Match>
@@ -90,7 +88,7 @@ export function Embed(props: { embed: MessageEmbed }) {
       >
         <TextEmbed embed={props.embed as WebsiteEmbed | TextEmbedClass} />
       </Match>
-      <Match when={props.embed.type === "None"}> </Match>
+      <Match when={props.embed.type === "None"}></Match>
     </Switch>
   );
 }

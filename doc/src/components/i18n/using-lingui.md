@@ -1,6 +1,7 @@
 # Using Lingui
 
-Import the macro package wherever you wish to use Lingui, prefer to use the JSX syntax:
+Import the macro package wherever you wish to use Lingui, prefer to use the JSX
+syntax:
 
 ```typescript
 import { Trans } from "@lingui-solid/solid/macro";
@@ -35,7 +36,7 @@ import { Plural } from "@lingui-solid/solid/macro";
   value={5}
   one="# Member"
   other="# Members"
-/>
+/>;
 ```
 
 Learn more in the [Lingui documentation](https://lingui.dev/guides/plurals).
@@ -49,5 +50,5 @@ pnpm --filter client lingui:extract && \
 pnpm --filter client lingui:compile
 ```
 
-**NB. don't run this yourself!** \
+**NB. don't run this yourself!**\
 A maintainer will do this regularly & after merge down to `main`!

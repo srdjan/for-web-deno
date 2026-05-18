@@ -122,7 +122,7 @@ export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
       keys.forEach((key) => {
         this.set("revision", key, ts);
         this.#syncQueue.delete(key);
-      }),
+      })
     );
 
     // send data to the server
@@ -169,8 +169,9 @@ export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
    * @param data Data to merge
    */
   merge(ts: number, key: SynchronisedStores, data: string) {
-    if (import.meta.env.DEV)
+    if (import.meta.env.DEV) {
       console.info(`[sync] merge ${key} at ${ts} with`, data);
+    }
 
     const parsed = this.state[key].clean(JSON.parse(data));
     if (ts > this.ts(key)) {

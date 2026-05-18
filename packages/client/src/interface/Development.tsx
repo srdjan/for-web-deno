@@ -16,10 +16,10 @@ import {
   DataTable,
   Form2,
   IconButton,
+  iconSize,
   Row,
   Text,
   TextField,
-  iconSize,
 } from "@revolt/ui";
 
 import Face from "@material-design-icons/svg/filled/face.svg?component-solid";

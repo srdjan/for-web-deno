@@ -1,6 +1,5 @@
-import { For, Show, createMemo } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { ServerMember } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -18,9 +17,9 @@ export function ProfileRoles(props: { member?: ServerMember }) {
   const visibleRoles = createMemo(() =>
     props.member
       ? props.member.orderedRoles.filter((r) =>
-          props.member?.server ? props.member.server.roles.has(r.id) : true,
-        )
-      : [],
+        props.member?.server ? props.member.server.roles.has(r.id) : true
+      )
+      : []
   );
 
   function openRoles() {
@@ -34,7 +33,7 @@ export function ProfileRoles(props: { member?: ServerMember }) {
         <Ripple />
 
         <Text class="title" size="large">
-          <Trans>Roles</Trans>
+          <>Roles</>
         </Text>
         <div use:invisibleScrollable>
           <For each={visibleRoles().toReversed()}>
@@ -43,8 +42,8 @@ export function ProfileRoles(props: { member?: ServerMember }) {
                 <Role>{role.name}</Role>
                 <RoleIcon
                   style={{
-                    background:
-                      role.colour ?? "var(--md-sys-color-outline-variant)",
+                    background: role.colour ??
+                      "var(--md-sys-color-outline-variant)",
                   }}
                 />
               </Row>

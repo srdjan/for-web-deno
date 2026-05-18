@@ -207,8 +207,8 @@ export class NotificationOptions extends AbstractStore<
   computeForChannel(channel: Channel) {
     return (
       this.get().channel[channel.id] ??
-      this.computeForServer(channel.server) ??
-      DEFAULT_STATES[channel.type]
+        this.computeForServer(channel.server) ??
+        DEFAULT_STATES[channel.type]
     );
   }
 

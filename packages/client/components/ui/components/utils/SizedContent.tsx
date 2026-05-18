@@ -1,4 +1,4 @@
-import { JSX, createMemo } from "solid-js";
+import { createMemo, JSX } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 

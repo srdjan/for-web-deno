@@ -1,16 +1,15 @@
 import { type IFormControl, IFormGroup } from "solid-forms";
 import {
-  type JSX,
   ComponentProps,
   For,
+  type JSX,
   Match,
   ParentProps,
   Show,
-  Switch,
   splitProps,
+  Switch,
 } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -131,13 +130,19 @@ FormTextField.Select = (
  * Form wrapper for, single file, FileInput
  */
 const FormFileInput = (
-  props: {
-    label?: string;
-    control: IFormControl<File[] | string | null>;
-  } & Pick<
-    ComponentProps<typeof FileInput>,
-    "accept" | "imageAspect" | "imageRounded" | "imageJustify" | "allowRemoval"
-  >,
+  props:
+    & {
+      label?: string;
+      control: IFormControl<File[] | string | null>;
+    }
+    & Pick<
+      ComponentProps<typeof FileInput>,
+      | "accept"
+      | "imageAspect"
+      | "imageRounded"
+      | "imageJustify"
+      | "allowRemoval"
+    >,
 ) => {
   const [local, remote] = splitProps(props, ["label", "control"]);
 
@@ -236,10 +241,13 @@ const FormRadio = (
  */
 const FormButtonGroup = (props: {
   control: IFormControl<string>;
-  buttonDefinitions: (Omit<
-    ParentProps<ComponentProps<typeof Button>>,
-    "group" | "groupActive" | "onPress"
-  > & { value: string })[];
+  buttonDefinitions: (
+    & Omit<
+      ParentProps<ComponentProps<typeof Button>>,
+      "group" | "groupActive" | "onPress"
+    >
+    & { value: string }
+  )[];
 }) => {
   return (
     <>
@@ -247,13 +255,11 @@ const FormButtonGroup = (props: {
         <For each={props.buttonDefinitions}>
           {(buttonDef, index) => (
             <Button
-              group={
-                index() === 0
-                  ? "connected-start"
-                  : index() === props.buttonDefinitions.length - 1
-                    ? "connected-end"
-                    : "connected"
-              }
+              group={index() === 0
+                ? "connected-start"
+                : index() === props.buttonDefinitions.length - 1
+                ? "connected-end"
+                : "connected"}
               groupActive={props.control.value === buttonDef.value}
               onPress={() => {
                 props.control.setValue(buttonDef.value);
@@ -291,15 +297,13 @@ function FormVirtualSelect<K, T>(props: {
     <div
       ref={ref}
       use:scrollable
-      style={
-        props.isMaxHeight
-          ? {
-              "max-height": props.selectHeight ?? "320px",
-            }
-          : {
-              height: props.selectHeight ?? "320px",
-            }
-      }
+      style={props.isMaxHeight
+        ? {
+          "max-height": props.selectHeight ?? "320px",
+        }
+        : {
+          height: props.selectHeight ?? "320px",
+        }}
     >
       <VirtualContainer
         items={props.items}
@@ -338,8 +342,7 @@ function FormVirtualSelect<K, T>(props: {
                         (entry) => entry !== item.item.value,
                       ),
                       ...(checked ? [item.item.value] : []),
-                    ])
-                  }
+                    ])}
                   checked={props.control.value.includes(item.item.value)}
                 >
                   {props.children(item.item.item)}
@@ -370,7 +373,7 @@ const FormResetButton = (props: {
       }}
       isDisabled={!props.group.isDirty}
     >
-      {props.children ?? <Trans>Reset</Trans>}
+      {props.children ?? <>Reset</>}
     </Button>
   );
 };
@@ -386,9 +389,8 @@ const FormSubmitButton = (props: {
   return (
     <Button
       type="submit"
-      isDisabled={
-        !canSubmit(props.group) || (!props.group.isDirty && props.requireDirty)
-      }
+      isDisabled={!canSubmit(props.group) ||
+        (!props.group.isDirty && props.requireDirty)}
     >
       {props.children}
     </Button>

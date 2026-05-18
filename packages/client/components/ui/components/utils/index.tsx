@@ -11,6 +11,6 @@ export { PreviewStack } from "./PreviewStack";
 export { SizedContent } from "./SizedContent";
 export { Spacer } from "./Spacer";
 export { Spoiler } from "./Spoiler";
-export { Time, formatTime } from "./Time";
+export { formatTime, Time } from "./Time";
 
 export * from "./files";

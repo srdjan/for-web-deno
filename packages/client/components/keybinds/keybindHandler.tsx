@@ -1,7 +1,7 @@
 import {
-  type JSXElement,
   createContext,
   createEffect,
+  type JSXElement,
   onCleanup,
   useContext,
 } from "solid-js";
@@ -58,15 +58,15 @@ export function KeybindContext(props: { children: JSXElement }) {
         .filter((keybind) => currentlyBound[keybind])
         // apply custom filtering logic
         .filter((keybind) =>
-          keybindFilter(keybind, activeKeys, currentlyBound, target),
+          keybindFilter(keybind, activeKeys, currentlyBound, target)
         )
         // check whether the keybind is being pressed
         .filter((keybind) =>
           sequences[keybind].every((key) =>
             key instanceof RegExp
               ? [...activeKeys].findIndex((item) => key.test(item)) !== -1
-              : activeKeys.has(key),
-          ),
+              : activeKeys.has(key)
+          )
         )
         // return the highest priority keybind
         .shift()
@@ -87,7 +87,7 @@ export function KeybindContext(props: { children: JSXElement }) {
           .filter((keybind) => currentlyBound[keybind])
           // apply custom filtering logic
           .filter((keybind) =>
-            keybindFilter(keybind, activeKeys, currentlyBound, target),
+            keybindFilter(keybind, activeKeys, currentlyBound, target)
           )
           // check whether the keybind is being pressed
           .reduce(
@@ -96,12 +96,12 @@ export function KeybindContext(props: { children: JSXElement }) {
               [keybind]: sequences[keybind].every((key) =>
                 key instanceof RegExp
                   ? [...activeKeys].findIndex((item) => key.test(item)) !== -1
-                  : activeKeys.has(key),
+                  : activeKeys.has(key)
               ),
             }),
             {},
           ),
-      ),
+      )
     );
   }
 

@@ -69,15 +69,12 @@ interface SettingsDefinition {
  * Map actual type to JavaScript type OR function to clean the value.
  */
 type ValueType<T extends keyof SettingsDefinition> =
-  SettingsDefinition[T] extends boolean
-    ? "boolean"
-    : SettingsDefinition[T] extends number
-      ? "number"
-      : SettingsDefinition[T] extends string
-        ? "string"
-        : (
-            v: Partial<SettingsDefinition[T]>,
-          ) => SettingsDefinition[T] | undefined;
+  SettingsDefinition[T] extends boolean ? "boolean"
+    : SettingsDefinition[T] extends number ? "number"
+    : SettingsDefinition[T] extends string ? "string"
+    : (
+      v: Partial<SettingsDefinition[T]>,
+    ) => SettingsDefinition[T] | undefined;
 
 /**
  * Expected types of settings keys, enforce some sort of validation is present for all keys.

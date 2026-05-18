@@ -66,27 +66,31 @@ type HeadingComponent = Component<
   JSX.IntrinsicElements["h1"] & SolidMarkdownProps & { level: number }
 >;
 type LiComponent = Component<
-  JSX.IntrinsicElements["li"] &
-    SolidMarkdownProps & {
-      checked: boolean | null;
-      index: number;
-      ordered: boolean;
-    }
+  & JSX.IntrinsicElements["li"]
+  & SolidMarkdownProps
+  & {
+    checked: boolean | null;
+    index: number;
+    ordered: boolean;
+  }
 >;
 type OrderedListComponent = Component<
-  JSX.IntrinsicElements["ol"] &
-    SolidMarkdownProps & { depth: number; ordered: true }
+  & JSX.IntrinsicElements["ol"]
+  & SolidMarkdownProps
+  & { depth: number; ordered: true }
 >;
 type TableCellComponent = Component<
-  JSX.IntrinsicElements["table"] &
-    SolidMarkdownProps & { style?: Record<string, unknown>; isHeader: boolean }
+  & JSX.IntrinsicElements["table"]
+  & SolidMarkdownProps
+  & { style?: Record<string, unknown>; isHeader: boolean }
 >;
 type TableRowComponent = Component<
   JSX.IntrinsicElements["tr"] & SolidMarkdownProps & { isHeader: boolean }
 >;
 type UnorderedListComponent = Component<
-  JSX.IntrinsicElements["ul"] &
-    SolidMarkdownProps & { depth: number; ordered: false }
+  & JSX.IntrinsicElements["ul"]
+  & SolidMarkdownProps
+  & { depth: number; ordered: false }
 >;
 
 type SpecialComponents = {
@@ -105,8 +109,9 @@ type SpecialComponents = {
   ul: UnorderedListComponent | SolidMarkdownNames;
 };
 
-type Components = Partial<Omit<NormalComponents, keyof SpecialComponents>> &
-  Partial<SpecialComponents>;
+type Components =
+  & Partial<Omit<NormalComponents, keyof SpecialComponents>>
+  & Partial<SpecialComponents>;
 
 export type Options = {
   sourcePos: boolean;
@@ -209,10 +214,9 @@ function toSolid(
     start: { line: null, column: null, offset: null },
     end: { line: null, column: null, offset: null },
   };
-  const component =
-    options.components && own.call(options.components, name)
-      ? options.components[name]
-      : name;
+  const component = options.components && own.call(options.components, name)
+    ? options.components[name]
+    : name;
   const basic = typeof component === "string"; //|| component === React.Fragment;
 
   // TODO Reimplement is Valid
@@ -230,14 +234,13 @@ function toSolid(
   ].join("-");
 
   if (name === "a" && options.linkTarget) {
-    properties.target =
-      typeof options.linkTarget === "function"
-        ? options.linkTarget(
-            String(properties.href || ""),
-            node.children,
-            typeof properties.title === "string" ? properties.title : undefined,
-          )
-        : options.linkTarget;
+    properties.target = typeof options.linkTarget === "function"
+      ? options.linkTarget(
+        String(properties.href || ""),
+        node.children,
+        typeof properties.title === "string" ? properties.title : undefined,
+      )
+      : options.linkTarget;
   }
 
   if (name === "a" && options.transformLinkUri) {
@@ -279,8 +282,9 @@ function toSolid(
 
   if (!basic && name === "li" && parent.type === "element") {
     const input = getInputElement(node);
-    properties.checked =
-      input && input.properties ? Boolean(input.properties.checked) : null;
+    properties.checked = input && input.properties
+      ? Boolean(input.properties.checked)
+      : null;
     properties.index = getElementsBeforeCount(parent, node);
     properties.ordered = parent.tagName === "ol";
   }
@@ -423,9 +427,9 @@ function flattenPosition(
   pos:
     | Position
     | {
-        start: { line: null; column: null; offset: null };
-        end: { line: null; column: null; offset: null };
-      },
+      start: { line: null; column: null; offset: null };
+      end: { line: null; column: null; offset: null };
+    },
 ): string {
   return [
     pos.start.line,

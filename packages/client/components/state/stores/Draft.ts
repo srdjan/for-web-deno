@@ -1,4 +1,4 @@
-import { Accessor, Setter, batch, createSignal } from "solid-js";
+import { Accessor, batch, createSignal, Setter } from "solid-js";
 
 import { API, Channel, Client, Message } from "stoat.js";
 import { ulid } from "ulid";
@@ -401,10 +401,10 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
         this.getPendingMessages(channel.id).map((entry) =>
           entry.idempotencyKey === idempotencyKey
             ? {
-                ...entry,
-                status: "failed",
-              }
-            : entry,
+              ...entry,
+              status: "failed",
+            }
+            : entry
         ),
       );
     }
@@ -537,14 +537,13 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
 
     if (
       (this.getDraft(message.channelId).replies?.length ?? 0) >=
-      CONFIGURATION.MAX_REPLIES
+        CONFIGURATION.MAX_REPLIES
     ) {
       return;
     }
 
     // We should not mention ourselves, otherwise use previous mention state
-    const shouldMention =
-      message.authorId !== selfId &&
+    const shouldMention = message.authorId !== selfId &&
       this.state.layout.getSectionState(LAYOUT_SECTIONS.MENTION_REPLY);
 
     // Update the draft with new reply
@@ -710,9 +709,9 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    */
   setEditingMessage(message: Message | true | undefined) {
     batch(() => {
-      if (message instanceof Message)
+      if (message instanceof Message) {
         this.set("editingMessageContent", message.content);
-      else this.set("editingMessageContent", undefined);
+      } else this.set("editingMessageContent", undefined);
 
       this.set(
         "editingMessageId",

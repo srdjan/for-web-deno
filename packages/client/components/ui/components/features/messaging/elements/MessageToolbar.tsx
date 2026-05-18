@@ -58,17 +58,15 @@ export function MessageToolbar(props: { message?: Message }) {
             props.message?.channel?.sendMessage({
               content,
               replies: [{ id: props.message.id, mention: true }],
-            })
-          }
+            })}
           onTextReplacement={(emoji) =>
             props.message!.react(
               emoji.startsWith(":")
                 ? emoji.slice(1, emoji.length - 1)
                 : startsWithPackPUA(emoji)
-                  ? emoji.slice(1)
-                  : emoji,
-            )
-          }
+                ? emoji.slice(1)
+                : emoji,
+            )}
         >
           {(triggerProps) => (
             <div
@@ -92,10 +90,8 @@ export function MessageToolbar(props: { message?: Message }) {
         </div>
       </Show>
       <Show
-        when={
-          props.message?.author?.self ||
-          props.message?.channel?.havePermission("ManageMessages")
-        }
+        when={props.message?.author?.self ||
+          props.message?.channel?.havePermission("ManageMessages")}
       >
         <div class={tool()} onClick={deleteMessage}>
           <Ripple />

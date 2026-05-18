@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { useClient } from "@revolt/client";
 import { Avatar, OverflowingText, Ripple, typography } from "@revolt/ui";
 
@@ -31,12 +29,14 @@ export function AccountCard() {
           >
             {client().user!.displayName}
           </OverflowingText>
-          <Trans>My Account</Trans>
+          <>My Account</>
         </SidebarButtonContent>
       </SidebarButtonTitle>
-      {/*<SidebarButtonIcon>
+      {
+        /*<SidebarButtonIcon>
         <MdError {...iconSize(20)} fill={theme!.colour("primary")} />
-      </SidebarButtonIcon>*/}
+      </SidebarButtonIcon>*/
+      }
     </SidebarButton>
   );
 }

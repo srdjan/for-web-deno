@@ -30,7 +30,7 @@ export function RoomAudioManager() {
       (track) =>
         !isLocal(track.participant) &&
         track.publication.kind === Track.Kind.Audio,
-    ),
+    )
   );
 
   createEffect(() => {
@@ -48,14 +48,10 @@ export function RoomAudioManager() {
         {(track) => (
           <AudioTrack
             trackRef={track()}
-            volume={
-              state.voice.outputVolume *
-              state.voice.getUserVolume(track().participant.identity)
-            }
-            muted={
-              state.voice.getUserMuted(track().participant.identity) ||
-              voice.deafen()
-            }
+            volume={state.voice.outputVolume *
+              state.voice.getUserVolume(track().participant.identity)}
+            muted={state.voice.getUserMuted(track().participant.identity) ||
+              voice.deafen()}
             enableBoosting
           />
         )}

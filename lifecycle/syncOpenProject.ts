@@ -127,7 +127,8 @@ for (const issue of issues) {
         },
         body: JSON.stringify({
           title: PREFIX + issue.subject,
-          body: `**[View issue on OpenProject](${`https://op.revolt.wtf/projects/revolt-for-web/work_packages/${issue.id}/activity`})**`,
+          body:
+            `**[View issue on OpenProject](${`https://op.revolt.wtf/projects/revolt-for-web/work_packages/${issue.id}/activity`})**`,
         }),
       },
     ).then((r) => r.json());

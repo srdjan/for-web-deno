@@ -5,17 +5,16 @@ import {
   BiSolidVideoRecording,
 } from "solid-icons/bi";
 import {
-  Match,
-  Show,
-  Switch,
   createSignal,
+  Match,
   onCleanup,
   onMount,
+  Show,
+  Switch,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Motion } from "solid-motionone";
 
-import { Plural } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useModals } from "@revolt/modal";
@@ -74,7 +73,6 @@ const DropText = styled("div", {
   base: {
     marginTop: "48px",
     whiteSpace: "nowrap",
-
     // ...typography.raw({ class: "label" }),
   },
 });
@@ -165,7 +163,7 @@ export function FileDropAnywhereCollector(props: Props) {
         [
           item,
           index * (80 / items().length) -
-            (items().length - 1) * (40 / items().length),
+          (items().length - 1) * (40 / items().length),
         ] as [DataTransferItem, number],
     );
 
@@ -186,11 +184,9 @@ export function FileDropAnywhereCollector(props: Props) {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Plural
-                    value={items().length}
-                    one="Drop a file"
-                    other="Drop # files"
-                  />
+                  {items().length === 1
+                    ? `Drop a file`
+                    : `Drop ${items().length} files`}
                 </Motion.div>
               </DropText>
             }

@@ -30,8 +30,10 @@ const base = cva({
  * User Card
  */
 export function UserCard(
-  props: JSX.Directives["floating"]["userCard"] &
-    object & { onClose: () => void },
+  props:
+    & JSX.Directives["floating"]["userCard"]
+    & object
+    & { onClose: () => void },
 ) {
   const { openModal } = useModals();
   const query = useQuery(() => ({

@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { useState } from "@revolt/state";
 import { CategoryButton, Checkbox, Column, Text } from "@revolt/ui";
 
@@ -12,19 +10,19 @@ export function VoiceProcessingOptions() {
   return (
     <Column>
       <Text class="title">
-        <Trans>Voice Processing</Trans>
+        <>Voice Processing</>
       </Text>
       <CategoryButton.Group>
         <CategoryButton.Select
           icon={"blank"}
-          title={<Trans>Select noise suppression</Trans>}
+          title={<>Select noise suppression</>}
           options={{
-            disabled: { title: <Trans>Disabled</Trans> },
-            browser: { title: <Trans>Browser</Trans> },
+            disabled: { title: <>Disabled</> },
+            browser: { title: <>Browser</> },
             enhanced: {
-              title: <Trans>Enhanced</Trans>,
-              description: <Trans>Powered by RNNoise</Trans>,
-              shortDesc: <Trans>Enhanced (RNNoise)</Trans>,
+              title: <>Enhanced</>,
+              description: <>Powered by RNNoise</>,
+              shortDesc: <>Enhanced (RNNoise)</>,
             },
           }}
           value={voice.noiseSupression}
@@ -35,14 +33,14 @@ export function VoiceProcessingOptions() {
           action={<Checkbox checked={voice.echoCancellation} />}
           onClick={() => (voice.echoCancellation = !voice.echoCancellation)}
         >
-          <Trans>Browser Echo Cancellation</Trans>
+          <>Browser Echo Cancellation</>
         </CategoryButton>
         <CategoryButton
           icon="blank"
           action={<Checkbox checked={voice.autoGainControl} />}
           onClick={() => (voice.autoGainControl = !voice.autoGainControl)}
         >
-          <Trans>Automatic Gain Control</Trans>
+          <>Automatic Gain Control</>
         </CategoryButton>
       </CategoryButton.Group>
     </Column>

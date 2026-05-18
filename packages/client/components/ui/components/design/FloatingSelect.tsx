@@ -1,11 +1,11 @@
 import { useFloating } from "solid-floating-ui";
 import {
-  JSX,
-  Show,
   children as accessChildren,
   createSignal,
+  JSX,
   onCleanup,
   onMount,
+  Show,
   splitProps,
 } from "solid-js";
 import { Portal } from "solid-js/web";
@@ -96,13 +96,12 @@ export function FloatingSelect(props: FloatingSelectProps) {
 
   onMount(() => document.addEventListener("mousedown", handleClickOutside));
   onCleanup(() =>
-    document.removeEventListener("mousedown", handleClickOutside),
+    document.removeEventListener("mousedown", handleClickOutside)
   );
 
   function handleItemClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    const menuItem: MenuItem | undefined =
-      target.closest("mdui-menu-item") ??
+    const menuItem: MenuItem | undefined = target.closest("mdui-menu-item") ??
       (event
         .composedPath()
         .find(

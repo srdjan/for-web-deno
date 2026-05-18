@@ -1,4 +1,4 @@
-import { JSX, Match, Switch, createSignal, onMount } from "solid-js";
+import { createSignal, JSX, Match, onMount, Switch } from "solid-js";
 
 import { CircularProgress } from "../design";
 

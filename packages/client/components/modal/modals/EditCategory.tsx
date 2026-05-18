@@ -1,6 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
-import { t } from "@lingui/core/macro";
 import { Column, Dialog, DialogProps, Form2 } from "@revolt/ui";
 import { createFormControl, createFormGroup } from "solid-forms";
 import { useModals } from "..";
@@ -44,11 +41,11 @@ export function EditCategoryModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Rename category</Trans>}
+      title={<>Rename category</>}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Rename</Trans>,
+          text: <>Rename</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -62,7 +59,7 @@ export function EditCategoryModal(
           <Form2.TextField
             name="category_name"
             control={group.controls.text}
-            label={t`New name`}
+            label={"New name"}
           />
         </Column>
       </form>

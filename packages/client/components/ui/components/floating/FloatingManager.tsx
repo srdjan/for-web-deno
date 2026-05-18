@@ -1,13 +1,13 @@
 /* eslint-disable solid/reactivity */
 import { useFloating } from "solid-floating-ui";
 import {
+  createSignal,
   For,
   Match,
-  Show,
-  Switch,
-  createSignal,
   onCleanup,
   onMount,
+  Show,
+  Switch,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Motion, Presence } from "solid-motionone";
@@ -126,10 +126,9 @@ function Floating(props: FloatingElement & { mouseX: number; mouseY: number }) {
   const position = useFloating(element, floating, {
     placement: placement(),
     middleware: [offset(5), flip(), shift()],
-    whileElementsMounted:
-      props.show()?.tooltip || props.show()?.autoComplete
-        ? autoUpdate
-        : undefined,
+    whileElementsMounted: props.show()?.tooltip || props.show()?.autoComplete
+      ? autoUpdate
+      : undefined,
   });
 
   /**

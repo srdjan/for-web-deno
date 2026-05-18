@@ -1,6 +1,8 @@
 # Session Lifecycle
 
-To ensure reliability for users on Stoat, clients should implement the following rigid specification for maintaining a session. At a high-level, it should be implemented as a state machine.
+To ensure reliability for users on Stoat, clients should implement the following
+rigid specification for maintaining a session. At a high-level, it should be
+implemented as a state machine.
 
 <style>
 .mermaid { background: white; border-radius: 4px; }
@@ -73,12 +75,13 @@ The table below describes how each node should behave.
 | RECONNECTING | Show client UI with banner "Reconnecting"          | On entry, invalidate cached data (message history, members list) and try to connect socket.                                                                                                                                                |
 |   OFFLINE    | Show client UI with banner "Device offline"        | _May transition out by external source._                                                                                                                                                                                                   |
 
-<sup>†</sup> Please use the formula $ (2^x-1) \pm 20 \% \textsf{ seconds} $ for the delay where $ x $ is failure count.
+<sup>†</sup> Please use the formula $ (2^x-1) \pm 20 \% \textsf{ seconds} $ for
+the delay where $ x $ is failure count.
 
 ```js
 // JavaScript implementation
-let retryIn =
-  (Math.pow(2, connectionFailureCount) - 1) * (0.8 + Math.random() * 0.4);
+let retryIn = (Math.pow(2, connectionFailureCount) - 1) *
+  (0.8 + Math.random() * 0.4);
 let retryInMs = retryIn * 1e3;
 setTimeout(() => reconnect(), retryInMs);
 ```
@@ -96,14 +99,30 @@ The following listeners need to be registered that emit the given transitions:
 
 ## Socket Details
 
-When implementing your WebSocket connection, you should also implement the following:
+When implementing your WebSocket connection, you should also implement the
+following:
 
-- A heartbeat mechanism that sends the [Ping](https://developers.stoat.chat/developers/events/protocol.html#ping) event every 30 seconds, and disconnects if a [Pong](https://developers.stoat.chat/developers/events/protocol.html#pong) event is not received within 10 seconds.
-- A connection timeout mechanism that drops the WebSocket connection if no message is received within 10 seconds of initiating the connection.
+- A heartbeat mechanism that sends the
+  [Ping](https://developers.stoat.chat/developers/events/protocol.html#ping)
+  event every 30 seconds, and disconnects if a
+  [Pong](https://developers.stoat.chat/developers/events/protocol.html#pong)
+  event is not received within 10 seconds.
+- A connection timeout mechanism that drops the WebSocket connection if no
+  message is received within 10 seconds of initiating the connection.
 
 ## User Experience Considerations
 
-- While not strictly relevant to session lifecycle, if you encounter BlockedByShield during login, you should provide a link to the [relevant support article](https://support.stoat.chat/kb/safety/blocked-for-spam).
-- Upon encountering a permanent error (session invalid), you should use the known user information to fetch their [current flags](https://developers.stoat.chat/developers/api/reference.html#tag/user-information/get/users/{target}/flags). This way the message can be tailored to display if: they have been logged out, they disabled their account, their account has been suspended, or their account has been banned.
-- When a logout event is received externally, show some sort of indicator that they have been logged out beyond just kicking them to the login screen.
-- ~~If the connection failure count reaches $ 3 $ or more, query the health service for any outage information.~~ This point is WIP, need considerations about increasing polling rate while connection failures are high, etc.
+- While not strictly relevant to session lifecycle, if you encounter
+  BlockedByShield during login, you should provide a link to the
+  [relevant support article](https://support.stoat.chat/kb/safety/blocked-for-spam).
+- Upon encountering a permanent error (session invalid), you should use the
+  known user information to fetch their
+  [current flags](https://developers.stoat.chat/developers/api/reference.html#tag/user-information/get/users/{target}/flags).
+  This way the message can be tailored to display if: they have been logged out,
+  they disabled their account, their account has been suspended, or their
+  account has been banned.
+- When a logout event is received externally, show some sort of indicator that
+  they have been logged out beyond just kicking them to the login screen.
+- ~~If the connection failure count reaches $ 3 $ or more, query the health
+  service for any outage information.~~ This point is WIP, need considerations
+  about increasing polling rate while connection failures are high, etc.

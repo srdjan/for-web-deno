@@ -1,15 +1,15 @@
 import {
-  JSX,
-  Match,
-  Show,
-  Switch,
   batch,
   createContext,
   createEffect,
   createSignal,
+  JSX,
+  Match,
   on,
   onCleanup,
   onMount,
+  Show,
+  Switch,
   useContext,
 } from "solid-js";
 import { Portal } from "solid-js/web";
@@ -27,16 +27,16 @@ import { VoiceCallCardPreview } from "./VoiceCallCardPreview";
 
 type State =
   | {
-      type: "floating";
-      corner: "top-left" | "top-right" | "bottom-left" | "bottom-right";
-    }
+    type: "floating";
+    corner: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  }
   | {
-      type: "fixed";
-      x: number;
-      y: number;
-      width: number;
-      channel: Channel;
-    };
+    type: "fixed";
+    x: number;
+    y: number;
+    width: number;
+    channel: Channel;
+  };
 
 type NewState = { channel: Channel; x: number; y: number; width: number };
 
@@ -118,12 +118,10 @@ export function VoiceCallCardContext(props: { children: JSX.Element }) {
               setState({
                 type: "floating",
                 corner: left
-                  ? top
-                    ? "top-left"
-                    : "bottom-left"
+                  ? top ? "top-left" : "bottom-left"
                   : top
-                    ? "top-right"
-                    : "bottom-right",
+                  ? "top-right"
+                  : "bottom-right",
               });
             });
           },
@@ -177,12 +175,9 @@ export function VoiceCallCardContext(props: { children: JSX.Element }) {
               : "all .3s cubic-bezier(1, 0, 0, 1), width 0s",
             ...position(),
             "pointer-events": "none",
-            cursor:
-              state().type === "floating"
-                ? moving()
-                  ? "grabbing"
-                  : "grab"
-                : "auto",
+            cursor: state().type === "floating"
+              ? moving() ? "grabbing" : "grab"
+              : "auto",
             "--offset-x": `${moving() ? offset().x : 0}px`,
             "--offset-y": `${moving() ? offset().y : 0}px`,
           }}

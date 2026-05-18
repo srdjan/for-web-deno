@@ -42,7 +42,7 @@ export class LinkSafety extends AbstractStore<"linkSafety", TypeLinkSafety> {
     return {
       savedOrigins:
         input.savedOrigins?.filter((origin) => typeof origin === "string") ??
-        [],
+          [],
     };
   }
 

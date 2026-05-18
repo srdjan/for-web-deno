@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
 
 import { Modals } from "../types";
@@ -14,12 +12,12 @@ export function EmojiPreviewModal(
       title={`:${props.emoji.name}:`}
       actions={[
         {
-          text: <Trans>Delete</Trans>,
+          text: <>Delete</>,
           async onClick() {
             await props.emoji.delete();
           },
         },
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
       ]}
     >
       <Avatar src={props.emoji.url} shape="rounded-square" />

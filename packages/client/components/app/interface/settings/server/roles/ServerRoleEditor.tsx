@@ -1,4 +1,3 @@
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import MdContentCopy from "@material-design-icons/svg/outlined/content_copy.svg?component-solid";
 import MdDelete from "@material-design-icons/svg/outlined/delete.svg?component-solid";
 import MDPalette from "@material-design-icons/svg/outlined/palette.svg?component-solid";
@@ -16,7 +15,7 @@ import {
   Text,
 } from "@revolt/ui";
 import { createFormControl, createFormGroup } from "solid-forms";
-import { For, Show, createMemo, createSignal } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import { API, Server, ServerRole } from "stoat.js";
 import { styled } from "styled-system/jsx";
 import { useSettingsNavigation } from "../../Settings";
@@ -26,7 +25,6 @@ import { ChannelPermissionsEditor } from "../../channel/permissions/ChannelPermi
  * Role editor
  */
 export function ServerRoleEditor(props: { context: Server; roleId: string }) {
-  const { t } = useLingui();
   const client = useClient();
   const { openModal } = useModals();
   const { navigate } = useSettingsNavigation();
@@ -98,7 +96,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
             counter
             name="name"
             control={editGroup.controls.name}
-            label={t`Role Name`}
+            label={"Role Name"}
           />
           <Column>
             <Row align>
@@ -192,7 +190,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
           <Form2.FileInput
             control={editGroup.controls.icon}
             accept="image/*"
-            label={t`Role Icon`}
+            label={"Role Icon"}
             imageJustify={false}
           />
 
@@ -207,7 +205,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
             <Row>
               <Form2.Reset group={editGroup} onReset={onReset} />
               <Form2.Submit group={editGroup} requireDirty>
-                <Trans>Save</Trans>
+                <>Save</>
               </Form2.Submit>
               <Show when={editGroup.isPending}>
                 <CircularProgress />
@@ -228,7 +226,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
           icon={<MdContentCopy />}
           onClick={() => navigator.clipboard.writeText(`${props.roleId}`)}
         >
-          <Trans>Copy role ID</Trans>
+          <>Copy role ID</>
         </CategoryButton>
         <CategoryButton
           action="chevron"
@@ -238,10 +236,9 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
               type: "delete_role",
               role: role(),
               cb: () => navigate("roles"),
-            })
-          }
+            })}
         >
-          <Trans>Delete Role</Trans>
+          <>Delete Role</>
         </CategoryButton>
       </Column>
     </Column>

@@ -46,8 +46,7 @@ export function Attachment(props: { file: File; message?: Message }) {
               openModal({
                 type: "image_viewer",
                 file: props.file,
-              })
-            }
+              })}
             loading="lazy"
             src={props.file.createFileURL()}
             use:floating={{

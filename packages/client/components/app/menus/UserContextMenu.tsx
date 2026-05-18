@@ -1,4 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { type JSX, Match, Show, Switch } from "solid-js";
 import type { Channel, Message, ServerMember, User } from "stoat.js";
@@ -235,7 +234,7 @@ export function UserContextMenu(props: {
         ? props.member!.server!.havePermission("ChangeNickname") ||
           props.member!.server!.havePermission("ChangeAvatar")
         : (props.member!.server!.havePermission("ManageNicknames") ||
-            props.member!.server!.havePermission("RemoveAvatars")) &&
+          props.member!.server!.havePermission("RemoveAvatars")) &&
           props.member!.inferiorTo(props.member!.server!.member!))
     );
   }
@@ -308,7 +307,7 @@ export function UserContextMenu(props: {
           onClick={(e) => e.stopImmediatePropagation()}
         >
           <Text class="label">
-            <Trans>Volume</Trans>
+            <>Volume</>
           </Text>
           <Slider
             min={0}
@@ -319,8 +318,7 @@ export function UserContextMenu(props: {
               state.voice.setUserVolume(
                 props.user.id,
                 event.currentTarget.value,
-              )
-            }
+              )}
             labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
           />
         </ContextMenuButton>
@@ -330,29 +328,28 @@ export function UserContextMenu(props: {
             state.voice.setUserMuted(
               props.user.id,
               !state.voice.getUserMuted(props.user.id),
-            )
-          }
-          actionSymbol={
-            state.voice.getUserMuted(props.user.id) ? MdChecked : MdUnchecked
-          }
+            )}
+          actionSymbol={state.voice.getUserMuted(props.user.id)
+            ? MdChecked
+            : MdUnchecked}
         >
-          <Trans>Mute</Trans>
+          <>Mute</>
         </ContextMenuButton>
         <ContextMenuDivider />
       </Show>
 
       {/* Quick actions: Profile, Message, Mention */}
       <ContextMenuButton icon={MdAccountCircle} onClick={openProfile}>
-        <Trans>Profile</Trans>
+        <>Profile</>
       </ContextMenuButton>
       <Show when={props.user.relationship === "Friend"}>
         <ContextMenuButton icon={MdChat} onClick={openDm}>
-          <Trans>Message</Trans>
+          <>Message</>
         </ContextMenuButton>
       </Show>
       <Show when={props.channel?.type === "TextChannel"}>
         <ContextMenuButton icon={MdAlternateEmail} onClick={mention}>
-          <Trans>Mention</Trans>
+          <>Mention</>
         </ContextMenuButton>
       </Show>
 
@@ -360,7 +357,7 @@ export function UserContextMenu(props: {
       <Show when={props.channel?.type === "DirectMessage"}>
         <ContextMenuDivider />
         <ContextMenuButton icon={MdClose} onClick={closeDm} destructive>
-          <Trans>Close chat</Trans>
+          <>Close chat</>
         </ContextMenuButton>
         <NotificationContextMenu channel={props.channel!} />
       </Show>
@@ -370,46 +367,44 @@ export function UserContextMenu(props: {
         <ContextMenuDivider />
         <Show when={canEditIdentity()}>
           <ContextMenuButton icon={MdFace} onClick={editIdentity}>
-            <Switch fallback={<Trans>Edit identity</Trans>}>
+            <Switch fallback={<>Edit identity</>}>
               <Match when={props.user.self}>
-                <Trans>Edit your identity</Trans>
+                <>Edit your identity</>
               </Match>
             </Switch>
           </ContextMenuButton>
         </Show>
         <Show when={canEditRoles()}>
           <ContextMenuButton icon={MdAssignmentInd} onClick={editRoles}>
-            <Trans>Edit roles</Trans>
+            <>Edit roles</>
           </ContextMenuButton>
         </Show>
       </Show>
 
       {/* Social: friend requests */}
       <Show
-        when={
-          !props.user.self &&
+        when={!props.user.self &&
           (props.user.relationship === "None" ||
             props.user.relationship === "Incoming" ||
-            props.user.relationship === "Outgoing")
-        }
+            props.user.relationship === "Outgoing")}
       >
         <ContextMenuDivider />
         <Show when={props.user.relationship === "None" && !props.user.bot}>
           <ContextMenuButton icon={MdPersonAddAlt} onClick={addFriend}>
-            <Trans>Add friend</Trans>
+            <>Add friend</>
           </ContextMenuButton>
         </Show>
         <Show when={props.user.relationship === "Incoming"}>
           <ContextMenuButton icon={MdPersonAddAlt} onClick={addFriend}>
-            <Trans>Accept friend request</Trans>
+            <>Accept friend request</>
           </ContextMenuButton>
           <ContextMenuButton icon={MdCancel} onClick={removeFriend} destructive>
-            <Trans>Reject friend request</Trans>
+            <>Reject friend request</>
           </ContextMenuButton>
         </Show>
         <Show when={props.user.relationship === "Outgoing"}>
           <ContextMenuButton icon={MdCancel} onClick={removeFriend} destructive>
-            <Trans>Cancel friend request</Trans>
+            <>Cancel friend request</>
           </ContextMenuButton>
         </Show>
       </Show>
@@ -417,10 +412,8 @@ export function UserContextMenu(props: {
       {/* Moderation: kick, ban */}
       {/** TODO: #287 timeout users */}
       <Show
-        when={
-          canRemoveMemberFromGroup() ||
-          (props.member && (canKick() || canBan()))
-        }
+        when={canRemoveMemberFromGroup() ||
+          (props.member && (canKick() || canBan()))}
       >
         <ContextMenuDivider />
         <Show when={canRemoveMemberFromGroup()}>
@@ -429,7 +422,7 @@ export function UserContextMenu(props: {
             onClick={removeMember}
             destructive
           >
-            <Trans>Remove Member</Trans>
+            <>Remove Member</>
           </ContextMenuButton>
         </Show>
         <Show when={canKick()}>
@@ -438,7 +431,7 @@ export function UserContextMenu(props: {
             onClick={kickMember}
             destructive
           >
-            <Trans>Kick member</Trans>
+            <>Kick member</>
           </ContextMenuButton>
         </Show>
         <Show when={canBan()}>
@@ -447,7 +440,7 @@ export function UserContextMenu(props: {
             onClick={banMember}
             destructive
           >
-            <Trans>Ban member</Trans>
+            <>Ban member</>
           </ContextMenuButton>
         </Show>
       </Show>
@@ -458,7 +451,7 @@ export function UserContextMenu(props: {
           onClick={banUser}
           destructive
         >
-          <Trans>Ban user</Trans>
+          <>Ban user</>
         </ContextMenuButton>
       </Show>
 
@@ -471,41 +464,39 @@ export function UserContextMenu(props: {
             onClick={removeFriend}
             destructive
           >
-            <Trans>Remove friend</Trans>
+            <>Remove friend</>
           </ContextMenuButton>
         </Show>
         <Show when={props.user.relationship !== "Blocked"}>
           <ContextMenuButton icon={MdBlock} onClick={blockUser} destructive>
-            <Trans>Block user</Trans>
+            <>Block user</>
           </ContextMenuButton>
         </Show>
         <Show when={props.user.relationship === "Blocked"}>
           <ContextMenuButton icon={MdAddCircleOutline} onClick={unblockUser}>
-            <Trans>Unblock user</Trans>
+            <>Unblock user</>
           </ContextMenuButton>
         </Show>
         <ContextMenuButton icon={MdReport} onClick={reportUser} destructive>
-          <Trans>Report user</Trans>
+          <>Report user</>
         </ContextMenuButton>
       </Show>
 
       {/* Developer tools */}
       <Show
-        when={
-          state.settings.getValue("advanced:admin_panel") ||
-          state.settings.getValue("advanced:copy_id")
-        }
+        when={state.settings.getValue("advanced:admin_panel") ||
+          state.settings.getValue("advanced:copy_id")}
       >
         <ContextMenuDivider />
       </Show>
       <Show when={state.settings.getValue("advanced:admin_panel")}>
         <ContextMenuButton icon={MdAdminPanelSettings} onClick={openAdminPanel}>
-          <Trans>Admin Panel</Trans>
+          <>Admin Panel</>
         </ContextMenuButton>
       </Show>
       <Show when={state.settings.getValue("advanced:copy_id")}>
         <ContextMenuButton icon={MdBadge} onClick={copyId}>
-          <Trans>Copy user ID</Trans>
+          <>Copy user ID</>
         </ContextMenuButton>
       </Show>
     </ContextMenu>

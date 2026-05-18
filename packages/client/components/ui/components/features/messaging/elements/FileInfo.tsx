@@ -42,18 +42,14 @@ export function FileInfo(props: Props) {
     <Base align>
       <Switch fallback={<BiSolidFile size={24} />}>
         <Match
-          when={
-            props.file?.metadata.type === "Image" ||
-            props.embed?.type === "Image"
-          }
+          when={props.file?.metadata.type === "Image" ||
+            props.embed?.type === "Image"}
         >
           <BiSolidImage size={24} />
         </Match>
         <Match
-          when={
-            props.file?.metadata.type === "Video" ||
-            props.embed?.type === "Video"
-          }
+          when={props.file?.metadata.type === "Video" ||
+            props.embed?.type === "Video"}
         >
           <BiSolidVideo size={24} />
         </Match>

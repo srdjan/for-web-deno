@@ -1,4 +1,4 @@
-import { Accessor, Setter, createSignal } from "solid-js";
+import { Accessor, createSignal, Setter } from "solid-js";
 
 import { detect } from "detect-browser";
 import { API, Client, ConnectionState } from "stoat.js";
@@ -43,29 +43,29 @@ export enum TransitionType {
 
 export type Transition =
   | {
-      type: TransitionType.LoginUncached | TransitionType.LoginCached;
-      session: Session;
-    }
+    type: TransitionType.LoginUncached | TransitionType.LoginCached;
+    session: Session;
+  }
   | {
-      type: TransitionType.PermanentFailure;
-      error: string;
-    }
+    type: TransitionType.PermanentFailure;
+    error: string;
+  }
   | {
-      type:
-        | TransitionType.NoUser
-        | TransitionType.UserCreated
-        | TransitionType.TemporaryFailure
-        | TransitionType.SocketConnected
-        | TransitionType.DeviceOffline
-        | TransitionType.DeviceOnline
-        | TransitionType.Cancel
-        | TransitionType.Dismiss
-        | TransitionType.Ready
-        | TransitionType.Retry
-        | TransitionType.Dispose
-        | TransitionType.DisposeOnly
-        | TransitionType.Logout;
-    };
+    type:
+      | TransitionType.NoUser
+      | TransitionType.UserCreated
+      | TransitionType.TemporaryFailure
+      | TransitionType.SocketConnected
+      | TransitionType.DeviceOffline
+      | TransitionType.DeviceOnline
+      | TransitionType.Cancel
+      | TransitionType.Dismiss
+      | TransitionType.Ready
+      | TransitionType.Retry
+      | TransitionType.Dispose
+      | TransitionType.DisposeOnly
+      | TransitionType.Logout;
+  };
 
 type PolicyAttentionRequired = [
   ProtocolV1["types"]["policyChange"][],
@@ -216,8 +216,7 @@ class Lifecycle {
             type: TransitionType.DeviceOffline,
           });
         } else {
-          const retryIn =
-            (Math.pow(2, this.#connectionFailures) - 1) *
+          const retryIn = (Math.pow(2, this.#connectionFailures) - 1) *
             (0.8 + Math.random() * 0.4);
 
           console.info(

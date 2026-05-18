@@ -34,11 +34,9 @@ export function TextWithEmoji(props: { content?: string }) {
       lastIndex = match.index + match[0].length;
 
       components.push(
-        match[0].length === 28 ? (
-          <CustomEmoji id={match[1]} />
-        ) : (
-          <UnicodeEmoji emoji={match[0]} />
-        ),
+        match[0].length === 28
+          ? <CustomEmoji id={match[1]} />
+          : <UnicodeEmoji emoji={match[0]} />,
       );
 
       match = RE_ANY_EMOJI.exec(content);

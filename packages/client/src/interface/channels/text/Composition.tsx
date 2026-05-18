@@ -1,21 +1,20 @@
 import {
-  For,
-  Match,
-  Show,
-  Switch,
   createEffect,
   createMemo,
   createSignal,
+  For,
+  Match,
   on,
   onCleanup,
+  Show,
+  Switch,
 } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { Channel } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { CONFIGURATION, debounce } from "@revolt/common";
-import { Keybind, KeybindAction, createKeybind } from "@revolt/keybinds";
+import { createKeybind, Keybind, KeybindAction } from "@revolt/keybinds";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import {
@@ -23,10 +22,10 @@ import {
   FileCarousel,
   FileDropAnywhereCollector,
   FilePasteCollector,
+  humanFileSize,
   IconButton,
   MessageBox,
   MessageReplyPreview,
-  humanFileSize,
 } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { useSearchSpace } from "@revolt/ui/components/utils/autoComplete";
@@ -48,16 +47,17 @@ interface Props {
  */
 export function MessageComposition(props: Props) {
   const state = useState();
-  const { t } = useLingui();
   const client = useClient();
   const { openModal } = useModals();
 
-  createKeybind(KeybindAction.CHAT_JUMP_END, () =>
-    setNodeReplacement(["_focus"]),
+  createKeybind(
+    KeybindAction.CHAT_JUMP_END,
+    () => setNodeReplacement(["_focus"]),
   );
 
-  createKeybind(KeybindAction.CHAT_FOCUS_COMPOSITION, () =>
-    setNodeReplacement(["_focus"]),
+  createKeybind(
+    KeybindAction.CHAT_FOCUS_COMPOSITION,
+    () => setNodeReplacement(["_focus"]),
   );
 
   /**
@@ -98,12 +98,15 @@ export function MessageComposition(props: Props) {
     return draft()?.content ?? "";
   }
 
-  const [initialValue, setInitialValue] = createSignal([
-    currentValue(),
-  ] as const);
+  const [initialValue, setInitialValue] = createSignal(
+    [
+      currentValue(),
+    ] as const,
+  );
 
-  const [nodeReplacement, setNodeReplacement] =
-    createSignal<readonly [string | "_focus"]>();
+  const [nodeReplacement, setNodeReplacement] = createSignal<
+    readonly [string | "_focus"]
+  >();
 
   // bind this composition instance to the global node replacement signal
   state.draft._setNodeReplacement = setNodeReplacement;
@@ -220,7 +223,7 @@ export function MessageComposition(props: Props) {
 
     const maxSize = client().configured()
       ? (client().configuration?.features.limits.default.file_upload_size_limits
-          .attachments ?? CONFIGURATION.MAX_FILE_SIZE)
+        .attachments ?? CONFIGURATION.MAX_FILE_SIZE)
       : CONFIGURATION.MAX_FILE_SIZE;
 
     for (const file of files) {
@@ -239,7 +242,7 @@ export function MessageComposition(props: Props) {
         const file = rejectedFiles[0];
         const fileSize = humanFileSize(file.size);
         const error = new Error(
-          t`The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`,
+          `The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`,
         );
         error.name = "File too large";
         openModal({
@@ -248,7 +251,7 @@ export function MessageComposition(props: Props) {
         });
       } else {
         const error = new Error(
-          t`${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`,
+          `${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`,
         );
         error.name = "Files too large";
         openModal({
@@ -400,21 +403,18 @@ export function MessageComposition(props: Props) {
             </MessageBox.ActionContainer>
           </MessageBox.ActionContainer>
         }
-        placeholder={
-          props.channel.type === "SavedMessages"
-            ? t`Save to your notes`
-            : props.channel.type === "DirectMessage"
-              ? t`Message ${props.channel.recipient?.username}`
-              : t`Message ${props.channel.name}`
-        }
+        placeholder={props.channel.type === "SavedMessages"
+          ? "Save to your notes"
+          : props.channel.type === "DirectMessage"
+          ? `Message ${props.channel.recipient?.username}`
+          : `Message ${props.channel.name}`}
         sendingAllowed={props.channel.havePermission("SendMessage")}
         autoCompleteSearchSpace={searchSpace}
         updateDraftSelection={(start, end) =>
-          state.draft.setSelection(props.channel.id, start, end)
-        }
-        hasActionsAppend={
-          state.settings.getValue("appearance:show_send_button") || false
-        }
+          state.draft.setSelection(props.channel.id, start, end)}
+        hasActionsAppend={state.settings.getValue(
+          "appearance:show_send_button",
+        ) || false}
         actionsAppend={
           <Show when={state.settings.getValue("appearance:show_send_button")}>
             <IconButton

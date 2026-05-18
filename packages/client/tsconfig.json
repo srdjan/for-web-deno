@@ -8,12 +8,7 @@
     "esModuleInterop": true,
     "jsx": "preserve",
     "jsxImportSource": "solid-js",
-    "types": [
-      "vite/client",
-      "vite-plugin-solid-svg/types",
-      "@testing-library/jest-dom",
-      "vite-plugin-pwa/client"
-    ],
+    "types": [],
     "noEmit": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
@@ -56,5 +51,5 @@
     "components/**/*.tsx",
     "types/*.d.ts"
   ],
-  "exclude": ["components/i18n/locales/*"]
+  "exclude": []
 }

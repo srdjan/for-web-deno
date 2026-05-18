@@ -56,24 +56,20 @@ export function UserMention(props: { userId: string; disabled?: boolean }) {
       <Match when={user().user}>
         <div
           class={mention({ isLink: true })}
-          use:floating={
-            props.disabled
-              ? undefined
-              : {
-                  userCard: user().user
-                    ? {
-                        user: user().user!,
-                        member: user().member,
-                      }
-                    : undefined,
-                  contextMenu: () => (
-                    <UserContextMenu
-                      user={user().user!}
-                      member={user().member}
-                    />
-                  ),
-                }
-          }
+          use:floating={props.disabled ? undefined : {
+            userCard: user().user
+              ? {
+                user: user().user!,
+                member: user().member,
+              }
+              : undefined,
+            contextMenu: () => (
+              <UserContextMenu
+                user={user().user!}
+                member={user().member}
+              />
+            ),
+          }}
         >
           <Avatar size={16} src={user().avatar} fallback={user().username} />
           <ColouredText colour={user().colour!}>{user().username}</ColouredText>
@@ -98,8 +94,8 @@ export function RoleMention(props: { roleId: string }) {
         <div class={mention()}>
           <RoleIcon
             style={{
-              background:
-                role()!.colour ?? "var(--md-sys-color-outline-variant)",
+              background: role()!.colour ??
+                "var(--md-sys-color-outline-variant)",
             }}
           />
           <ColouredText colour={role()!.colour!}>{role()!.name}</ColouredText>
@@ -138,27 +134,27 @@ export const remarkMentions: Plugin = () => (tree) => {
         index % 2
           ? value.startsWith("<@")
             ? {
-                type: "mention",
-                mentions: "user:" + value.substring(2, value.length - 1),
-              }
+              type: "mention",
+              mentions: "user:" + value.substring(2, value.length - 1),
+            }
             : value === "@everyone"
-              ? {
-                  type: "mention",
-                  mentions: "everyone",
-                }
-              : value === "@online"
-                ? {
-                    type: "mention",
-                    mentions: "online",
-                  }
-                : {
-                    type: "mention",
-                    mentions: "role:" + value.substring(2, value.length - 1),
-                  }
+            ? {
+              type: "mention",
+              mentions: "everyone",
+            }
+            : value === "@online"
+            ? {
+              type: "mention",
+              mentions: "online",
+            }
+            : {
+              type: "mention",
+              mentions: "role:" + value.substring(2, value.length - 1),
+            }
           : {
-              type: "text",
-              value,
-            },
+            type: "text",
+            value,
+          }
       );
 
       parent.children.splice(idx, 1, ...newNodes);

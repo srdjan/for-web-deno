@@ -1,11 +1,11 @@
 import {
-  Match,
-  Show,
-  Switch,
   createEffect,
   createSignal,
+  Match,
   on,
   onCleanup,
+  Show,
+  Switch,
 } from "solid-js";
 
 import { cva } from "styled-system/css";
@@ -14,17 +14,17 @@ import { decodeTime, ulid } from "ulid";
 
 import { DraftMessages, Messages } from "@revolt/app";
 import { useClient } from "@revolt/client";
-import { Keybind, KeybindAction, createKeybind } from "@revolt/keybinds";
+import { createKeybind, Keybind, KeybindAction } from "@revolt/keybinds";
 import { useNavigate, useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import {
   BelowFloatingHeader,
   Header,
+  main,
   NewMessages,
   Text,
   TypingIndicator,
-  main,
 } from "@revolt/ui";
 import { VoiceChannelCallCardMount } from "@revolt/ui/components/features/voice/callCard/VoiceCallCard";
 
@@ -40,15 +40,15 @@ import { TextSearchSidebar } from "./TextSearchSidebar";
  */
 export type SidebarState =
   | {
-      state: "search";
-      query: string;
-    }
+    state: "search";
+    query: string;
+  }
   | {
-      state: "pins";
-    }
+    state: "pins";
+  }
   | {
-      state: "default";
-    };
+    state: "default";
+  };
 
 /**
  * Channel component
@@ -212,14 +212,12 @@ export function TextChannel(props: ChannelPageProps) {
           />
         </main>
         <Show
-          when={
-            (state.layout.getSectionState(
-              LAYOUT_SECTIONS.MEMBER_SIDEBAR,
-              true,
-            ) &&
-              props.channel.type !== "SavedMessages") ||
-            sidebarState().state !== "default"
-          }
+          when={(state.layout.getSectionState(
+            LAYOUT_SECTIONS.MEMBER_SIDEBAR,
+            true,
+          ) &&
+            props.channel.type !== "SavedMessages") ||
+            sidebarState().state !== "default"}
         >
           <div
             ref={sidebarScrollTargetElement}

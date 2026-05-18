@@ -1,5 +1,5 @@
 import { FaSolidCircle as CircleIcon } from "solid-icons/fa";
-import { JSX, Show, createSignal, splitProps } from "solid-js";
+import { createSignal, JSX, Show, splitProps } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
@@ -143,8 +143,7 @@ export function Radio(props: Props) {
         onChange={() =>
           typeof local.value !== "undefined"
             ? !local.disabled && local.onSelect?.(!local.value)
-            : setControlledValue((v) => !v)
-        }
+            : setControlledValue((v) => !v)}
       />
       <Content>
         <Show when={props.title}>

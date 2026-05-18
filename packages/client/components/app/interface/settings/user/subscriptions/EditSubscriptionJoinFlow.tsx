@@ -1,4 +1,4 @@
-import { JSXElement, createSignal, onMount } from "solid-js";
+import { createSignal, JSXElement, onMount } from "solid-js";
 import { Elements, PaymentElement, useElements, useStripe } from "solid-stripe";
 
 import { loadStripe } from "@stripe/stripe-js/pure";

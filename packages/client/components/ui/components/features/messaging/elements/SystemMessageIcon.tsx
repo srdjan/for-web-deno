@@ -21,7 +21,7 @@ import { styled } from "styled-system/jsx";
 
 import { useTime } from "@revolt/i18n";
 import { Tooltip } from "@revolt/ui/components/floating";
-import { Time, formatTime } from "@revolt/ui/components/utils";
+import { formatTime, Time } from "@revolt/ui/components/utils";
 
 /**
  * System Message Icon
@@ -37,12 +37,10 @@ export function SystemMessageIcon(props: {
     <Base type={props.systemMessage.type}>
       <Tooltip
         content={() => <Time format="relative" value={props.createdAt} />}
-        aria={
-          formatTime(dayjs, {
-            format: "relative",
-            value: props.createdAt,
-          }) as string
-        }
+        aria={formatTime(dayjs, {
+          format: "relative",
+          value: props.createdAt,
+        }) as string}
         placement="top"
       >
         <Switch fallback={<BiSolidInfoCircle size={16} />}>
@@ -88,10 +86,8 @@ export function SystemMessageIcon(props: {
             <BiSolidKey size={16} />
           </Match>
           <Match
-            when={
-              props.systemMessage.type === "message_pinned" ||
-              props.systemMessage.type === "message_unpinned"
-            }
+            when={props.systemMessage.type === "message_pinned" ||
+              props.systemMessage.type === "message_unpinned"}
           >
             <BiRegularPin size={16} />
           </Match>

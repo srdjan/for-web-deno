@@ -1,7 +1,7 @@
 const DEFAULT_API_URL =
   (import.meta.env.DEV ? import.meta.env.VITE_DEV_API_URL : undefined) ??
-  (import.meta.env.VITE_API_URL as string) ??
-  "https://stoat.chat/api";
+    (import.meta.env.VITE_API_URL as string) ??
+    "https://stoat.chat/api";
 
 export default {
   /**
@@ -28,29 +28,29 @@ export default {
    */
   DEFAULT_WS_URL:
     (import.meta.env.DEV ? import.meta.env.VITE_DEV_WS_URL : undefined) ??
-    (import.meta.env.VITE_WS_URL as string) ??
-    "wss://stoat.chat/events",
+      (import.meta.env.VITE_WS_URL as string) ??
+      "wss://stoat.chat/events",
   /**
    * What media server to connect to by default.
    */
   DEFAULT_MEDIA_URL:
     (import.meta.env.DEV ? import.meta.env.VITE_DEV_MEDIA_URL : undefined) ??
-    (import.meta.env.VITE_MEDIA_URL as string) ??
-    "https://cdn.stoatusercontent.com",
+      (import.meta.env.VITE_MEDIA_URL as string) ??
+      "https://cdn.stoatusercontent.com",
   /**
    * What proxy server to connect to by default.
    */
   DEFAULT_PROXY_URL:
     (import.meta.env.DEV ? import.meta.env.VITE_DEV_PROXY_URL : undefined) ??
-    (import.meta.env.VITE_PROXY_URL as string) ??
-    "https://proxy.stoatusercontent.com",
+      (import.meta.env.VITE_PROXY_URL as string) ??
+      "https://proxy.stoatusercontent.com",
   /**
    * What gifbox server to connect to by default.
    */
   DEFAULT_GIFBOX_URL:
     (import.meta.env.DEV ? import.meta.env.VITE_DEV_GIFBOX_URL : undefined) ??
-    (import.meta.env.VITE_GIFBOX_URL as string) ??
-    "https://api.gifbox.me",
+      (import.meta.env.VITE_GIFBOX_URL as string) ??
+      "https://api.gifbox.me",
   /**
    * hCaptcha site key to use if enabled
    */
@@ -72,8 +72,8 @@ export default {
    * 20 MB = 20 * 1024 * 1024 = 20,971,520 bytes
    * I kinda wonder if this should be a setting, or something fetched from the backend dynamically.
    */
-  MAX_FILE_SIZE:
-    (import.meta.env.VITE_CFG_MAX_FILE_SIZE as number) ?? 20_000_000,
+  MAX_FILE_SIZE: (import.meta.env.VITE_CFG_MAX_FILE_SIZE as number) ??
+    20_000_000,
   /**
    * RNNoise worklet CDN host location. Defaults to blank, which uses the url provided by the livekit-rnnoise-processor package.
    */
@@ -84,7 +84,7 @@ export default {
    */
   ENABLE_VIDEO:
     ((import.meta.env.VITE_CFG_ENABLE_VIDEO as string) ?? "").toLowerCase() ==
-    "true",
+      "true",
   /**
    * Session ID to set during development.
    */

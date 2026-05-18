@@ -1,6 +1,5 @@
-import { Show, createSignal, onMount } from "solid-js";
+import { createSignal, onMount, Show } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
 
@@ -46,7 +45,7 @@ export function CreateInviteModal(
             CONFIGURATION.IS_STOAT
               ? `https://stt.gg/${_id}`
               : `${window.location.protocol}//${window.location.host}/invite/${_id}`,
-          ),
+          )
         ),
     onError: showError,
   }));
@@ -57,11 +56,11 @@ export function CreateInviteModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Create Invite</Trans>}
+      title={<>Create Invite</>}
       actions={[
-        { text: <Trans>OK</Trans> },
+        { text: <>OK</> },
         {
-          text: <Trans>Copy Link</Trans>,
+          text: <>Copy Link</>,
           onClick: () => {
             navigator.clipboard.writeText(link());
             return false;
@@ -71,12 +70,12 @@ export function CreateInviteModal(
     >
       <Show
         when={!fetchInvite.isPending}
-        fallback={<Trans>Generating invite…</Trans>}
+        fallback={<>Generating invite…</>}
       >
         <Invite>
-          <Trans>
+          <>
             Here is your new invite code: <code>{link()}</code>
-          </Trans>
+          </>
         </Invite>
       </Show>
     </Dialog>

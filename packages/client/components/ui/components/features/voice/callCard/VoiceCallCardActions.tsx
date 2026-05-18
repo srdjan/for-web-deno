@@ -1,6 +1,5 @@
 import { Show } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { CONFIGURATION } from "@revolt/common";
@@ -10,8 +9,6 @@ import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
   const voice = useVoice();
-  const { t } = useLingui();
-
   function isVideoEnabled() {
     return CONFIGURATION.ENABLE_VIDEO;
   }
@@ -30,12 +27,10 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
         variant={voice.microphone() ? "filled" : "tonal"}
         onPress={() => voice.toggleMute()}
         use:floating={{
-          tooltip: voice.speakingPermission
-            ? undefined
-            : {
-                placement: "top",
-                content: t`Missing permission`,
-              },
+          tooltip: voice.speakingPermission ? undefined : {
+            placement: "top",
+            content: "Missing permission",
+          },
         }}
         isDisabled={!voice.speakingPermission}
       >
@@ -48,12 +43,10 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
         variant={voice.deafen() || !voice.listenPermission ? "tonal" : "filled"}
         onPress={() => voice.toggleDeafen()}
         use:floating={{
-          tooltip: voice.listenPermission
-            ? undefined
-            : {
-                placement: "top",
-                content: t`Missing permission`,
-              },
+          tooltip: voice.listenPermission ? undefined : {
+            placement: "top",
+            content: "Missing permission",
+          },
         }}
         isDisabled={!voice.listenPermission}
       >
@@ -74,9 +67,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           tooltip: {
             placement: "top",
             content: isVideoEnabled()
-              ? voice.video()
-                ? "Stop Camera"
-                : "Start Camera"
+              ? voice.video() ? "Stop Camera" : "Start Camera"
               : "Coming soon! 👀",
           },
         }}
@@ -94,9 +85,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           tooltip: {
             placement: "top",
             content: isVideoEnabled()
-              ? voice.screenshare()
-                ? "Stop Sharing"
-                : "Share Screen"
+              ? voice.screenshare() ? "Stop Sharing" : "Share Screen"
               : "Coming soon! 👀",
           },
         }}

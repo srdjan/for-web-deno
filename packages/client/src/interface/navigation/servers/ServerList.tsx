@@ -1,13 +1,12 @@
-import { Accessor, For, JSX, Show, createMemo, createSignal } from "solid-js";
+import { Accessor, createMemo, createSignal, For, JSX, Show } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { Channel, Server, User } from "stoat.js";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { CONFIGURATION } from "@revolt/common";
-import { KeybindAction, createKeybind } from "@revolt/keybinds";
+import { createKeybind, KeybindAction } from "@revolt/keybinds";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -124,7 +123,8 @@ export const ServerList = (props: Props) => {
           href="/app"
           use:floating={{
             tooltip: {
-              content: `You have ${homeNotifications()} pending friend requests.`,
+              content:
+                `You have ${homeNotifications()} pending friend requests.`,
               placement: "right",
             },
           }}
@@ -189,9 +189,8 @@ export const ServerList = (props: Props) => {
                       </Show>
                     </>
                   }
-                  fallback={
-                    conversation.name ?? conversation.recipient?.username
-                  }
+                  fallback={conversation.name ??
+                    conversation.recipient?.username}
                   interactive
                 />
               </a>
@@ -223,21 +222,20 @@ export const ServerList = (props: Props) => {
                   <Show when={state.notifications.isMuted(entry.item)}>
                     <Text class="label" size="small">
                       <Show
-                        when={
-                          state.notifications.getServerMute(entry.item)!.until
-                        }
-                        fallback={<Trans>Muted</Trans>}
+                        when={state.notifications.getServerMute(entry.item)!
+                          .until}
+                        fallback={<>Muted</>}
                       >
-                        <Trans>
+                        <>
                           Muted until{" "}
                           <Time
                             format="datetime"
-                            value={
-                              state.notifications.getServerMute(entry.item)!
-                                .until
-                            }
+                            value={state.notifications.getServerMute(
+                              entry.item,
+                            )!
+                              .until}
                           />
-                        </Trans>
+                        </>
                       </Show>
                     </Text>
                   </Show>
@@ -247,13 +245,12 @@ export const ServerList = (props: Props) => {
             >
               <div
                 class={entryContainer({
-                  indicator:
-                    props.selectedServer() === entry.item.id
-                      ? "selected"
-                      : entry.item.unread &&
-                          !state.notifications.isMuted(entry.item)
-                        ? "alert"
-                        : undefined,
+                  indicator: props.selectedServer() === entry.item.id
+                    ? "selected"
+                    : entry.item.unread &&
+                        !state.notifications.isMuted(entry.item)
+                    ? "alert"
+                    : undefined,
                 })}
                 use:floating={props.menuGenerator(entry.item)}
               >
@@ -261,9 +258,9 @@ export const ServerList = (props: Props) => {
                   <Avatar
                     size={42}
                     src={entry.item.iconURL}
-                    holepunch={
-                      entry.item.mentions.length ? "top-right" : "none"
-                    }
+                    holepunch={entry.item.mentions.length
+                      ? "top-right"
+                      : "none"}
                     overlay={
                       <>
                         <Show

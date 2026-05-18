@@ -1,12 +1,12 @@
 import {
-  JSX,
-  Show,
   createContext,
   createSignal,
+  JSX,
   onMount,
+  Show,
   useContext,
 } from "solid-js";
-import { SetStoreFunction, createStore } from "solid-js/store";
+import { createStore, SetStoreFunction } from "solid-js/store";
 
 import equal from "fast-deep-equal";
 import localforage from "localforage";

@@ -27,10 +27,8 @@ export function AutoComplete(
       <Switch>
         <Match when={props.state().matched === "emoji"}>
           <For
-            each={
-              (props.state() as AutoCompleteState & { matched: "emoji" })
-                .matches
-            }
+            each={(props.state() as AutoCompleteState & { matched: "emoji" })
+              .matches}
           >
             {(match, index) => (
               <Entry
@@ -60,13 +58,11 @@ export function AutoComplete(
         </Match>
         <Match when={props.state().matched === "user"}>
           <For
-            each={
-              (
-                props.state() as AutoCompleteState & {
-                  matched: "user";
-                }
-              ).matches
-            }
+            each={(
+              props.state() as AutoCompleteState & {
+                matched: "user";
+              }
+            ).matches}
           >
             {(match, index) => (
               <Entry
@@ -78,25 +74,23 @@ export function AutoComplete(
                 <Name>{match.user.displayName}</Name>
                 {match.user instanceof ServerMember &&
                   match.user.displayName !== match.user.user?.username && (
-                    <>
-                      {" "}
-                      @{match.user.user?.username}#
-                      {match.user.user?.discriminator}
-                    </>
-                  )}
+                  <>
+                    {" "}
+                    @{match.user.user?.username}#
+                    {match.user.user?.discriminator}
+                  </>
+                )}
               </Entry>
             )}
           </For>
         </Match>
         <Match when={props.state().matched === "role"}>
           <For
-            each={
-              (
-                props.state() as AutoCompleteState & {
-                  matched: "role";
-                }
-              ).matches
-            }
+            each={(
+              props.state() as AutoCompleteState & {
+                matched: "role";
+              }
+            ).matches}
           >
             {(match, index) => (
               <Entry
@@ -115,13 +109,11 @@ export function AutoComplete(
         </Match>
         <Match when={props.state().matched === "channel"}>
           <For
-            each={
-              (
-                props.state() as AutoCompleteState & {
-                  matched: "channel";
-                }
-              ).matches
-            }
+            each={(
+              props.state() as AutoCompleteState & {
+                matched: "channel";
+              }
+            ).matches}
           >
             {(match, index) => (
               <Entry

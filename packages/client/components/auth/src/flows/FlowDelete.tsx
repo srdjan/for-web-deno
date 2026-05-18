@@ -1,4 +1,4 @@
-import { Match, Switch, createSignal, onMount } from "solid-js";
+import { createSignal, Match, onMount, Switch } from "solid-js";
 
 import { useApi } from "@revolt/client";
 import { useParams } from "@revolt/routing";

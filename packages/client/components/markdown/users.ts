@@ -79,9 +79,9 @@ export function useUsers(
           user,
           params().serverId
             ? client.serverMembers.getByKey({
-                server: params().serverId!,
-                user: user.id,
-              })
+              server: params().serverId!,
+              user: user.id,
+            })
             : undefined,
         );
       }

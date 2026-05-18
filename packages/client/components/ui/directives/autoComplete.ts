@@ -1,4 +1,4 @@
-import { Accessor, JSX, createSignal, onCleanup } from "solid-js";
+import { Accessor, createSignal, JSX, onCleanup } from "solid-js";
 
 import { Channel, Client, ServerMember, ServerRole, User } from "stoat.js";
 
@@ -13,46 +13,52 @@ type Operator = "@" | ":" | "#" | "%";
 
 export type AutoCompleteState =
   | {
-      matched: "none";
-    }
-  | ({
+    matched: "none";
+  }
+  | (
+    & {
       length: number;
-    } & (
+    }
+    & (
       | {
-          matched: "emoji";
-          matches: ((
+        matched: "emoji";
+        matches: (
+          & (
             | {
-                type: "unicode";
-                codepoint: string;
-              }
+              type: "unicode";
+              codepoint: string;
+            }
             | {
-                type: "custom";
-                id: string;
-              }
-          ) & { replacement: string; shortcode: string })[];
-        }
+              type: "custom";
+              id: string;
+            }
+          )
+          & { replacement: string; shortcode: string }
+        )[];
+      }
       | {
-          matched: "user";
-          matches: {
-            user: User | ServerMember;
-            replacement: string;
-          }[];
-        }
+        matched: "user";
+        matches: {
+          user: User | ServerMember;
+          replacement: string;
+        }[];
+      }
       | {
-          matched: "role";
-          matches: {
-            role: ServerRole;
-            replacement: string;
-          }[];
-        }
+        matched: "role";
+        matches: {
+          role: ServerRole;
+          replacement: string;
+        }[];
+      }
       | {
-          matched: "channel";
-          matches: {
-            channel: Channel;
-            replacement: string;
-          }[];
-        }
-    ));
+        matched: "channel";
+        matches: {
+          channel: Channel;
+          replacement: string;
+        }[];
+      }
+    )
+  );
 
 /**
  * Configure auto complete for an input
@@ -96,8 +102,7 @@ export function autoComplete(
     const replacement = match.replacement;
     const originalValue = element.value;
 
-    element.value =
-      originalValue.slice(0, currentPosition - info.length) +
+    element.value = originalValue.slice(0, currentPosition - info.length) +
       replacement +
       " " +
       originalValue.slice(currentPosition);
@@ -146,7 +151,7 @@ export function autoComplete(
       if (event.key === "ArrowUp") {
         event.preventDefault();
         setSelection((index) =>
-          index === 0 ? current.matches.length - 1 : index - 1,
+          index === 0 ? current.matches.length - 1 : index - 1
         );
         return;
       }
@@ -206,7 +211,7 @@ export function autoComplete(
           .filter(([searchType, matchedString]) =>
             searchType === ":" || searchType === "%"
               ? matchedString.length > 0
-              : true,
+              : true
           )[0];
 
         if (current) {
@@ -217,20 +222,22 @@ export function autoComplete(
       }
     }
 
-    if (state().matched !== "none")
+    if (state().matched !== "none") {
       setState({
         matched: "none",
       });
+    }
   }
 
   /**
    * Hide if currently showing if input loses focus
    */
   function onBlur() {
-    if (state().matched !== "none")
+    if (state().matched !== "none") {
       setState({
         matched: "none",
       });
+    }
   }
 
   element.addEventListener("keydown", onKeyDown as never);
@@ -296,18 +303,18 @@ function searchMatches(
       matches: matches.map((id) =>
         id.length === 26
           ? {
-              type: "custom",
-              id,
-              shortcode: (config as { client: Client }).client!.emojis.get(id)!
-                .name,
-              replacement: ":" + id + ":",
-            }
+            type: "custom",
+            id,
+            shortcode: (config as { client: Client }).client!.emojis.get(id)!
+              .name,
+            replacement: ":" + id + ":",
+          }
           : {
-              type: "unicode",
-              shortcode: id,
-              codepoint: emojiMapping[id as keyof typeof emojiMapping],
-              replacement: emojiMapping[id as keyof typeof emojiMapping],
-            },
+            type: "unicode",
+            shortcode: id,
+            codepoint: emojiMapping[id as keyof typeof emojiMapping],
+            replacement: emojiMapping[id as keyof typeof emojiMapping],
+          }
       ),
     };
   }
@@ -317,8 +324,8 @@ function searchMatches(
       const matches: (User | ServerMember)[] = [];
       const searchSpace = (
         config.searchSpace?.members ??
-        config.searchSpace?.users ??
-        config.client.users.toList()
+          config.searchSpace?.users ??
+          config.client.users.toList()
       ).sort((a, b) => a.displayName!.localeCompare(b.displayName!));
 
       let i = 0;
@@ -349,10 +356,9 @@ function searchMatches(
 
     if (operator === "%") {
       const matches: ServerRole[] = [];
-      const searchSpace =
-        config.searchSpace?.roles?.toSorted((a, b) =>
-          a.name!.localeCompare(b.name!),
-        ) ?? [];
+      const searchSpace = config.searchSpace?.roles?.toSorted((a, b) =>
+        a.name!.localeCompare(b.name!)
+      ) ?? [];
 
       let i = 0;
       while (matches.length < 10 && i < searchSpace.length) {

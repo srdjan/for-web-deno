@@ -38,7 +38,8 @@ export function createStoatWebVariables(theme: SelectedTheme) {
 
     // font
     "--fonts-primary": `"${theme.interfaceFont}", "Inter", sans-serif`,
-    "--fonts-monospace": `"${theme.monospaceFont}", "Jetbrains Mono", sans-serif`,
+    "--fonts-monospace":
+      `"${theme.monospaceFont}", "Jetbrains Mono", sans-serif`,
 
     // load constants
     ...reduceWithPrefix(themeConstants.borderRadius, "--borderRadius-"),

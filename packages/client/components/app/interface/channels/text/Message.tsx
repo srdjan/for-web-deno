@@ -1,6 +1,5 @@
-import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
+import { createSignal, For, Match, onMount, Show, Switch } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { Message as MessageInterface, WebsiteEmbed } from "stoat.js";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -71,7 +70,6 @@ interface Props {
 export function Message(props: Props) {
   const dayjs = useTime();
   const state = useState();
-  const { t } = useLingui();
   const client = useClient();
 
   const [isHovering, setIsHovering] = createSignal(false);
@@ -109,13 +107,11 @@ export function Message(props: Props) {
       username={
         <div use:floating={floatingUserMenusFromMessage(props.message)}>
           <Username
-            username={
-              props.message.masquerade?.name ??
+            username={props.message.masquerade?.name ??
               props.message.member?.nickname ??
               props.message.author?.displayName ??
               props.message.author?.username ??
-              props.message.username
-            }
+              props.message.username}
             colour={props.message.roleColour!}
           />
         </div>
@@ -127,11 +123,9 @@ export function Message(props: Props) {
         >
           <Avatar
             size={36}
-            src={
-              isHovering()
-                ? props.message.animatedAvatarURL
-                : props.message.avatarURL
-            }
+            src={isHovering()
+              ? props.message.animatedAvatarURL
+              : props.message.avatarURL}
           />
         </div>
       }
@@ -182,52 +176,48 @@ export function Message(props: Props) {
             </Tooltip>
           </Match>
           <Match
-            when={
-              props.message.masquerade &&
-              props.message.authorId === "01FHGJ3NPP7XANQQH8C2BE44ZY"
-            }
+            when={props.message.masquerade &&
+              props.message.authorId === "01FHGJ3NPP7XANQQH8C2BE44ZY"}
           >
             <Tooltip
-              content={t`Message was sent on another platform`}
+              content={"Message was sent on another platform"}
               placement="top"
             >
               <Symbol size={16}>link</Symbol>
             </Tooltip>
           </Match>
           <Match when={props.message.author?.privileged}>
-            <Tooltip content={t`Official Communication`} placement="top">
+            <Tooltip content={"Official Communication"} placement="top">
               <Symbol size={16}>brightness_alert</Symbol>
             </Tooltip>
           </Match>
           <Match when={props.message.author?.bot}>
-            <Tooltip content={t`Bot`} placement="top">
+            <Tooltip content={"Bot"} placement="top">
               <Symbol size={16} fill>
                 smart_toy
               </Symbol>
             </Tooltip>
           </Match>
           <Match when={props.message.webhook}>
-            <Tooltip content={t`Webhook`} placement="top">
+            <Tooltip content={"Webhook"} placement="top">
               <Symbol size={16} fill>
                 cloud
               </Symbol>
             </Tooltip>
           </Match>
           <Match when={props.message.isSuppressed}>
-            <Tooltip content={t`Silent`} placement="top">
+            <Tooltip content={"Silent"} placement="top">
               <Symbol size={16} fill>
                 notifications_off
               </Symbol>
             </Tooltip>
           </Match>
           <Match
-            when={
-              props.message.authorId &&
-              dayjs().diff(decodeTime(props.message.authorId), "day") < 1
-            }
+            when={props.message.authorId &&
+              dayjs().diff(decodeTime(props.message.authorId), "day") < 1}
           >
             <NewUser>
-              <Tooltip content={t`New to Stoat`} placement="top">
+              <Tooltip content={"New to Stoat"} placement="top">
                 <Symbol size={16} fill>
                   spa
                 </Symbol>
@@ -235,27 +225,25 @@ export function Message(props: Props) {
             </NewUser>
           </Match>
           <Match
-            when={
-              props.message.member &&
-              dayjs().diff(props.message.member.joinedAt, "day") < 1
-            }
+            when={props.message.member &&
+              dayjs().diff(props.message.member.joinedAt, "day") < 1}
           >
             <NewUser>
-              <Tooltip content={t`New to the server`} placement="top">
+              <Tooltip content={"New to the server"} placement="top">
                 <Symbol size={16}>spa</Symbol>
               </Tooltip>
             </NewUser>
           </Match>
-          {/* <Match when={props.message.authorId === "01EX2NCWQ0CHS3QJF0FEQS1GR4"}>
+          {
+            /* <Match when={props.message.authorId === "01EX2NCWQ0CHS3QJF0FEQS1GR4"}>
             <span />
             <span>placeholder &middot; </span>
-          </Match> */}
+          </Match> */
+          }
         </Switch>
       }
-      compact={
-        !!props.message.systemMessage ||
-        state.settings.getValue("appearance:compact_mode")
-      }
+      compact={!!props.message.systemMessage ||
+        state.settings.getValue("appearance:compact_mode")}
       infoMatch={
         <Match when={props.message.systemMessage}>
           <SystemMessageIcon
@@ -272,12 +260,11 @@ export function Message(props: Props) {
           menuGenerator={(user) =>
             user
               ? floatingUserMenus(
-                  user!,
-                  // TODO: try to fetch on demand member
-                  props.message.server?.getMember(user!.id),
-                )
-              : {}
-          }
+                user!,
+                // TODO: try to fetch on demand member
+                props.message.server?.getMember(user!.id),
+              )
+              : {}}
           isServer={!!props.message.server}
         />
       </Show>
@@ -313,8 +300,7 @@ export function Message(props: Props) {
           props.message?.channel?.sendMessage({
             content,
             replies: [{ id: props.message.id, mention: true }],
-          })
-        }
+          })}
       />
     </MessageContainer>
   );

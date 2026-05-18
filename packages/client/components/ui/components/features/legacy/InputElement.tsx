@@ -6,8 +6,8 @@ import {
   JSX,
   Match,
   Show,
-  Switch,
   splitProps,
+  Switch,
 } from "solid-js";
 
 import { Text } from "../../design";
@@ -87,8 +87,10 @@ type Metadata = {
   radio: {
     value: string;
     props: {
-      choices: (Choice &
-        Omit<ComponentProps<typeof Radio>, "title" | "value">)[];
+      choices: (
+        & Choice
+        & Omit<ComponentProps<typeof Radio>, "title" | "value">
+      )[];
     };
   };
   // textarea: { value: string; props: ComponentProps<typeof TextArea> };
@@ -103,12 +105,14 @@ export type Value<T extends Type> = Metadata[T]["value"];
 /**
  * Additional component props for given input type
  */
-export type TypeProps<T extends Type> = Omit<
-  Metadata[T]["props"],
-  "value" | "onChange"
-> & {
-  field?: JSX.Element;
-};
+export type TypeProps<T extends Type> =
+  & Omit<
+    Metadata[T]["props"],
+    "value" | "onChange"
+  >
+  & {
+    field?: JSX.Element;
+  };
 
 /**
  * Generic input element
@@ -134,8 +138,7 @@ export function InputElement<T extends Type>(props: Props<T>) {
           <Input
             value={localProps.value() as string}
             onChange={(ev) =>
-              localProps.onChange(ev.currentTarget.value as Value<T>)
-            }
+              localProps.onChange(ev.currentTarget.value as Value<T>)}
             {...innerProps}
           />
         </Match>
@@ -144,8 +147,7 @@ export function InputElement<T extends Type>(props: Props<T>) {
             type="password"
             value={localProps.value() as string}
             onChange={(ev) =>
-              localProps.onChange(ev.currentTarget.value as Value<T>)
-            }
+              localProps.onChange(ev.currentTarget.value as Value<T>)}
             {...innerProps}
           />
         </Match>
@@ -156,19 +158,20 @@ export function InputElement<T extends Type>(props: Props<T>) {
             {...innerProps}
           />
         </Match>
-        {/*<Match when={localProps.type === "colour"}>
+        {
+          /*<Match when={localProps.type === "colour"}>
           <ColourSwatches
             value={value()}
             onChange={(value) => onChange(value as Value<T>)}
             {...innerProps}
           />
-        </Match>*/}
+        </Match>*/
+        }
         <Match when={localProps.type === "combo"}>
           <ComboBox
             value={localProps.value() as string}
             onChange={(ev) =>
-              localProps.onChange(ev.currentTarget.value as Value<T>)
-            }
+              localProps.onChange(ev.currentTarget.value as Value<T>)}
             {...innerProps}
           >
             <For each={(innerProps as unknown as Props<"combo">).options}>

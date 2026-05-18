@@ -79,33 +79,27 @@ export function ParticipantTile(props: TileProps) {
   return (
     <Show when={!isScreenShare() || !isRemoteScreenShareMuted()}>
       <div
-        class={
-          tile({
-            speaking: !isScreenShare() && isSpeaking(),
-            video: isVideo() || isScreenShare(),
-            fullscreen: voice.fullscreen(),
-            ...props,
-          }) + (isScreenShare() ? " vc_tile group" : " vc_tile")
-        }
+        class={tile({
+          speaking: !isScreenShare() && isSpeaking(),
+          video: isVideo() || isScreenShare(),
+          fullscreen: voice.fullscreen(),
+          ...props,
+        }) + (isScreenShare() ? " vc_tile group" : " vc_tile")}
         onClick={() => voice.toggleFocus(track)}
-        use:floating={
-          isScreenShare()
-            ? undefined
-            : {
-                // TODO: Conflicts with focusing, maybe only show if clicking name itself
-                //   userCard: {
-                //     user: user().user!,
-                //     member: user().member,
-                //   },
-                contextMenu: () => (
-                  <UserContextMenu
-                    user={user().user!}
-                    member={user().member}
-                    inVoice
-                  />
-                ),
-              }
-        }
+        use:floating={isScreenShare() ? undefined : {
+          // TODO: Conflicts with focusing, maybe only show if clicking name itself
+          //   userCard: {
+          //     user: user().user!,
+          //     member: user().member,
+          //   },
+          contextMenu: () => (
+            <UserContextMenu
+              user={user().user!}
+              member={user().member}
+              inVoice
+            />
+          ),
+        }}
         style={{ ...getHeight() }}
       >
         <Show
@@ -144,17 +138,19 @@ export function ParticipantTile(props: TileProps) {
           <OverlayInner>
             <OverflowingText>{user().username}</OverflowingText>
             <Row gap="md">
-              {isScreenShare() ? (
-                <Show when={isScreenShareAudioMuted()}>
-                  <Symbol size={18}>no_sound</Symbol>
-                </Show>
-              ) : (
-                <VoiceStatefulUserIcons
-                  userId={participant.identity}
-                  muted={isMuted()}
-                  camera={isVideo()}
-                />
-              )}
+              {isScreenShare()
+                ? (
+                  <Show when={isScreenShareAudioMuted()}>
+                    <Symbol size={18}>no_sound</Symbol>
+                  </Show>
+                )
+                : (
+                  <VoiceStatefulUserIcons
+                    userId={participant.identity}
+                    muted={isMuted()}
+                    camera={isVideo()}
+                  />
+                )}
             </Row>
           </OverlayInner>
         </Overlay>

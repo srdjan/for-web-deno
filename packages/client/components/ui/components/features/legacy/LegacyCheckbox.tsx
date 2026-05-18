@@ -1,5 +1,5 @@
 import { BiRegularCheck } from "solid-icons/bi";
-import { JSX, Show, createSignal, splitProps } from "solid-js";
+import { createSignal, JSX, Show, splitProps } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
@@ -106,19 +106,21 @@ const Checkmark = styled("div", {
   },
 });
 
-type Props = {
-  readonly disabled?: boolean;
+type Props =
+  & {
+    readonly disabled?: boolean;
 
-  readonly title?: JSX.Element;
-  readonly description?: JSX.Element;
+    readonly title?: JSX.Element;
+    readonly description?: JSX.Element;
 
-  readonly name?: string;
-  readonly value?: boolean;
-  readonly onChange?: (state: boolean) => void;
-} & Omit<
-  JSX.LabelHTMLAttributes<HTMLLabelElement>,
-  "value" | "children" | "onChange" | "title"
->;
+    readonly name?: string;
+    readonly value?: boolean;
+    readonly onChange?: (state: boolean) => void;
+  }
+  & Omit<
+    JSX.LabelHTMLAttributes<HTMLLabelElement>,
+    "value" | "children" | "onChange" | "title"
+  >;
 
 /**
  * @deprecated Use Checkbox instead
@@ -155,8 +157,7 @@ export function LegacyCheckbox(props: Props) {
         onChange={() =>
           typeof local.value !== "undefined"
             ? !local.disabled && local.onChange?.(!local.value)
-            : setControlledValue((v) => !v)
-        }
+            : setControlledValue((v) => !v)}
       />
       <Checkmark value={checked()} class="checkmark">
         <BiRegularCheck size={20} class="check" />

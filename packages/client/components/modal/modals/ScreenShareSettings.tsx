@@ -1,4 +1,3 @@
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { createFormControl, createFormGroup } from "solid-forms";
 
 import { useState } from "@revolt/state";
@@ -12,8 +11,6 @@ export function ScreenShareSettingsModal(
   props: DialogProps & Modals & { type: "screen_share_settings" },
 ) {
   const { voice } = useState();
-  const { t } = useLingui();
-
   const group = createFormGroup({
     qualityName: createFormControl<ScreenShareQualityName>(
       voice.screenShareQuality || "low",
@@ -42,11 +39,11 @@ export function ScreenShareSettingsModal(
         props.onCancel();
         props.onClose();
       }}
-      title={t`Screen Share Settings`}
+      title={"Screen Share Settings"}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Go</Trans>,
+          text: <>Go</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -75,7 +72,7 @@ export function ScreenShareSettingsModal(
             })}
           />
           <Form2.Checkbox control={group.controls.dontAsk}>
-            <Trans>Don't ask me again</Trans>
+            <>Don't ask me again</>
           </Form2.Checkbox>
         </Column>
       </form>

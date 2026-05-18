@@ -1,4 +1,4 @@
-import { Component, JSX, Match, Show, Switch, createMemo } from "solid-js";
+import { Component, createMemo, JSX, Match, Show, Switch } from "solid-js";
 
 import { Channel, Server as ServerI } from "stoat.js";
 
@@ -49,15 +49,15 @@ export const Sidebar = (props: {
           openModal({
             type: "create_or_join_server",
             client: client(),
-          })
-        }
+          })}
         menuGenerator={props.menuGenerator}
       />
       <Show
-        when={
-          state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) &&
-          !location.pathname.startsWith("/discover")
-        }
+        when={state.layout.getSectionState(
+          LAYOUT_SECTIONS.PRIMARY_SIDEBAR,
+          true,
+        ) &&
+          !location.pathname.startsWith("/discover")}
       >
         <Switch fallback={<Home />}>
           <Match when={params.server}>
@@ -77,7 +77,7 @@ const Home: Component = () => {
   const client = useClient();
   const state = useState();
   const conversations = createMemo(() =>
-    state.ordering.orderedConversations(client()),
+    state.ordering.orderedConversations(client())
   );
 
   return (
@@ -153,13 +153,11 @@ const Server: Component = () => {
         openServerSettings={openServerSettings}
         menuGenerator={(target) => ({
           contextMenu: () =>
-            target instanceof Channel ? (
-              <ChannelContextMenu channel={target} />
-            ) : target instanceof ServerI ? (
-              <ServerSidebarContextMenu server={target} />
-            ) : (
-              <CategoryContextMenu server={server()} category={target} />
-            ),
+            target instanceof Channel
+              ? <ChannelContextMenu channel={target} />
+              : target instanceof ServerI
+              ? <ServerSidebarContextMenu server={target} />
+              : <CategoryContextMenu server={server()} category={target} />,
         })}
       />
     </Show>

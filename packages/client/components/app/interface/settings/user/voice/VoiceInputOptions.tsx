@@ -1,8 +1,6 @@
 import { createMemo } from "solid-js";
 import { useMediaDeviceSelect } from "solid-livekit-components";
 
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { useState } from "@revolt/state";
 import {
   CategoryButton,
@@ -42,18 +40,14 @@ function SelectInput(props: { kind: MediaDeviceKind }) {
       : "preferredAudioOutputDevice";
 
   const icon = () =>
-    props.kind === "audioinput" ? (
-      <Symbol>mic</Symbol>
-    ) : (
-      <Symbol>speaker</Symbol>
-    );
+    props.kind === "audioinput"
+      ? <Symbol>mic</Symbol>
+      : <Symbol>speaker</Symbol>;
 
   const title = () =>
-    props.kind === "audioinput" ? (
-      <Trans>Select audio input</Trans>
-    ) : (
-      <Trans>Select audio output</Trans>
-    );
+    props.kind === "audioinput"
+      ? <>Select audio input</>
+      : <>Select audio output</>;
 
   const activeId = createMemo(() => {
     const active = media().activeDeviceId();
@@ -68,8 +62,9 @@ function SelectInput(props: { kind: MediaDeviceKind }) {
     let d = devs.find((d) => d.deviceId === "default");
     if (d) opts.default = { title: d.label };
 
-    for (d of devs)
+    for (d of devs) {
       if (d.deviceId !== "default") opts[d.deviceId] = { title: d.label };
+    }
     return opts;
   });
 
@@ -100,16 +95,16 @@ function VolumeSliders() {
   return (
     <Column>
       <Text class="label">
-        <Trans>Output Volume</Trans>
+        <>Output Volume</>
       </Text>
       <Slider
         min={0}
         max={3}
         step={0.1}
         value={state.voice.outputVolume}
-        onInput={(event) =>
-          (state.voice.outputVolume = event.currentTarget.value)
-        }
+        onInput={(
+          event,
+        ) => (state.voice.outputVolume = event.currentTarget.value)}
         labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
       />
     </Column>

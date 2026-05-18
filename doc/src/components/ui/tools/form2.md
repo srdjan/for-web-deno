@@ -1,9 +1,11 @@
 # Using Form2
 
-Form2 is the primary and recommended way to
-handle any complex user input to request pipeline.
+Form2 is the primary and recommended way to handle any complex user input to
+request pipeline.
 
-It is intended to supersede `<Form />` with the design goals of making form declarations a bit more involved to avoid complex implicit behaviours from forming, essentially following KISS philosophy.
+It is intended to supersede `<Form />` with the design goals of making form
+declarations a bit more involved to avoid complex implicit behaviours from
+forming, essentially following KISS philosophy.
 
 @todo add information about how to display general errors!
 
@@ -57,10 +59,11 @@ Then create the form itself in the JSX code:
       <CircularProgress />
     </Show>
   </Row>
-</form>
+</form>;
 ```
 
-There are examples provided throughout the code, just search for `<Form2` in the codebase.
+There are examples provided throughout the code, just search for `<Form2` in the
+codebase.
 
 @todo explain this but...
 

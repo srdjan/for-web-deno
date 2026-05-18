@@ -58,10 +58,12 @@ export function MenuButton(props: Props & JSX.HTMLAttributes<HTMLDivElement>) {
     <div
       {...other}
       classList={{
-        [base({
-          attention: local.attention,
-          size: local.size,
-        })]: true,
+        [
+          base({
+            attention: local.attention,
+            size: local.size,
+          })
+        ]: true,
       }}
       // @codegen directives props=other include=floating
     >
@@ -79,7 +81,10 @@ export function MenuButton(props: Props & JSX.HTMLAttributes<HTMLDivElement>) {
         </span>
       </Show>
       {local.actions && (
-        <Actions class="hover-show" onClick={(e) => e.stopPropagation()}>
+        <Actions
+          class="hover-show"
+          onClick={(e) => e.stopPropagation()}
+        >
           {local.actions}
         </Actions>
       )}

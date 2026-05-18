@@ -23,8 +23,7 @@ export function NavigationRail(props: Props) {
       class={rail()}
       value={props.value()}
       onChange={(e: Event & { currentTarget: HTMLInputElement }) =>
-        props.onValue(e.currentTarget.value)
-      }
+        props.onValue(e.currentTarget.value)}
       contained={props.contained}
     >
       {props.children}

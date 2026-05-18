@@ -1,8 +1,6 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 import { createMemo, createSignal } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { useClient } from "@revolt/client";
 import {
   Avatar,
@@ -23,7 +21,6 @@ import { Modals } from "../types";
 export function AddMembersToGroupModal(
   props: DialogProps & Modals & { type: "add_members_to_group" },
 ) {
-  const { t } = useLingui();
   const client = useClient();
   const { showError } = useModals();
 
@@ -52,10 +49,10 @@ export function AddMembersToGroupModal(
       .users.filter((user) => user.relationship === "Friend")
       .filter((user) => !props.group.recipientIds.has(user.id))
       .filter((user) =>
-        user.displayName.toLowerCase().includes(filterLowercase()),
+        user.displayName.toLowerCase().includes(filterLowercase())
       )
       .toSorted((a, b) => a.displayName.localeCompare(b.displayName))
-      .map((user) => ({ item: user, value: user.id })),
+      .map((user) => ({ item: user, value: user.id }))
   );
 
   const submit = Form2.useSubmitHandler(group, onSubmit);
@@ -65,11 +62,11 @@ export function AddMembersToGroupModal(
       minWidth={420}
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Add friends to group</Trans>}
+      title={<>Add friends to group</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Add</Trans>,
+          text: <>Add</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -84,7 +81,7 @@ export function AddMembersToGroupModal(
           <TextField
             value={filter()}
             variant="filled"
-            placeholder={t`Search for users...`}
+            placeholder={"Search for users..."}
             onKeyUp={(e) => setFilter(e.currentTarget.value)}
           />
 

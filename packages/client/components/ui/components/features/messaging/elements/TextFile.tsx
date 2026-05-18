@@ -1,6 +1,5 @@
-import { Match, Switch, createSignal, onMount } from "solid-js";
+import { createSignal, Match, onMount, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { File } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
@@ -61,15 +60,13 @@ export function TextFile(props: Props) {
     <Container>
       <Switch fallback={<CircularProgress />}>
         <Match
-          when={
-            !loading() &&
+          when={!loading() &&
             !contents() &&
-            (!props.file.size || props.file.size > AUTO_LOAD_MAX_SIZE_BYTES)
-          }
+            (!props.file.size || props.file.size > AUTO_LOAD_MAX_SIZE_BYTES)}
         >
           <Row align justify grow>
             <Button variant="filled" onPress={load}>
-              <Trans>Load file ({humanFileSize(props.file.size ?? 0)})</Trans>
+              <>Load file ({humanFileSize(props.file.size ?? 0)})</>
             </Button>
           </Row>
         </Match>

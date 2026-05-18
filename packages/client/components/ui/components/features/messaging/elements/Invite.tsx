@@ -1,6 +1,5 @@
 import { Match, Suspense, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { useMutation, useQuery } from "@tanstack/solid-query";
 import { PublicChannelInvite, ServerPublicInvite } from "stoat.js";
@@ -51,16 +50,12 @@ export function Invite(props: Props) {
       <Suspense fallback={<CircularProgress />}>
         <Avatar
           size={42}
-          src={
-            query.data instanceof ServerPublicInvite
-              ? query.data.serverIcon?.previewUrl
-              : undefined
-          }
-          fallback={
-            query.data instanceof ServerPublicInvite
-              ? query.data.serverName
-              : undefined
-          }
+          src={query.data instanceof ServerPublicInvite
+            ? query.data.serverIcon?.previewUrl
+            : undefined}
+          fallback={query.data instanceof ServerPublicInvite
+            ? query.data.serverName
+            : undefined}
         />
         <Column gap="none" grow>
           <Text class="title" size="small">
@@ -71,19 +66,16 @@ export function Invite(props: Props) {
           <Text class="label">
             {query.data instanceof ServerPublicInvite
               ? query.data.memberCount
-              : undefined}{" "}
-            members
+              : undefined} members
           </Text>
         </Column>
         <Switch fallback={<Button onPress={() => join.mutate()}>Join</Button>}>
           <Match
-            when={
-              query.data instanceof ServerPublicInvite &&
-              client().servers?.has(query.data.serverId)
-            }
+            when={query.data instanceof ServerPublicInvite &&
+              client().servers?.has(query.data.serverId)}
           >
             <Button isDisabled>
-              <Trans>Joined</Trans>
+              <>Joined</>
             </Button>
           </Match>
         </Switch>

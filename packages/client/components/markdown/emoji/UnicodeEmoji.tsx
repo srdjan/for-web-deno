@@ -72,10 +72,12 @@ export function unicodeEmojiUrl(
  * Display Unicode emoji
  */
 export function UnicodeEmoji(
-  props: { emoji: string; pack?: UnicodeEmojiPacks } & Omit<
-    ComponentProps<typeof EmojiBase>,
-    "loading" | "class" | "alt" | "draggable" | "src"
-  >,
+  props:
+    & { emoji: string; pack?: UnicodeEmojiPacks }
+    & Omit<
+      ComponentProps<typeof EmojiBase>,
+      "loading" | "class" | "alt" | "draggable" | "src"
+    >,
 ) {
   const [local, remote] = splitProps(props, ["emoji"]);
   const state = useState();

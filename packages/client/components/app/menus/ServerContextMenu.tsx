@@ -1,6 +1,5 @@
 import { For, Show } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import dayjs from "dayjs";
 import { Server } from "stoat.js";
 
@@ -57,8 +56,8 @@ export function ServerContextMenu(props: { server: Server }) {
     const channel = props.server.orderedChannels
       .find((category) =>
         category.channels.find((channel) =>
-          channel.havePermission("InviteOthers"),
-        ),
+          channel.havePermission("InviteOthers")
+        )
       )!
       .channels.find((channel) => channel.havePermission("InviteOthers"))!;
 
@@ -132,7 +131,7 @@ export function ServerContextMenu(props: { server: Server }) {
    */
   const permissionInviteOthers = () =>
     props.server.channels.find((channel) =>
-      channel.havePermission("InviteOthers"),
+      channel.havePermission("InviteOthers")
     );
 
   /**
@@ -162,7 +161,7 @@ export function ServerContextMenu(props: { server: Server }) {
     <ContextMenu>
       <Show when={props.server.unread}>
         <ContextMenuButton icon={MdMarkChatRead} onClick={markAsRead}>
-          <Trans>Mark as read</Trans>
+          <>Mark as read</>
         </ContextMenuButton>
         <ContextMenuDivider />
       </Show>
@@ -172,26 +171,24 @@ export function ServerContextMenu(props: { server: Server }) {
         fallback={
           <ContextMenuButton
             onClick={() =>
-              state.notifications.setServerMute(props.server, undefined)
-            }
+              state.notifications.setServerMute(props.server, undefined)}
             symbol={MdDoNotDisturbOff}
             _titleCase={false}
           >
             <Column gap="none">
-              <Trans>Unmute Server</Trans>
+              <>Unmute Server</>
               <Show
                 when={state.notifications.getServerMute(props.server)?.until}
               >
                 <Text class="label" size="small">
-                  <Trans>
+                  <>
                     Muted until{" "}
                     <Time
                       format="datetime"
-                      value={
-                        state.notifications.getServerMute(props.server)!.until
-                      }
+                      value={state.notifications.getServerMute(props.server)!
+                        .until}
                     />
-                  </Trans>
+                  </>
                 </Text>
               </Show>
             </Column>
@@ -200,20 +197,18 @@ export function ServerContextMenu(props: { server: Server }) {
       >
         <ContextMenuSubMenu
           onClick={() => state.notifications.setServerMute(props.server, {})}
-          buttonContent={<Trans>Mute Server</Trans>}
+          buttonContent={<>Mute Server</>}
           symbol={MdDoNotDisturbOn}
         >
           <For
-            each={
-              [
-                [15, <Trans>For 15 minutes</Trans>],
-                [60, <Trans>For 1 hour</Trans>],
-                [180, <Trans>For 3 hours</Trans>],
-                [480, <Trans>For 8 hours</Trans>],
-                [1440, <Trans>For 24 hours</Trans>],
-                [undefined, <Trans>Until I turn it back on</Trans>],
-              ] as const
-            }
+            each={[
+              [15, <>For 15 minutes</>],
+              [60, <>For 1 hour</>],
+              [180, <>For 3 hours</>],
+              [480, <>For 8 hours</>],
+              [1440, <>For 24 hours</>],
+              [undefined, <>Until I turn it back on</>],
+            ] as const}
           >
             {([timeMin, i18n]) => (
               <ContextMenuButton
@@ -222,8 +217,7 @@ export function ServerContextMenu(props: { server: Server }) {
                     until: timeMin
                       ? +dayjs().add(timeMin, "minutes")
                       : undefined,
-                  })
-                }
+                  })}
                 _titleCase={false}
               >
                 {i18n}
@@ -235,95 +229,88 @@ export function ServerContextMenu(props: { server: Server }) {
 
       <ContextMenuSubMenu
         symbol={MdNotificationSettings}
-        buttonContent={<Trans>Notifications</Trans>}
+        buttonContent={<>Notifications</>}
       >
         <ContextMenuButton
           icon={MdNotificationsActive}
           onClick={() => state.notifications.setServer(props.server, "all")}
-          actionSymbol={
-            state.notifications.computeForServer(props.server) === "all"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+          actionSymbol={state.notifications.computeForServer(props.server) ===
+              "all"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>All Messages</Trans>
+          <>All Messages</>
         </ContextMenuButton>
         <ContextMenuButton
           icon={MdAlternateEmail}
           onClick={() => state.notifications.setServer(props.server, "mention")}
-          actionSymbol={
-            state.notifications.computeForServer(props.server) === "mention"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+          actionSymbol={state.notifications.computeForServer(props.server) ===
+              "mention"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>Mentions Only</Trans>
+          <>Mentions Only</>
         </ContextMenuButton>
         <ContextMenuButton
           icon={MdNotificationsOff}
           onClick={() => state.notifications.setServer(props.server, "none")}
-          actionSymbol={
-            state.notifications.computeForServer(props.server) === "none"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+          actionSymbol={state.notifications.computeForServer(props.server) ===
+              "none"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>None</Trans>
+          <>None</>
         </ContextMenuButton>
       </ContextMenuSubMenu>
       <ContextMenuDivider />
 
       <Show when={permissionInviteOthers()}>
         <ContextMenuButton icon={MdPersonAdd} onClick={createInvite}>
-          <Trans>Create invite</Trans>
+          <>Create invite</>
         </ContextMenuButton>
       </Show>
       <Show when={permissionEditIdentity()}>
         <ContextMenuButton icon={MdFace} onClick={editIdentity}>
-          <Trans>Edit your identity</Trans>
+          <>Edit your identity</>
         </ContextMenuButton>
       </Show>
       <Show when={permissionServerSettings()}>
         <ContextMenuButton icon={MdSettings} onClick={openSettings}>
-          <Trans>Open server settings</Trans>
+          <>Open server settings</>
         </ContextMenuButton>
       </Show>
       <Show
-        when={
-          permissionInviteOthers() ||
+        when={permissionInviteOthers() ||
           permissionEditIdentity() ||
-          permissionServerSettings()
-        }
+          permissionServerSettings()}
       >
         <ContextMenuDivider />
       </Show>
 
       <ContextMenuButton icon={MdReport} onClick={report} destructive>
-        <Trans>Report server</Trans>
+        <>Report server</>
       </ContextMenuButton>
       <Show when={!props.server.owner?.self}>
         <ContextMenuButton icon={MdLogout} onClick={leave} destructive>
-          <Trans>Leave server</Trans>
+          <>Leave server</>
         </ContextMenuButton>
       </Show>
 
       <Show
-        when={
-          state.settings.getValue("advanced:admin_panel") &&
-          state.settings.getValue("advanced:copy_id")
-        }
+        when={state.settings.getValue("advanced:admin_panel") &&
+          state.settings.getValue("advanced:copy_id")}
       >
         <ContextMenuDivider />
       </Show>
 
       <Show when={state.settings.getValue("advanced:admin_panel")}>
         <ContextMenuButton icon={MdShield} onClick={openAdminPanel}>
-          <Trans>Admin Panel</Trans>
+          <>Admin Panel</>
         </ContextMenuButton>
       </Show>
       <Show when={state.settings.getValue("advanced:copy_id")}>
         <ContextMenuButton icon={MdBadge} onClick={copyId}>
-          <Trans>Copy server ID</Trans>
+          <>Copy server ID</>
         </ContextMenuButton>
       </Show>
     </ContextMenu>

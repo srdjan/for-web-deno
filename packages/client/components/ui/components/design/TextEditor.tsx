@@ -1,16 +1,16 @@
 import { useFloating } from "solid-floating-ui";
 import {
   Accessor,
-  For,
-  Match,
-  Show,
-  Switch,
   createEffect,
   createMemo,
   createSignal,
+  For,
+  Match,
   on,
   onCleanup,
   onMount,
+  Show,
+  Switch,
 } from "solid-js";
 import { Portal } from "solid-js/web";
 
@@ -110,34 +110,34 @@ interface AutoCompleteView {
   selected: number;
   result:
     | {
-        type: "emoji";
-        matches: MatchEmoji[];
-      }
+      type: "emoji";
+      matches: MatchEmoji[];
+    }
     | {
-        type: "user";
-        matches: MatchUser[];
-      }
+      type: "user";
+      matches: MatchUser[];
+    }
     | {
-        type: "role";
-        matches: ServerRole[];
-      }
+      type: "role";
+      matches: ServerRole[];
+    }
     | {
-        type: "channel";
-        matches: Channel[];
-      };
+      type: "channel";
+      matches: Channel[];
+    };
 }
 
 type MatchEmoji =
   | {
-      type: "unicode";
-      codepoint: string;
-      name: string;
-    }
+    type: "unicode";
+    codepoint: string;
+    name: string;
+  }
   | {
-      type: "custom";
-      id: string;
-      name: string;
-    };
+    type: "custom";
+    id: string;
+    name: string;
+  };
 
 type MatchUser = User | ServerMember;
 
@@ -255,13 +255,12 @@ export function TextEditor(props: Props) {
   const searchSpace = createMemo(() => {
     return {
       emoji: [MAPPED_EMOJI_KEYS, client().emojis.toList()].flat(),
-      users:
-        props.autoCompleteSearchSpace?.members ??
+      users: props.autoCompleteSearchSpace?.members ??
         props.autoCompleteSearchSpace?.users ??
         client().users.toList(),
       roles: props.autoCompleteSearchSpace?.roles ?? [],
-      channels:
-        props.autoCompleteSearchSpace?.channels ?? client().channels.toList(),
+      channels: props.autoCompleteSearchSpace?.channels ??
+        client().channels.toList(),
     };
   });
 
@@ -284,7 +283,7 @@ export function TextEditor(props: Props) {
         case "emoji": {
           const matches: MatchEmoji[] = [];
           const emoji = space.emoji.sort((a, b) =>
-            a.name.localeCompare(b.name),
+            a.name.localeCompare(b.name)
           );
 
           for (let i = 0; i < emoji.length && matches.length < 10; i++) {
@@ -294,15 +293,15 @@ export function TextEditor(props: Props) {
               matches.push(
                 id.length === 26
                   ? {
-                      type: "custom",
-                      id,
-                      name: emote.name,
-                    }
+                    type: "custom",
+                    id,
+                    name: emote.name,
+                  }
                   : {
-                      type: "unicode",
-                      codepoint: emojiMapping[id as keyof typeof emojiMapping],
-                      name: emote.name,
-                    },
+                    type: "unicode",
+                    codepoint: emojiMapping[id as keyof typeof emojiMapping],
+                    name: emote.name,
+                  },
               );
             }
           }
@@ -317,7 +316,7 @@ export function TextEditor(props: Props) {
         case "user": {
           const matches: MatchUser[] = [];
           const users = space.users.sort((a, b) =>
-            a.displayName!.localeCompare(b.displayName!),
+            a.displayName!.localeCompare(b.displayName!)
           );
 
           let i = -1;
@@ -342,7 +341,7 @@ export function TextEditor(props: Props) {
         case "role": {
           const matches: ServerRole[] = [];
           const roles = space.roles.sort((a, b) =>
-            a.name.localeCompare(b.name),
+            a.name.localeCompare(b.name)
           );
 
           let i = -1;
@@ -363,7 +362,7 @@ export function TextEditor(props: Props) {
         case "channel": {
           const matches: Channel[] = [];
           const channels = space.channels.sort((a, b) =>
-            a.name.localeCompare(b.name),
+            a.name.localeCompare(b.name)
           );
 
           let i = -1;
@@ -402,171 +401,170 @@ export function TextEditor(props: Props) {
 
   // eslint-disable-next-line solid/reactivity
   const autoCompletePlugin = props.autoCompleteSearchSpace
-    ? // (AC3.) define the triggers
-      autocomplete({
-        triggers: [
-          { name: "channel", trigger: "#" },
-          { name: "user", trigger: "@" },
-          { name: "role", trigger: "%" },
-          { name: "emoji", trigger: ":" },
-        ],
-        reducer(action) {
-          const name = action.type?.name;
-          switch (action.kind) {
-            case ActionKind.open:
-              updateAutoComplete(name!, action.filter);
-              return true;
-            case ActionKind.close:
-              updateAutoComplete(name!);
-              return false;
-            case ActionKind.up:
-              setAutoComplete((ac) =>
-                ac
-                  ? {
-                      ...ac,
-                      selected:
-                        (ac.selected - 1 + ac.result.matches.length) %
-                        ac.result.matches.length,
-                    }
-                  : undefined,
-              );
-              return true;
-            case ActionKind.down:
-              setAutoComplete((ac) =>
-                ac
-                  ? {
-                      ...ac,
-                      selected: (ac.selected + 1) % ac.result.matches.length,
-                    }
-                  : undefined,
-              );
-              return true;
-            case ActionKind.enter: {
-              // (AC4.) define how to insert the new node
-              const ac = autoComplete();
-              switch (ac?.result?.type) {
-                case "emoji": {
-                  const match = ac.result.matches[ac.selected];
+    // (AC3.) define the triggers
+    ? autocomplete({
+      triggers: [
+        { name: "channel", trigger: "#" },
+        { name: "user", trigger: "@" },
+        { name: "role", trigger: "%" },
+        { name: "emoji", trigger: ":" },
+      ],
+      reducer(action) {
+        const name = action.type?.name;
+        switch (action.kind) {
+          case ActionKind.open:
+            updateAutoComplete(name!, action.filter);
+            return true;
+          case ActionKind.close:
+            updateAutoComplete(name!);
+            return false;
+          case ActionKind.up:
+            setAutoComplete((ac) =>
+              ac
+                ? {
+                  ...ac,
+                  selected: (ac.selected - 1 + ac.result.matches.length) %
+                    ac.result.matches.length,
+                }
+                : undefined
+            );
+            return true;
+          case ActionKind.down:
+            setAutoComplete((ac) =>
+              ac
+                ? {
+                  ...ac,
+                  selected: (ac.selected + 1) % ac.result.matches.length,
+                }
+                : undefined
+            );
+            return true;
+          case ActionKind.enter: {
+            // (AC4.) define how to insert the new node
+            const ac = autoComplete();
+            switch (ac?.result?.type) {
+              case "emoji": {
+                const match = ac.result.matches[ac.selected];
 
-                  let tr = action.view.state.tr.deleteRange(
+                let tr = action.view.state.tr.deleteRange(
+                  action.range.from,
+                  action.range.to,
+                );
+
+                if (match.type == "unicode") {
+                  tr = tr.insert(
                     action.range.from,
-                    action.range.to,
-                  );
-
-                  if (match.type == "unicode") {
-                    tr = tr.insert(
-                      action.range.from,
-                      schema.nodes.rfm_unicode_emoji.createAndFill({
-                        id: match.codepoint,
-                        pack: applicationState.settings.getValue(
+                    schema.nodes.rfm_unicode_emoji.createAndFill({
+                      id: match.codepoint,
+                      pack: applicationState.settings.getValue(
+                        "appearance:unicode_emoji",
+                      ),
+                      src: unicodeEmojiUrl(
+                        applicationState.settings.getValue(
                           "appearance:unicode_emoji",
                         ),
-                        src: unicodeEmojiUrl(
-                          applicationState.settings.getValue(
-                            "appearance:unicode_emoji",
-                          ),
-                          match.codepoint,
-                        ),
-                      })!,
-                    );
-                  } else {
-                    tr = tr.insert(
-                      action.range.from,
-                      schema.nodes.rfm_custom_emoji.createAndFill({
-                        id: match.id,
-                        src: `https://cdn.revoltusercontent.com/emojis/${match.id}`,
-                      })!,
-                    );
-                  }
-
-                  action.view.dispatch(tr);
-
-                  return true;
-                }
-                case "user": {
-                  const match = ac.result.matches[ac.selected];
-
-                  let tr = action.view.state.tr.deleteRange(
-                    action.range.from,
-                    action.range.to,
-                  );
-
-                  tr = tr.insert(
-                    action.range.from,
-                    schema.nodes.rfm_user_mention.createAndFill({
-                      id:
-                        match instanceof ServerMember
-                          ? match.id.user
-                          : match.id,
-                      username: match.displayName,
-                      avatar: match.animatedAvatarURL,
+                        match.codepoint,
+                      ),
                     })!,
                   );
-
-                  action.view.dispatch(tr);
-
-                  return true;
-                }
-                case "role": {
-                  const match = ac.result.matches[ac.selected];
-
-                  let tr = action.view.state.tr.deleteRange(
-                    action.range.from,
-                    action.range.to,
-                  );
-
+                } else {
                   tr = tr.insert(
                     action.range.from,
-                    schema.nodes.rfm_role_mention.createAndFill({
+                    schema.nodes.rfm_custom_emoji.createAndFill({
                       id: match.id,
-                      name: match.name,
+                      src:
+                        `https://cdn.revoltusercontent.com/emojis/${match.id}`,
                     })!,
                   );
-
-                  action.view.dispatch(tr);
-
-                  return true;
                 }
-                case "channel": {
-                  const match = ac.result.matches[ac.selected];
 
-                  let tr = action.view.state.tr.deleteRange(
-                    action.range.from,
-                    action.range.to,
-                  );
+                action.view.dispatch(tr);
 
-                  tr = tr.insert(
-                    action.range.from,
-                    schema.nodes.rfm_channel_mention.createAndFill({
-                      id: match.id,
-                      name: match.name,
-                    })!,
-                  );
-
-                  action.view.dispatch(tr);
-
-                  return true;
-                }
+                return true;
               }
+              case "user": {
+                const match = ac.result.matches[ac.selected];
 
-              return false;
+                let tr = action.view.state.tr.deleteRange(
+                  action.range.from,
+                  action.range.to,
+                );
+
+                tr = tr.insert(
+                  action.range.from,
+                  schema.nodes.rfm_user_mention.createAndFill({
+                    id: match instanceof ServerMember
+                      ? match.id.user
+                      : match.id,
+                    username: match.displayName,
+                    avatar: match.animatedAvatarURL,
+                  })!,
+                );
+
+                action.view.dispatch(tr);
+
+                return true;
+              }
+              case "role": {
+                const match = ac.result.matches[ac.selected];
+
+                let tr = action.view.state.tr.deleteRange(
+                  action.range.from,
+                  action.range.to,
+                );
+
+                tr = tr.insert(
+                  action.range.from,
+                  schema.nodes.rfm_role_mention.createAndFill({
+                    id: match.id,
+                    name: match.name,
+                  })!,
+                );
+
+                action.view.dispatch(tr);
+
+                return true;
+              }
+              case "channel": {
+                const match = ac.result.matches[ac.selected];
+
+                let tr = action.view.state.tr.deleteRange(
+                  action.range.from,
+                  action.range.to,
+                );
+
+                tr = tr.insert(
+                  action.range.from,
+                  schema.nodes.rfm_channel_mention.createAndFill({
+                    id: match.id,
+                    name: match.name,
+                  })!,
+                );
+
+                action.view.dispatch(tr);
+
+                return true;
+              }
             }
-            default:
-              updateAutoComplete(name!, action.filter);
-              return false;
+
+            return false;
           }
-        },
-      })
+          default:
+            updateAutoComplete(name!, action.filter);
+            return false;
+        }
+      },
+    })
     : [];
 
   function selectAutoCompleteItem(selected: number) {
     setAutoComplete((ac) =>
       ac
         ? {
-            ...ac,
-            selected,
-          }
-        : undefined,
+          ...ac,
+          selected,
+        }
+        : undefined
     );
   }
 
@@ -647,8 +645,9 @@ export function TextEditor(props: Props) {
 
               if (
                 state.doc.rangeHasMark(start, end, schema.marks.strikethrough)
-              )
+              ) {
                 return null;
+              }
 
               return state.tr
                 .replaceRangeWith(
@@ -671,8 +670,9 @@ export function TextEditor(props: Props) {
               if (operatorBegin.length === operatorEnd.length) {
                 if (operatorBegin.length === 2) return null;
 
-                if (state.doc.rangeHasMark(start, end, schema.marks.em))
+                if (state.doc.rangeHasMark(start, end, schema.marks.em)) {
                   return null;
+                }
 
                 return state.tr
                   .replaceRangeWith(
@@ -696,8 +696,9 @@ export function TextEditor(props: Props) {
               if (!text.length) return null;
 
               if (operatorBegin.length === operatorEnd.length) {
-                if (state.doc.rangeHasMark(start, end, schema.marks.strong))
+                if (state.doc.rangeHasMark(start, end, schema.marks.strong)) {
                   return null;
+                }
 
                 return state.tr
                   .replaceRangeWith(
@@ -758,11 +759,13 @@ export function TextEditor(props: Props) {
       focus: () => setFocused(true),
       blur: () => setFocused(false),
       keydown: (_, event) => {
-        if (event.key === "ArrowUp" && !value().length)
+        if (event.key === "ArrowUp" && !value().length) {
           return props.onPreviousContext?.();
+        }
 
-        if (event.key === "Enter" && !event.shiftKey && props.onComplete)
+        if (event.key === "Enter" && !event.shiftKey && props.onComplete) {
           return;
+        }
 
         props.onTyping?.();
       },
@@ -961,11 +964,11 @@ function Suggestions(props: {
                 <Name>{match.displayName}</Name>
                 {match instanceof ServerMember &&
                   match.displayName !== match.user?.username && (
-                    <>
-                      {" "}
-                      @{match.user?.username}#{match.user?.discriminator}
-                    </>
-                  )}
+                  <>
+                    {" "}
+                    @{match.user?.username}#{match.user?.discriminator}
+                  </>
+                )}
               </Entry>
             )}
           </For>

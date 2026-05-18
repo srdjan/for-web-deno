@@ -1,4 +1,4 @@
-import { Component, Match, Switch, createMemo } from "solid-js";
+import { Component, createMemo, Match, Switch } from "solid-js";
 
 import { useClient } from "@revolt/client";
 import { Navigate, useParams } from "@revolt/routing";

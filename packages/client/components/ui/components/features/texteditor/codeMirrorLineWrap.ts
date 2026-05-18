@@ -7,8 +7,8 @@ function measureTextWidth(text: string, font: string): number {
   // Cache the canvas element
   const canvas: HTMLCanvasElement =
     (measureTextWidth as unknown as { canvas: HTMLCanvasElement }).canvas ??
-    ((measureTextWidth as unknown as { canvas: HTMLCanvasElement }).canvas =
-      document.createElement("canvas"));
+      ((measureTextWidth as unknown as { canvas: HTMLCanvasElement }).canvas =
+        document.createElement("canvas"));
   const context = canvas.getContext("2d");
   if (context === null) return 0;
   context.font = font;

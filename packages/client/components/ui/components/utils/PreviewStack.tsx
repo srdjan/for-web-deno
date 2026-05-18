@@ -52,9 +52,11 @@ function StackElement<T>(props: {
   onMount(() =>
     setTimeout(() => {
       if (ref) {
-        ref.style.transform = `translate(-50%, -50%) rotate(${props.item[1]}deg) translate(0, -30px)`;
+        ref.style.transform = `translate(-50%, -50%) rotate(${
+          props.item[1]
+        }deg) translate(0, -30px)`;
       }
-    }),
+    })
   );
 
   return <Child ref={ref}>{props.children(props.item[0])}</Child>;

@@ -35,8 +35,7 @@ export function SettingsContent(props: {
               <Breadcrumbs
                 elements={props.page()!.split("/")}
                 renderElement={(key) =>
-                  props.title(props.list() as SettingsList<never>, key)
-                }
+                  props.title(props.list() as SettingsList<never>, key)}
                 navigate={(keys) => navigate(keys.join("/"))}
               />
             </Text>

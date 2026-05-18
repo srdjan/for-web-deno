@@ -1,12 +1,11 @@
 import { JSXElement, Match, Suspense, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { useQuery } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
 
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
-import { Button, Checkbox, CircularProgress, Text, iconSize } from "@revolt/ui";
+import { Button, Checkbox, CircularProgress, iconSize, Text } from "@revolt/ui";
 
 import MdWarning from "@material-design-icons/svg/round/warning.svg?component-solid";
 
@@ -49,12 +48,10 @@ export function AgeGate(props: {
     <Suspense fallback={<CircularProgress />}>
       <Switch fallback={props.children}>
         <Match
-          when={
-            props.enabled &&
+          when={props.enabled &&
             (geoQuery.isLoading ||
               geoQuery.error ||
-              (geoQuery.data && geoQuery.data.isAgeRestrictedGeo))
-          }
+              (geoQuery.data && geoQuery.data.isAgeRestrictedGeo))}
         >
           <Base>
             <MdWarning {...iconSize("8em")} />
@@ -63,18 +60,18 @@ export function AgeGate(props: {
             </Text>
 
             <Text class="body" size="large">
-              {geoQuery.data?.countryCode == "GB" ? (
-                <Trans>
-                  This channel is not available in your region while we review
-                  options on legal compliance.
-                </Trans>
-              ) : (
-                <Trans>This content is not available in your region.</Trans>
-              )}
+              {geoQuery.data?.countryCode == "GB"
+                ? (
+                  <>
+                    This channel is not available in your region while we review
+                    options on legal compliance.
+                  </>
+                )
+                : <>This content is not available in your region.</>}
             </Text>
 
             <Button variant="text" onPress={() => history.back()}>
-              <Trans>Back</Trans>
+              <>Back</>
             </Button>
           </Base>
         </Match>
@@ -86,7 +83,7 @@ export function AgeGate(props: {
             </Text>
 
             <Text class="body" size="large">
-              <Trans>This channel is marked as mature.</Trans>
+              <>This channel is marked as mature.</>
             </Text>
 
             <Confirmation>
@@ -96,26 +93,27 @@ export function AgeGate(props: {
                   false,
                 )}
                 onChange={() =>
-                  state.layout.toggleSectionState(LAYOUT_SECTIONS.MATURE, false)
-                }
+                  state.layout.toggleSectionState(
+                    LAYOUT_SECTIONS.MATURE,
+                    false,
+                  )}
               />
               <Text class="body" size="large">
-                <Trans>I confirm that I am at least 18 years old.</Trans>
+                <>I confirm that I am at least 18 years old.</>
               </Text>
             </Confirmation>
 
             <Actions>
               <Button variant="text" onPress={() => history.back()}>
-                <Trans>Back</Trans>
+                <>Back</>
               </Button>
               <Button
                 variant="filled"
                 onPress={() =>
                   confirmed() &&
-                  state.layout.setSectionState(props.contentId + "-nsfw", true)
-                }
+                  state.layout.setSectionState(props.contentId + "-nsfw", true)}
               >
-                <Trans>Enter Channel</Trans>
+                <>Enter Channel</>
               </Button>
             </Actions>
           </Base>

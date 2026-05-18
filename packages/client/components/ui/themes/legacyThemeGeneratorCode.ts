@@ -1,11 +1,11 @@
 import {
+  argbFromHex,
   ColorGroup,
   Hct,
-  Scheme,
-  TonalPalette,
-  argbFromHex,
   hexFromArgb,
+  Scheme,
   themeFromSourceColor,
+  TonalPalette,
 } from "@material/material-color-utilities";
 
 import { DefaultTheme } from "./legacyStyled";
@@ -104,12 +104,12 @@ export const legacyThemeUnsetShim: (
     },
   } as Record<
     | `status-${
-        | "online"
-        | "idle"
-        | "focus"
-        | "busy"
-        | "streaming"
-        | "invisible"}`
+      | "online"
+      | "idle"
+      | "focus"
+      | "busy"
+      | "streaming"
+      | "invisible"}`
     | "success"
     | "warning"
     | "error",
@@ -137,10 +137,10 @@ export const legacyThemeUnsetShim: (
   function materialColour(base: keyof Scheme, tone?: number) {
     return tone
       ? hexFromArgb(
-          materialTheme.tones[base]
-            .getHct(darkMode ? 100 - tone : tone)
-            .toInt(),
-        )
+        materialTheme.tones[base]
+          .getHct(darkMode ? 100 - tone : tone)
+          .toInt(),
+      )
       : materialTheme.scheme[base];
   }
 
@@ -237,10 +237,12 @@ export const legacyThemeUnsetShim: (
         94,
       ),
       "component-avatar-fallback-foreground": materialColour("onBackground"),
-      "component-avatar-fallback-contrast-background":
-        materialColour("primary"),
-      "component-avatar-fallback-contrast-foreground":
-        materialColour("onPrimary"),
+      "component-avatar-fallback-contrast-background": materialColour(
+        "primary",
+      ),
+      "component-avatar-fallback-contrast-foreground": materialColour(
+        "onPrimary",
+      ),
       // Component: Context Menu
       "component-context-menu-background": materialColour("surfaceVariant", 97),
       "component-context-menu-foreground": materialColour("onSurface"),
@@ -267,12 +269,16 @@ export const legacyThemeUnsetShim: (
       "sidebar-members-foreground": materialColour("onPrimaryContainer"),
       "sidebar-header-background": materialColour("onBackground", 94),
       "sidebar-header-foreground": materialColour("onPrimaryContainer"),
-      "sidebar-header-transparent-background": `rgba(${hexToRgb(
-        materialColour("onBackground", 94),
-      )}, 0.75)`,
-      "sidebar-header-with-image-text-background": `rgba(${hexToRgb(
-        materialColour("onBackground"),
-      )}, 0.5)`,
+      "sidebar-header-transparent-background": `rgba(${
+        hexToRgb(
+          materialColour("onBackground", 94),
+        )
+      }, 0.75)`,
+      "sidebar-header-with-image-text-background": `rgba(${
+        hexToRgb(
+          materialColour("onBackground"),
+        )
+      }, 0.5)`,
       "sidebar-header-with-image-text-foreground": materialColour("background"),
       "sidebar-server-list-foreground": materialColour("onBackground", 80),
       "sidebar-channels-category-foreground": materialColour(
@@ -282,9 +288,11 @@ export const legacyThemeUnsetShim: (
 
       // Messaging: Interface
       "messaging-channel-header-divider": materialColour("onBackground", 80),
-      "messaging-indicator-background": `rgba(${hexToRgb(
-        materialColour("background", 94),
-      )}, 0.50)`,
+      "messaging-indicator-background": `rgba(${
+        hexToRgb(
+          materialColour("background", 94),
+        )
+      }, 0.50)`,
       "messaging-indicator-foreground": materialColour("onBackground"),
       "messaging-indicator-reply-enabled": materialColour("primary"),
       "messaging-indicator-reply-disabled": materialColour("onBackground", 60),
@@ -319,26 +327,36 @@ export const legacyThemeUnsetShim: (
         "onBackground",
         90,
       ),
-      "messaging-component-code-block-background":
-        materialColour("surfaceVariant"),
-      "messaging-component-code-block-foreground":
-        materialColour("onSurfaceVariant"),
-      "messaging-component-code-block-language-background":
-        materialColour("primary"),
-      "messaging-component-code-block-language-foreground":
-        materialColour("onPrimary"),
-      "messaging-component-blockquote-background":
-        materialColour("surfaceVariant"),
-      "messaging-component-blockquote-foreground":
-        materialColour("onSurfaceVariant"),
-      "messaging-component-text-embed-background":
-        materialColour("surfaceVariant"),
-      "messaging-component-text-embed-foreground":
-        materialColour("onSurfaceVariant"),
-      "messaging-component-attachment-background":
-        materialColour("surfaceVariant"),
-      "messaging-component-attachment-foreground":
-        materialColour("onSurfaceVariant"),
+      "messaging-component-code-block-background": materialColour(
+        "surfaceVariant",
+      ),
+      "messaging-component-code-block-foreground": materialColour(
+        "onSurfaceVariant",
+      ),
+      "messaging-component-code-block-language-background": materialColour(
+        "primary",
+      ),
+      "messaging-component-code-block-language-foreground": materialColour(
+        "onPrimary",
+      ),
+      "messaging-component-blockquote-background": materialColour(
+        "surfaceVariant",
+      ),
+      "messaging-component-blockquote-foreground": materialColour(
+        "onSurfaceVariant",
+      ),
+      "messaging-component-text-embed-background": materialColour(
+        "surfaceVariant",
+      ),
+      "messaging-component-text-embed-foreground": materialColour(
+        "onSurfaceVariant",
+      ),
+      "messaging-component-attachment-background": materialColour(
+        "surfaceVariant",
+      ),
+      "messaging-component-attachment-foreground": materialColour(
+        "onSurfaceVariant",
+      ),
       "messaging-component-message-divider-background": materialColour(
         "onSurfaceVariant",
         80,
@@ -347,23 +365,29 @@ export const legacyThemeUnsetShim: (
         "onSurfaceVariant",
         60,
       ),
-      "messaging-component-message-divider-unread-background":
-        materialColour("primary"),
-      "messaging-component-message-divider-unread-foreground":
-        materialColour("onPrimary"),
+      "messaging-component-message-divider-unread-background": materialColour(
+        "primary",
+      ),
+      "messaging-component-message-divider-unread-foreground": materialColour(
+        "onPrimary",
+      ),
       "messaging-component-reaction-background": materialColour(
         "onBackground",
         97,
       ),
       "messaging-component-reaction-foreground": materialColour("onBackground"),
-      "messaging-component-reaction-selected-background":
-        materialColour("primaryContainer"),
-      "messaging-component-reaction-selected-foreground":
-        materialColour("onPrimaryContainer"),
-      "messaging-component-mention-background":
-        materialColour("surfaceVariant"),
-      "messaging-component-mention-foreground":
-        materialColour("onSurfaceVariant"),
+      "messaging-component-reaction-selected-background": materialColour(
+        "primaryContainer",
+      ),
+      "messaging-component-reaction-selected-foreground": materialColour(
+        "onPrimaryContainer",
+      ),
+      "messaging-component-mention-background": materialColour(
+        "surfaceVariant",
+      ),
+      "messaging-component-mention-foreground": materialColour(
+        "onSurfaceVariant",
+      ),
 
       // Settings
       "settings-background": materialColour("secondary", 92),

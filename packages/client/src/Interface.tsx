@@ -1,4 +1,4 @@
-import { JSX, Match, Switch, createEffect } from "solid-js";
+import { createEffect, JSX, Match, Switch } from "solid-js";
 
 import { Server } from "stoat.js";
 import { styled } from "styled-system/jsx";
@@ -85,11 +85,9 @@ const Interface = (props: { children: JSX.Element }) => {
                   contextMenu: () => {
                     return (
                       <>
-                        {target instanceof Server ? (
-                          <ServerContextMenu server={target} />
-                        ) : (
-                          <ChannelContextMenu channel={target} />
-                        )}
+                        {target instanceof Server
+                          ? <ServerContextMenu server={target} />
+                          : <ChannelContextMenu channel={target} />}
                       </>
                     );
                   },

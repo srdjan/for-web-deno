@@ -5,7 +5,6 @@ import {
   BiSolidTrash,
 } from "solid-icons/bi";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { Channel } from "stoat.js";
 
 import { useClient } from "@revolt/client";
@@ -26,15 +25,13 @@ const Config: SettingsConfiguration<Channel> = {
    */
   title(ctx, key) {
     const client = useClient();
-    const { t } = useLingui();
-
     if (key.startsWith("webhooks/")) {
       const webhook = client().channelWebhooks.get(key.substring(9));
       if (webhook) return webhook.name;
     }
 
     if (key.startsWith("permissions/")) {
-      if (key === "permissions/default") return t`Default Permissions`;
+      if (key === "permissions/default") return "Default Permissions";
 
       return ctx.context.server?.roles.get(key.substring(12))?.name ?? "";
     }
@@ -110,23 +107,21 @@ const Config: SettingsConfiguration<Channel> = {
             {
               id: "overview",
               icon: <BiSolidInfoCircle size={20} />,
-              title: <Trans>Overview</Trans>,
+              title: <>Overview</>,
             },
             {
-              hidden:
-                channel.type === "SavedMessages" ||
+              hidden: channel.type === "SavedMessages" ||
                 !channel.havePermission("ManagePermissions"),
               id: "permissions",
               icon: <BiRegularListUl size={20} />,
-              title: <Trans>Permissions</Trans>,
+              title: <>Permissions</>,
             },
             {
-              hidden:
-                !channel.havePermission("ManageWebhooks") &&
+              hidden: !channel.havePermission("ManageWebhooks") &&
                 import.meta.env.DEV,
               id: "webhooks",
               icon: <BiSolidCloud size={20} />,
-              title: <Trans>Webhooks</Trans>,
+              title: <>Webhooks</>,
             },
           ],
         },
@@ -137,11 +132,14 @@ const Config: SettingsConfiguration<Channel> = {
           entries: [
             {
               icon: (
-                <BiSolidTrash size={20} color="var(--md-sys-color-error)" />
+                <BiSolidTrash
+                  size={20}
+                  color="var(--md-sys-color-error)"
+                />
               ),
               title: (
                 <ColouredText colour="var(--md-sys-color-error)">
-                  <Trans>Delete Channel</Trans>
+                  <>Delete Channel</>
                 </ColouredText>
               ),
               onClick() {

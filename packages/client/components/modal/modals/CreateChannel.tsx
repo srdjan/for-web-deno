@@ -1,7 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
-
 import { useNavigate } from "@revolt/routing";
 import { Column, Dialog, DialogProps, Form2, Radio2 } from "@revolt/ui";
 
@@ -14,7 +12,6 @@ import { Modals } from "../types";
 export function CreateChannelModal(
   props: DialogProps & Modals & { type: "create_channel" },
 ) {
-  const { t } = useLingui();
   const navigate = useNavigate();
   const { showError } = useModals();
 
@@ -48,11 +45,11 @@ export function CreateChannelModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Create channel</Trans>}
+      title={<>Create channel</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Create</Trans>,
+          text: <>Create</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -70,15 +67,15 @@ export function CreateChannelModal(
             counter
             name="name"
             control={group.controls.name}
-            label={t`Channel Name`}
+            label={"Channel Name"}
           />
 
           <Form2.Radio control={group.controls.type}>
             <Radio2.Option value="Text">
-              <Trans>Text Channel</Trans>
+              <>Text Channel</>
             </Radio2.Option>
             <Radio2.Option value="Voice">
-              <Trans>Voice Channel</Trans>
+              <>Voice Channel</>
             </Radio2.Option>
           </Form2.Radio>
         </Column>

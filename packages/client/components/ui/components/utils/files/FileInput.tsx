@@ -1,4 +1,4 @@
-import { Match, Show, Switch, splitProps } from "solid-js";
+import { Match, Show, splitProps, Switch } from "solid-js";
 
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";

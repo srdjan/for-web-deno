@@ -1,4 +1,4 @@
-import { Show, createRenderEffect, on, splitProps } from "solid-js";
+import { createRenderEffect, on, Show, splitProps } from "solid-js";
 import { JSX } from "solid-js/jsx-runtime";
 
 import { AriaButtonProps, createButton } from "@solid-aria/button";
@@ -7,19 +7,21 @@ import { cva } from "styled-system/css/cva";
 import { Ripple } from "./Ripple";
 import { typography } from "./Text";
 
-type Props = Omit<
-  Parameters<typeof button>[0] &
-    AriaButtonProps &
-    JSX.DirectiveAttributes &
-    Pick<
+type Props =
+  & Omit<
+    & Parameters<typeof button>[0]
+    & AriaButtonProps
+    & JSX.DirectiveAttributes
+    & Pick<
       JSX.ButtonHTMLAttributes<HTMLButtonElement>,
       "role" | "tabIndex" | "aria-selected"
     >,
-  "onClick" | "_permitAnimation" | "disabled"
-> & {
-  groupActive?: boolean;
-  bg?: string;
-};
+    "onClick" | "_permitAnimation" | "disabled"
+  >
+  & {
+    groupActive?: boolean;
+    bg?: string;
+  };
 
 /**
  * Buttons prompt most actions in a UI
@@ -101,9 +103,7 @@ export function Button(props: Props) {
 
   const shape = () =>
     style.group
-      ? style.groupActive !== (style.group === "standard")
-        ? "round"
-        : "square"
+      ? style.groupActive !== (style.group === "standard") ? "round" : "square"
       : style.shape;
 
   const variant = () =>

@@ -1,12 +1,11 @@
-import { Show, createSignal } from "solid-js";
+import { createSignal, Show } from "solid-js";
 
 import { ServerMember, User } from "stoat.js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { Tooltip } from "@revolt/ui";
-import { Avatar, Ripple, UserStatus, typography } from "../../design";
+import { Avatar, Ripple, typography, UserStatus } from "../../design";
 import { Row } from "../../layout";
 
 export function ProfileBanner(props: {
@@ -17,8 +16,6 @@ export function ProfileBanner(props: {
   onClickAvatar?: (e: MouseEvent) => void;
   width: 2 | 3;
 }) {
-  const { t } = useLingui();
-
   const [isCopied, setIsCopied] = createSignal(false);
 
   function copyUsername() {
@@ -40,7 +37,8 @@ export function ProfileBanner(props: {
   return (
     <Banner
       style={{
-        "background-image": `linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.7)), url('${props.bannerUrl}')`,
+        "background-image":
+          `linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.7)), url('${props.bannerUrl}')`,
       }}
       isLink={typeof props.onClick !== "undefined"}
       onClick={props.onClick}
@@ -61,17 +59,15 @@ export function ProfileBanner(props: {
         />
         <UserShort>
           <Show
-            when={
-              (props.member?.displayName ?? props.user.displayName) !==
-              props.user.username
-            }
+            when={(props.member?.displayName ?? props.user.displayName) !==
+              props.user.username}
           >
             <span class={css({ fontWeight: 600 })}>
               {props.member?.displayName ?? props.user.displayName}
             </span>
           </Show>
           <Tooltip
-            content={isCopied() ? t`Copied!` : t`Click to copy username`}
+            content={isCopied() ? "Copied!" : "Click to copy username"}
             placement="top"
           >
             <Username onClick={onUsernameClick}>

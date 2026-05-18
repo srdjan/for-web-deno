@@ -1,6 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { ulid } from "ulid";
 
 import { Dialog, DialogProps, Form2 } from "@revolt/ui";
@@ -14,7 +13,6 @@ import { Modals } from "../types";
 export function CreateCategoryModal(
   props: DialogProps & Modals & { type: "create_category" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
   const group = createFormGroup({
@@ -46,11 +44,11 @@ export function CreateCategoryModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Create a new category</Trans>}
+      title={<>Create a new category</>}
       actions={[
-        { text: <Trans>Close</Trans> },
+        { text: <>Close</> },
         {
-          text: <Trans>Create</Trans>,
+          text: <>Create</>,
           onClick: () => {
             onSubmit();
             return false;
@@ -67,7 +65,7 @@ export function CreateCategoryModal(
           counter
           name="name"
           control={group.controls.name}
-          label={t`Name`}
+          label={"Name"}
         />
       </form>
     </Dialog>

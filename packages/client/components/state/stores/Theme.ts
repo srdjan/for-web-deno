@@ -206,8 +206,7 @@ export class Theme extends AbstractStore {
           messageSize: opts.messageSize,
           messageGroupSpacing: opts.messageGroupSpacing,
           preset: "you",
-          darkMode:
-            opts.mode === "dark" ||
+          darkMode: opts.mode === "dark" ||
             (opts.mode === "system" && this.prefersDark()),
 
           accent: opts.m3Accent,

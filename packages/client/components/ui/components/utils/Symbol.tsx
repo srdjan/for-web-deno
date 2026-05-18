@@ -1,4 +1,4 @@
-import { JSX, createMemo, splitProps } from "solid-js";
+import { createMemo, JSX, splitProps } from "solid-js";
 
 import { css } from "styled-system/css";
 import { splitCssProps, styled } from "styled-system/jsx";
@@ -65,7 +65,9 @@ export function Symbol(rawProps: Props & HTMLStyledProps<"span">) {
   });
 
   const memoFontVarSettings = createMemo(() => {
-    return `"FILL" ${local.fill ? 1 : 0}, "wght" 400, "GRAD" ${local.grade ?? 0}${
+    return `"FILL" ${local.fill ? 1 : 0}, "wght" 400, "GRAD" ${
+      local.grade ?? 0
+    }${
       (local.opticalSize ?? "auto") === "auto"
         ? ""
         : `, "opsz" ${local.opticalSize}`
@@ -82,7 +84,7 @@ export function Symbol(rawProps: Props & HTMLStyledProps<"span">) {
       }}
       aria-hidden="true"
       {...restProps}
-      // @codegen directives props=props include=floating
     />
-  );
+  ) // @codegen directives props=props include=floating
+  ;
 }

@@ -1,6 +1,5 @@
 import { createEffect, createMemo, Match, on, Show, Switch } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { Channel, ServerMember, User } from "stoat.js";
 import { styled } from "styled-system/jsx";
@@ -106,7 +105,7 @@ export function ServerMemberSidebar(props: Props) {
     const [members] = stage1();
     if (props.channel.potentiallyRestrictedChannel) {
       return members.filter((member) =>
-        member.hasPermission(props.channel, "ViewChannel"),
+        member.hasPermission(props.channel, "ViewChannel")
       );
     } else {
       return members;
@@ -299,7 +298,7 @@ export function GroupMemberSidebar(props: Props) {
       <Deferred>
         <VirtualContainer
           items={props.channel.recipients.toSorted((a, b) =>
-            a.displayName.localeCompare(b.displayName),
+            a.displayName.localeCompare(b.displayName)
           )}
           scrollTarget={props.scrollTargetElement}
           itemSize={{ height: 42 }}
@@ -383,8 +382,6 @@ function Member(props: {
   member?: ServerMember;
   group?: Channel;
 }) {
-  const { t } = useLingui();
-
   /**
    * Create user information
    */
@@ -397,14 +394,14 @@ function Member(props: {
   const status = () =>
     (props.user ?? props.member?.user)?.statusMessage((s) =>
       s === "Online"
-        ? t`Online`
+        ? "Online"
         : s === "Busy"
-          ? t`Busy`
-          : s === "Focus"
-            ? t`Focus`
-            : s === "Idle"
-              ? t`Idle`
-              : t`Offline`,
+        ? "Busy"
+        : s === "Focus"
+        ? "Focus"
+        : s === "Idle"
+        ? "Idle"
+        : "Offline"
     );
 
   return (
@@ -418,9 +415,9 @@ function Member(props: {
     >
       <MenuButton
         size="normal"
-        attention={
-          (props.user ?? props.member?.user)?.online ? "active" : "muted"
-        }
+        attention={(props.user ?? props.member?.user)?.online
+          ? "active"
+          : "muted"}
         icon={
           <Avatar
             src={user().avatar}

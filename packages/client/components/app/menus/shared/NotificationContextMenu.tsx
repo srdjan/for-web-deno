@@ -1,6 +1,5 @@
 import { For, Match, Show, Switch } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import dayjs from "dayjs";
 import { Channel } from "stoat.js";
 
@@ -29,26 +28,24 @@ export function NotificationContextMenu(props: { channel: Channel }) {
         fallback={
           <ContextMenuButton
             onClick={() =>
-              state.notifications.setChannelMute(props.channel, undefined)
-            }
+              state.notifications.setChannelMute(props.channel, undefined)}
             symbol={MdDoNotDisturbOff}
             _titleCase={false}
           >
             <Column gap="none">
-              <Trans>Unmute Channel</Trans>
+              <>Unmute Channel</>
               <Show
                 when={state.notifications.getChannelMute(props.channel)?.until}
               >
                 <Text class="label" size="small">
-                  <Trans>
+                  <>
                     Muted until{" "}
                     <Time
                       format="datetime"
-                      value={
-                        state.notifications.getChannelMute(props.channel)!.until
-                      }
+                      value={state.notifications.getChannelMute(props.channel)!
+                        .until}
                     />
-                  </Trans>
+                  </>
                 </Text>
               </Show>
             </Column>
@@ -57,20 +54,18 @@ export function NotificationContextMenu(props: { channel: Channel }) {
       >
         <ContextMenuSubMenu
           onClick={() => state.notifications.setChannelMute(props.channel, {})}
-          buttonContent={<Trans>Mute Channel</Trans>}
+          buttonContent={<>Mute Channel</>}
           symbol={MdDoNotDisturbOn}
         >
           <For
-            each={
-              [
-                [15, <Trans>For 15 minutes</Trans>],
-                [60, <Trans>For 1 hour</Trans>],
-                [180, <Trans>For 3 hours</Trans>],
-                [480, <Trans>For 8 hours</Trans>],
-                [1440, <Trans>For 24 hours</Trans>],
-                [undefined, <Trans>Until I turn it back on</Trans>],
-              ] as const
-            }
+            each={[
+              [15, <>For 15 minutes</>],
+              [60, <>For 1 hour</>],
+              [180, <>For 3 hours</>],
+              [480, <>For 8 hours</>],
+              [1440, <>For 24 hours</>],
+              [undefined, <>Until I turn it back on</>],
+            ] as const}
           >
             {([timeMin, i18n]) => (
               <ContextMenuButton
@@ -79,8 +74,7 @@ export function NotificationContextMenu(props: { channel: Channel }) {
                     until: timeMin
                       ? +dayjs().add(timeMin, "minutes")
                       : undefined,
-                  })
-                }
+                  })}
                 _titleCase={false}
               >
                 {i18n}
@@ -92,44 +86,38 @@ export function NotificationContextMenu(props: { channel: Channel }) {
 
       <ContextMenuSubMenu
         symbol={MdNotificationSettings}
-        buttonContent={<Trans>Notifications</Trans>}
+        buttonContent={<>Notifications</>}
       >
         <ContextMenuButton
           onClick={() =>
-            state.notifications.setChannel(props.channel, undefined)
-          }
-          actionSymbol={
-            typeof state.notifications.getChannel(props.channel) === "undefined"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+            state.notifications.setChannel(props.channel, undefined)}
+          actionSymbol={typeof state.notifications.getChannel(props.channel) ===
+              "undefined"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
           <Column gap="none">
-            <Show when={props.channel.server} fallback={<Trans>Default</Trans>}>
-              <Trans>Server Default</Trans>
+            <Show when={props.channel.server} fallback={<>Default</>}>
+              <>Server Default</>
             </Show>
             <Text class="label" size="small">
-              <Switch fallback={<Trans>None</Trans>}>
+              <Switch fallback={<>None</>}>
                 <Match
-                  when={
-                    props.channel.server
-                      ? state.notifications.computeForServer(
-                          props.channel.server!,
-                        ) === "all"
-                      : true
-                  }
+                  when={props.channel.server
+                    ? state.notifications.computeForServer(
+                      props.channel.server!,
+                    ) === "all"
+                    : true}
                 >
-                  <Trans>All Messages</Trans>
+                  <>All Messages</>
                 </Match>
                 <Match
-                  when={
-                    props.channel.server &&
+                  when={props.channel.server &&
                     state.notifications.computeForServer(
-                      props.channel.server!,
-                    ) === "mention"
-                  }
+                        props.channel.server!,
+                      ) === "mention"}
                 >
-                  <Trans>Mentions Only</Trans>
+                  <>Mentions Only</>
                 </Match>
               </Switch>
             </Text>
@@ -139,37 +127,31 @@ export function NotificationContextMenu(props: { channel: Channel }) {
         <ContextMenuButton
           icon={MdNotificationsActive}
           onClick={() => state.notifications.setChannel(props.channel, "all")}
-          actionSymbol={
-            state.notifications.getChannel(props.channel) === "all"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+          actionSymbol={state.notifications.getChannel(props.channel) === "all"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>All Messages</Trans>
+          <>All Messages</>
         </ContextMenuButton>
         <ContextMenuButton
           icon={MdAlternateEmail}
           onClick={() =>
-            state.notifications.setChannel(props.channel, "mention")
-          }
-          actionSymbol={
-            state.notifications.getChannel(props.channel) === "mention"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+            state.notifications.setChannel(props.channel, "mention")}
+          actionSymbol={state.notifications.getChannel(props.channel) ===
+              "mention"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>Mentions Only</Trans>
+          <>Mentions Only</>
         </ContextMenuButton>
         <ContextMenuButton
           icon={MdNotificationsOff}
           onClick={() => state.notifications.setChannel(props.channel, "none")}
-          actionSymbol={
-            state.notifications.getChannel(props.channel) === "none"
-              ? MdRadioButtonChecked
-              : MdRadioButtonUnchecked
-          }
+          actionSymbol={state.notifications.getChannel(props.channel) === "none"
+            ? MdRadioButtonChecked
+            : MdRadioButtonUnchecked}
         >
-          <Trans>None</Trans>
+          <>None</>
         </ContextMenuButton>
       </ContextMenuSubMenu>
     </>

@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { Dialog, DialogProps } from "@revolt/ui";
 
 import { useMutation } from "@tanstack/solid-query";
@@ -22,19 +20,19 @@ export function ResetBotTokenModal(
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Reset {props.bot.user!.username}'s token?</Trans>}
+      title={<>Reset {props.bot.user!.username}'s token?</>}
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <>Cancel</> },
         {
-          text: <Trans>Reset</Trans>,
+          text: <>Reset</>,
           onClick: () => resetToken.mutateAsync(),
         },
       ]}
     >
-      <Trans>
+      <>
         This will invalidate the current token and stop any existing instances
         of the bot from running.
-      </Trans>
+      </>
     </Dialog>
   );
 }

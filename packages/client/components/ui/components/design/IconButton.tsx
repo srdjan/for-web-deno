@@ -8,13 +8,13 @@ import { Ripple } from "./Ripple";
 import { typography } from "./Text";
 
 type Props = Omit<
-  Parameters<typeof iconButton2>[0] &
-    AriaButtonProps &
-    JSX.DirectiveAttributes &
-    Pick<
-      JSX.ButtonHTMLAttributes<HTMLButtonElement>,
-      "role" | "tabIndex" | "aria-selected"
-    >,
+  & Parameters<typeof iconButton2>[0]
+  & AriaButtonProps
+  & JSX.DirectiveAttributes
+  & Pick<
+    JSX.ButtonHTMLAttributes<HTMLButtonElement>,
+    "role" | "tabIndex" | "aria-selected"
+  >,
   "onClick" | "disabled"
 >;
 

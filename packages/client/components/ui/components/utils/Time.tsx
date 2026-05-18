@@ -1,4 +1,4 @@
-import { type JSX, createSignal, onCleanup } from "solid-js";
+import { createSignal, type JSX, onCleanup } from "solid-js";
 
 import { useTime } from "@revolt/i18n";
 
@@ -35,10 +35,12 @@ export function formatTime(
       case "calendar":
         return dayjs(options.value).calendar(options.referenceTime);
       case "datetime":
-        return `${formatTime(dayjs, {
-          format: "date",
-          value: options.value,
-        })} ${formatTime(dayjs, { format: "time", value: options.value })}`;
+        return `${
+          formatTime(dayjs, {
+            format: "date",
+            value: options.value,
+          })
+        } ${formatTime(dayjs, { format: "time", value: options.value })}`;
       case "date":
       case "dateNormal":
         return dayjs(options.value).format("DD/MM/YYYY");
@@ -78,13 +80,11 @@ export function Time(props: Props) {
 
   return (
     <time
-      datetime={
-        props.value instanceof Date ||
-        typeof props.value === "number" ||
-        typeof props.value === "string"
-          ? new Date(props.value).toISOString()
-          : undefined
-      }
+      datetime={props.value instanceof Date ||
+          typeof props.value === "number" ||
+          typeof props.value === "string"
+        ? new Date(props.value).toISOString()
+        : undefined}
     >
       {time()}
     </time>

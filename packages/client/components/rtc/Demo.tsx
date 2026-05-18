@@ -1,14 +1,14 @@
 import { Match, Show, Switch } from "solid-js";
 import {
+  isTrackReference,
   TrackLoop,
   TrackReference,
-  VideoTrack,
-  isTrackReference,
   useEnsureParticipant,
   useIsMuted,
   useIsSpeaking,
   useTrackRefContext,
   useTracks,
+  VideoTrack,
 } from "solid-livekit-components";
 
 import { Track } from "livekit-client";
@@ -23,9 +23,9 @@ import {
   Button,
   Column,
   IconButton,
+  iconSize,
   OverflowingText,
   Row,
-  iconSize,
 } from "@revolt/ui";
 
 import MdHeadsetOff from "@material-design-icons/svg/outlined/headset_off.svg?component-solid";
@@ -56,7 +56,6 @@ export function RoomParticipants() {
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
-
         // display: 'grid',
         // gridAutoRows:'1fr',
         // gridTemplateColumns:'repeat(auto-fill, minmax(0, 1fr))',
@@ -162,12 +161,10 @@ export function LeParticipant() {
         }
       >
         <Match
-          when={
-            isTrackReference(track) &&
+          when={isTrackReference(track) &&
             (track.publication?.kind === "video" ||
               track.source === Track.Source.Camera ||
-              track.source === Track.Source.ScreenShare)
-          }
+              track.source === Track.Source.ScreenShare)}
         >
           <VideoTrack
             style={{ "grid-area": "1/1" }}
@@ -298,12 +295,10 @@ export function Demo(props: { channel: Channel }) {
           <Show when={voice.state() !== "READY"}>
             <div
               use:floating={{
-                tooltip: props.channel.havePermission("Speak")
-                  ? undefined
-                  : {
-                      placement: "top",
-                      content: "No permission to speak",
-                    },
+                tooltip: props.channel.havePermission("Speak") ? undefined : {
+                  placement: "top",
+                  content: "No permission to speak",
+                },
               }}
             >
               <IconButton
@@ -346,9 +341,11 @@ export function Demo(props: { channel: Channel }) {
           </Switch>
 
           <Show when={voice.state() !== "READY"}>
-            {/* <Button variant="secondary">
+            {
+              /* <Button variant="secondary">
               <MdHeadset {...iconSize(20)} />
-            </Button> */}
+            </Button> */
+            }
 
             <div
               use:floating={{

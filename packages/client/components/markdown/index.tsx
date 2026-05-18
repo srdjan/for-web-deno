@@ -1,4 +1,4 @@
-import { ComponentProps, JSX, createEffect, createSignal, on } from "solid-js";
+import { ComponentProps, createEffect, createSignal, JSX, on } from "solid-js";
 
 import "katex/dist/katex.min.css";
 import { all } from "lowlight";
@@ -19,30 +19,30 @@ import { RenderCodeblock } from "./plugins/Codeblock";
 import { RenderAnchor } from "./plugins/anchors";
 import { remarkChannels } from "./plugins/channels";
 import {
-  RenderCustomEmoji,
   customEmojiHandler,
   remarkCustomEmoji,
+  RenderCustomEmoji,
 } from "./plugins/customEmoji";
 import { remarkHtmlToText } from "./plugins/htmlToText";
 import {
-  RenderMention,
   mentionHandler,
   remarkMentions,
+  RenderMention,
 } from "./plugins/mentions";
 import { remarkLinkify } from "./plugins/remarkLinkify";
 import {
-  RenderSpoiler,
   remarkSpoiler,
+  RenderSpoiler,
   spoilerHandler,
 } from "./plugins/spoiler";
 import {
-  RenderTimestamp,
   remarkTimestamps,
+  RenderTimestamp,
   timestampHandler,
 } from "./plugins/timestamps";
 import {
-  RenderUnicodeEmoji,
   remarkUnicodeEmoji,
+  RenderUnicodeEmoji,
   unicodeEmojiHandler,
 } from "./plugins/unicodeEmoji";
 import { remarkInsertBreaks, sanitise } from "./sanitise";

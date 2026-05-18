@@ -1,5 +1,3 @@
-import { Trans } from "@lingui-solid/solid/macro";
-
 import { CategoryButton, Checkbox, iconSize } from "@revolt/ui";
 
 import MdNotifications from "@material-design-icons/svg/outlined/notifications.svg?component-solid";
@@ -16,14 +14,15 @@ export default function Notifications() {
         onClick={() => void 0}
         icon={<MdNotifications {...iconSize(22)} />}
         description={
-          <Trans>
+          <>
             Receive notifications while the app is open and in the background.
-          </Trans>
+          </>
         }
       >
-        <Trans>Enable Desktop Notifications</Trans>
+        <>Enable Desktop Notifications</>
       </CategoryButton>
-      {/* <FormGroup>
+      {
+        /* <FormGroup>
         <CategoryButton
           action={<Checkbox value onChange={(value) => void value} />}
           onClick={() => void 0}
@@ -34,9 +33,10 @@ export default function Notifications() {
         >
           {t("app.settings.pages.notifications.enable_push")}
         </CategoryButton>
-      </FormGroup> */}
+      </FormGroup> */
+      }
       <CategoryButton.Collapse
-        title={<Trans>Sounds</Trans>}
+        title={<>Sounds</>}
         icon={<MdSpeaker {...iconSize(22)} />}
       >
         <CategoryButton
@@ -44,28 +44,28 @@ export default function Notifications() {
           onClick={() => void 0}
           icon="blank"
         >
-          <Trans>Message Received</Trans>
+          <>Message Received</>
         </CategoryButton>
         <CategoryButton
           action={<Checkbox onChange={(value) => void value} />}
           onClick={() => void 0}
           icon="blank"
         >
-          <Trans>Message Sent</Trans>
+          <>Message Sent</>
         </CategoryButton>
         <CategoryButton
           action={<Checkbox checked onChange={(value) => void value} />}
           onClick={() => void 0}
           icon="blank"
         >
-          <Trans>User Joined Call</Trans>
+          <>User Joined Call</>
         </CategoryButton>
         <CategoryButton
           action={<Checkbox checked onChange={(value) => void value} />}
           onClick={() => void 0}
           icon="blank"
         >
-          <Trans>User Left Call</Trans>
+          <>User Left Call</>
         </CategoryButton>
       </CategoryButton.Collapse>
     </CategoryButton.Group>

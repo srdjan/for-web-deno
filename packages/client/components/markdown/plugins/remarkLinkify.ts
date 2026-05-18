@@ -21,9 +21,9 @@ export const remarkLinkify: Plugin = () => (tree) => {
       const newNodes: (
         | { type: "text"; value: string }
         | {
-            type: "link";
-            children: { type: "text"; value: string }[];
-          }
+          type: "link";
+          children: { type: "text"; value: string }[];
+        }
       )[] = [
         {
           type: "text",

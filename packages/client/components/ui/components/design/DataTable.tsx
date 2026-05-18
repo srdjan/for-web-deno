@@ -1,13 +1,12 @@
 import {
-  For,
-  JSXElement,
-  Show,
   createEffect,
   createSignal,
+  For,
+  JSXElement,
   on,
+  Show,
 } from "solid-js";
 
-import { Trans } from "@lingui-solid/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import MdChevronLeft from "@material-design-icons/svg/outlined/chevron_left.svg?component-solid";
@@ -69,8 +68,9 @@ export function DataTable(props: Props) {
             <TableRow>
               <Cell colspan={props.columns.length}>
                 <Pagination>
-                  {/* <Row align>
-                    <Trans>Rows per page:</Trans>
+                  {
+                    /* <Row align>
+                    <>Rows per page:</>
                     <TextField.Select
                       value="12"
                       variant="outlined"
@@ -84,16 +84,16 @@ export function DataTable(props: Props) {
                       <MenuItem value="50">50</MenuItem>
                       <MenuItem value="100">100</MenuItem>
                     </TextField.Select>
-                  </Row> */}
+                  </Row> */
+                  }
 
-                  <Trans>
+                  <>
                     {page() * itemsPerPage() + 1}-
                     {Math.min(
                       props.itemCount!,
                       page() * itemsPerPage() + itemsPerPage(),
-                    )}{" "}
-                    of {props.itemCount}
-                  </Trans>
+                    )} of {props.itemCount}
+                  </>
 
                   <Row>
                     <Button

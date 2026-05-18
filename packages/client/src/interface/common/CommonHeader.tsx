@@ -1,7 +1,6 @@
 import { BiRegularChevronLeft, BiRegularChevronRight } from "solid-icons/bi";
 import { JSX, Match, Switch } from "solid-js";
 
-import { useLingui } from "@lingui-solid/solid/macro";
 import { css } from "styled-system/css";
 
 import { useState } from "@revolt/state";
@@ -14,18 +13,15 @@ import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
  */
 export function HeaderIcon(props: { children: JSX.Element }) {
   const state = useState();
-  const { t } = useLingui();
-
   return (
     <div
       class={container}
       onClick={() =>
-        state.layout.toggleSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true)
-      }
+        state.layout.toggleSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true)}
       use:floating={{
         tooltip: {
           placement: "bottom",
-          content: t`Toggle main sidebar`,
+          content: "Toggle main sidebar",
         },
       }}
     >

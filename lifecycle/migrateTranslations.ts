@@ -31,7 +31,11 @@ const STRINGs = [...source_gettext.matchAll(RE_GETTEXT)].map((r) => r[1]);
 
 // -- debug
 console.info(
-  `There are ${Object.keys(STRING_MAPPING).length} original strings with ${STRINGs.length} targets. We can re-use ${STRINGs.filter((x) => STRING_MAPPING[x]).length} strings.`,
+  `There are ${
+    Object.keys(STRING_MAPPING).length
+  } original strings with ${STRINGs.length} targets. We can re-use ${
+    STRINGs.filter((x) => STRING_MAPPING[x]).length
+  } strings.`,
 );
 
 // 3. copy STRINGs into new gettext

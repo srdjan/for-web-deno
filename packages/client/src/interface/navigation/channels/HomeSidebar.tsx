@@ -1,6 +1,5 @@
-import { Match, Show, Switch, createMemo, splitProps } from "solid-js";
+import { createMemo, Match, Show, splitProps, Switch } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { Channel } from "stoat.js";
 import { css } from "styled-system/css";
@@ -14,12 +13,12 @@ import { useLocation, useNavigate } from "@revolt/routing";
 import {
   Avatar,
   Deferred,
+  iconSize,
   MenuButton,
   OverflowingText,
   Tooltip,
-  UserStatus,
-  iconSize,
   typography,
+  UserStatus,
 } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -50,7 +49,6 @@ interface Props {
  * Display home navigation and conversations
  */
 export const HomeSidebar = (props: Props) => {
-  const { t } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
   const location = useLocation();
@@ -70,7 +68,7 @@ export const HomeSidebar = (props: Props) => {
       <div ref={scrollTargetElement} use:invisibleScrollable>
         <List>
           <SidebarTitle>
-            <Trans>Conversations</Trans>
+            <>Conversations</>
           </SidebarTitle>
 
           <a href="/app">
@@ -80,7 +78,7 @@ export const HomeSidebar = (props: Props) => {
               attention={location.pathname === "/app" ? "selected" : "normal"}
             >
               <ButtonTitle>
-                <Trans>Home</Trans>
+                <>Home</>
               </ButtonTitle>
             </MenuButton>
           </a>
@@ -91,12 +89,12 @@ export const HomeSidebar = (props: Props) => {
             <MenuButton
               size="normal"
               icon={<Symbol>group</Symbol>}
-              attention={
-                location.pathname === "/friends" ? "selected" : "normal"
-              }
+              attention={location.pathname === "/friends"
+                ? "selected"
+                : "normal"}
             >
               <ButtonTitle>
-                <Trans>Friends</Trans>
+                <>Friends</>
                 <div style={{ flex: "1 1 auto" }} />
                 <Show when={pendingRequests()}>
                   <PendingBadge>{pendingRequests()} requests</PendingBadge>
@@ -116,7 +114,7 @@ export const HomeSidebar = (props: Props) => {
                 onClick={() => props.openSavedNotes(navigate)}
               >
                 <ButtonTitle>
-                  <Trans>Saved Notes</Trans>
+                  <>Saved Notes</>
                 </ButtonTitle>
               </MenuButton>
             }
@@ -126,14 +124,13 @@ export const HomeSidebar = (props: Props) => {
                 <MenuButton
                   size="normal"
                   icon={<Symbol>note_stack</Symbol>}
-                  attention={
-                    props.channelId && savedNotesChannelId() === props.channelId
-                      ? "selected"
-                      : "normal"
-                  }
+                  attention={props.channelId &&
+                      savedNotesChannelId() === props.channelId
+                    ? "selected"
+                    : "normal"}
                 >
                   <ButtonTitle>
-                    <Trans>Saved Notes</Trans>
+                    <>Saved Notes</>
                   </ButtonTitle>
                 </MenuButton>
               </a>
@@ -150,12 +147,11 @@ export const HomeSidebar = (props: Props) => {
                 openModal({
                   type: "create_group",
                   client: client(),
-                })
-              }
+                })}
               use:floating={{
                 tooltip: {
                   placement: "right",
-                  content: t`Create a new group`,
+                  content: "Create a new group",
                 },
               }}
             >
@@ -261,14 +257,12 @@ const NameStatusStack = styled("div", {
  * Single conversation entry
  */
 function Entry(
-  props: { channel: Channel; active: boolean } /*& Omit<
+  props: { channel: Channel; active: boolean }, /*& Omit<
     ComponentProps<typeof Link>,
     "href"
-  >*/,
+  >*/
 ) {
   const [local, remote] = splitProps(props, ["channel", "active"]);
-
-  const { t } = useLingui();
   const { openModal } = useModals();
 
   /**
@@ -277,34 +271,30 @@ function Entry(
   const status = () =>
     local.channel.recipient?.statusMessage((s) =>
       s === "Online"
-        ? t`Online`
+        ? "Online"
         : s === "Busy"
-          ? t`Busy`
-          : s === "Focus"
-            ? t`Focus`
-            : s === "Idle"
-              ? t`Idle`
-              : t`Offline`,
+        ? "Busy"
+        : s === "Focus"
+        ? "Focus"
+        : s === "Idle"
+        ? "Idle"
+        : "Offline"
     );
 
   return (
     <a {...remote} href={`/channel/${local.channel.id}`}>
       <MenuButton
         size="normal"
-        alert={
-          !local.active &&
+        alert={!local.active &&
           local.channel.unread &&
-          (local.channel.mentions?.size || true)
-        }
-        attention={
-          local.active
-            ? "selected"
-            : local.channel.muted
-              ? "muted"
-              : local.channel.unread
-                ? "active"
-                : "normal"
-        }
+          (local.channel.mentions?.size || true)}
+        attention={local.active
+          ? "selected"
+          : local.channel.muted
+          ? "muted"
+          : local.channel.unread
+          ? "active"
+          : "normal"}
         icon={
           <Switch>
             <Match when={local.channel.type === "Group"}>
@@ -345,14 +335,14 @@ function Entry(
         }
         use:floating={{
           contextMenu: () =>
-            local.channel.type === "DirectMessage" ? (
-              <UserContextMenu
-                user={local.channel.recipient!}
-                channel={local.channel}
-              />
-            ) : (
-              <ChannelContextMenu channel={local.channel} />
-            ),
+            local.channel.type === "DirectMessage"
+              ? (
+                <UserContextMenu
+                  user={local.channel.recipient!}
+                  channel={local.channel}
+                />
+              )
+              : <ChannelContextMenu channel={local.channel} />,
         }}
       >
         <NameStatusStack>
@@ -362,11 +352,7 @@ function Entry(
                 <TextWithEmoji content={local.channel.name!} />
               </OverflowingText>
               <span class={typography({ class: "_status" })}>
-                {/* <Plural
-                  value={local.channel.recipientIds.size}
-                  one="# Member"
-                  other="# Members"
-                /> */}
+                {/* {local.channel.recipientIds.size === 1 ? `${local.channel.recipientIds.size} Member` : `${local.channel.recipientIds.size} Members`} */}
                 {local.channel.recipientIds.size}{" "}
                 {local.channel.recipientIds.size > 1 ? `Members` : "Member"}
               </span>

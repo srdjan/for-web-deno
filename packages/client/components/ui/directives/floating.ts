@@ -1,8 +1,8 @@
 import {
   type Accessor,
-  type JSX,
   createEffect,
   createSignal,
+  type JSX,
   on,
   onCleanup,
 } from "solid-js";
@@ -36,7 +36,7 @@ export function registerFloatingElement(element: FloatingElement) {
  */
 export function unregisterFloatingElement(element: HTMLElement) {
   setFloatingElements((elements) =>
-    elements.filter((entry) => entry.element !== element),
+    elements.filter((entry) => entry.element !== element)
   );
 }
 
@@ -159,10 +159,9 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
       () => accessor().tooltip,
       (tooltip) => {
         if (tooltip) {
-          element.ariaLabel =
-            typeof tooltip.content === "string"
-              ? tooltip.content
-              : tooltip!.aria!;
+          element.ariaLabel = typeof tooltip.content === "string"
+            ? tooltip.content
+            : tooltip!.aria!;
 
           element.addEventListener("mouseenter", onMouseEnter);
           element.addEventListener("mouseleave", onMouseLeave);

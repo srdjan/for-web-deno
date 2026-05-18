@@ -1,15 +1,14 @@
 import {
   Accessor,
+  createMemo,
+  createSignal,
   JSX,
   Match,
   Show,
-  Switch,
-  createMemo,
-  createSignal,
   splitProps,
+  Switch,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui-solid/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import type { User } from "stoat.js";
 import { styled } from "styled-system/jsx";
@@ -26,11 +25,11 @@ import {
   List,
   ListItem,
   ListSubheader,
+  main,
   NavigationRail,
   NavigationRailItem,
   OverflowingText,
   UserStatus,
-  main,
 } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -56,7 +55,6 @@ const Base = styled("div", {
  * Friends menu
  */
 export function Friends() {
-  const { t } = useLingui();
   const client = useClient();
   const { openModal } = useModals();
 
@@ -108,7 +106,7 @@ export function Friends() {
         <HeaderIcon>
           <Symbol>group</Symbol>
         </HeaderIcon>
-        <Trans>Friends</Trans>
+        <>Friends</>
       </Header>
 
       <main class={main()}>
@@ -127,12 +125,11 @@ export function Friends() {
                   openModal({
                     type: "add_friend",
                     client: client(),
-                  })
-                }
+                  })}
                 use:floating={{
                   tooltip: {
                     placement: "right",
-                    content: t`Add a new friend`,
+                    content: "Add a new friend",
                   },
                 }}
               >
@@ -144,16 +141,16 @@ export function Friends() {
               icon={<Symbol>waving_hand</Symbol>}
               value="online"
             >
-              <Trans>Online</Trans>
+              <>Online</>
             </NavigationRailItem>
             <NavigationRailItem icon={<Symbol>all_inbox</Symbol>} value="all">
-              <Trans>All</Trans>
+              <>All</>
             </NavigationRailItem>
             <NavigationRailItem
               icon={<Symbol>notifications</Symbol>}
               value="pending"
             >
-              <Trans>Pending</Trans>
+              <>Pending</>
               <Show when={pending()}>
                 <Badge slot="badge" variant="large">
                   {pending()}
@@ -161,7 +158,7 @@ export function Friends() {
               </Show>
             </NavigationRailItem>
             <NavigationRailItem icon={<Symbol>block</Symbol>} value="blocked">
-              <Trans>Blocked</Trans>
+              <>Blocked</>
             </NavigationRailItem>
           </NavigationRail>
 
@@ -227,7 +224,7 @@ function People(props: {
 
       <Show when={props.users.length === 0}>
         <ListItem disabled>
-          <Trans>Nobody here right now!</Trans>
+          <>Nobody here right now!</>
         </ListItem>
       </Show>
 
@@ -271,10 +268,12 @@ const ContainerListEntry = styled("div", {
  * Single user entry
  */
 function Entry(
-  props: { user: User } & Omit<
-    JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
-    "href"
-  >,
+  props:
+    & { user: User }
+    & Omit<
+      JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
+      "href"
+    >,
 ) {
   const { openModal } = useModals();
   const [local, remote] = splitProps(props, ["user"]);
@@ -292,9 +291,9 @@ function Entry(
           slot="icon"
           size={36}
           src={local.user.animatedAvatarURL}
-          holepunch={
-            props.user.relationship === "Friend" ? "bottom-right" : "none"
-          }
+          holepunch={props.user.relationship === "Friend"
+            ? "bottom-right"
+            : "none"}
           overlay={
             <Show when={props.user.relationship === "Friend"}>
               <UserStatus.Graphic
