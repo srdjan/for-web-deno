@@ -35,6 +35,15 @@ export async function copyPublic(
   }
 }
 
+export async function copyHtmx(outdir: string): Promise<void> {
+  const source = new URL(
+    import.meta.resolve("npm:htmx.org@4.0.0-beta3/dist/htmx.min.js"),
+  );
+  const target = resolve(outdir, "assets", "htmx-4.0.0-beta3.min.js");
+  await Deno.mkdir(resolve(outdir, "assets"), { recursive: true });
+  await Deno.writeTextFile(target, await Deno.readTextFile(source));
+}
+
 export function rewriteEntryScript(html: string, scriptHref: string): string {
   return html.replace(
     ENTRY_SCRIPT_RE,

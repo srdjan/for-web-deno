@@ -34,6 +34,13 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
    * Hydrate external context
    */
   hydrate(): void {
+    const legacySession = readLegacySessionCookie();
+    if (legacySession) {
+      this.setSession(legacySession);
+      clearLegacySessionCookie();
+      return;
+    }
+
     if (CONFIGURATION.DEVELOPMENT_TOKEN && CONFIGURATION.DEVELOPMENT_USER_ID) {
       this.setSession({
         _id: CONFIGURATION.DEVELOPMENT_SESSION_ID ?? "0",
@@ -111,4 +118,40 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
       this.set("session", "valid", true);
     }
   }
+}
+
+function readLegacySessionCookie(): Session | undefined {
+  const cookie = document.cookie
+    .split(";")
+    .map((entry) => entry.trim())
+    .find((entry) => entry.startsWith("stoat_legacy_session="));
+  if (!cookie) return undefined;
+
+  try {
+    const raw = decodeURIComponent(
+      cookie.slice("stoat_legacy_session=".length),
+    );
+    const value = JSON.parse(raw) as Partial<Session>;
+    if (
+      typeof value._id === "string" &&
+      typeof value.token === "string" &&
+      typeof value.userId === "string" &&
+      value.valid === true
+    ) {
+      return {
+        _id: value._id,
+        token: value.token,
+        userId: value.userId,
+        valid: true,
+      };
+    }
+  } catch {
+    return undefined;
+  }
+}
+
+function clearLegacySessionCookie() {
+  document.cookie = "stoat_legacy_session=; Path=/; SameSite=Lax; Max-Age=0";
+  document.cookie =
+    "stoat_legacy_session=; Path=/; SameSite=Lax; Max-Age=0; Secure";
 }

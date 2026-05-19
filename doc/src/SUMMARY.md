@@ -14,6 +14,7 @@
 - [Components]()
   - [Client]()
     - [Session Lifecycle](./components/client/session-lifecycle.md)
+    - [SSR and HTMX migration](./components/client/ssr-htmx-migration.md)
   - [@revolt/i18n]()
     - [Using Lingui](./components/i18n/using-lingui.md)
     - [Using Dayjs](./components/i18n/using-dayjs.md)

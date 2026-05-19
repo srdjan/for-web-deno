@@ -9,6 +9,7 @@ import { codegenPlugin } from "./build/codegen.ts";
 import { solidSvgPlugin } from "./build/solid-svg.ts";
 import {
   buildAliasMap,
+  copyHtmx,
   copyPublic,
   rewriteEntryScript,
 } from "./build/utils.ts";
@@ -66,6 +67,7 @@ const result = await esbuild.build({
 
 await Promise.all([
   copyPublic(__dirname, outdir),
+  copyHtmx(outdir),
   writeHtml(result),
 ]);
 await esbuild.stop();

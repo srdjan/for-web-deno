@@ -37,6 +37,7 @@
     "test:e2e": "cd packages/client && deno run -A npm:@playwright/test test",
     "test:e2e:install-deps": "cd packages/client && deno run -A npm:playwright install --with-deps",
     "test:e2e:show-report": "cd packages/client && deno run -A npm:@playwright/test show-report",
+    "test:server": "deno test -A packages/client/server/test",
 
     "mdbook": "cd doc && mdbook serve",
     "mdbook:build": "cd doc && mdbook build"
