@@ -38,7 +38,6 @@ import {
   handlePostMessage,
   handleTyping,
 } from "./handlers/events.tsx";
-import { handleVoiceToken } from "./handlers/voice.tsx";
 import { getHtmxRequest, varyHtmx } from "./htmx.ts";
 import { parseRoute } from "./routes.ts";
 
@@ -129,7 +128,7 @@ export async function handleRoute(
         return htmlResponse(
           createAccountView({
             code: route.code,
-            captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+            captchaSitekey: caps.config.captchaSitekey,
           }),
           htmx,
           { headers },
@@ -137,7 +136,7 @@ export async function handleRoute(
       case "loginReset":
         return htmlResponse(
           resetPasswordView({
-            captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+            captchaSitekey: caps.config.captchaSitekey,
           }),
           htmx,
           { headers },
@@ -149,7 +148,7 @@ export async function handleRoute(
       case "loginResend":
         return htmlResponse(
           resendVerificationView({
-            captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+            captchaSitekey: caps.config.captchaSitekey,
           }),
           htmx,
           { headers },
@@ -172,8 +171,6 @@ export async function handleRoute(
       return handlePostMessage(caps, req, route.channelId);
     case "channelTyping":
       return handleTyping(caps, req, route.channelId);
-    case "channelVoiceToken":
-      return handleVoiceToken(caps, req, route.channelId);
     case "loginAuth":
       return handleLogin(caps, req, htmx, headers);
     case "loginMfa":
@@ -192,7 +189,7 @@ export async function handleRoute(
         (view) =>
           resetPasswordView({
             ...view,
-            captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+            captchaSitekey: caps.config.captchaSitekey,
           }),
       );
     case "loginConfirmReset":
@@ -209,7 +206,7 @@ export async function handleRoute(
         (view) =>
           resendVerificationView({
             ...view,
-            captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+            captchaSitekey: caps.config.captchaSitekey,
           }),
       );
     default:
@@ -441,7 +438,7 @@ async function handleCreate(
       createAccountView({
         email,
         code: invite,
-        captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+        captchaSitekey: caps.config.captchaSitekey,
         error: "Email and password are required.",
       }),
       htmx,
@@ -461,7 +458,7 @@ async function handleCreate(
       createAccountView({
         email,
         code: invite,
-        captchaSitekey: caps.config.envValues.VITE_HCAPTCHA_SITEKEY,
+        captchaSitekey: caps.config.captchaSitekey,
         error: result.message,
       }),
       htmx,

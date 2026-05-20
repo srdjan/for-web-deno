@@ -1,9 +1,8 @@
 // Islands-only production build. The Deno SSR server renders all HTML;
 // the only browser-side code is small interactivity islands.
 //
-// Entry points:
+// Entry point:
 //   - app: htmx-bootstrap + composer + sse (base bundle on every page).
-//   - voice: LiveKit room (lazy-loaded on voice channel pages).
 //
 // Vendor:
 //   - htmx 4 (copied as-is).
@@ -25,7 +24,6 @@ await ensureDir(resolve(outdir, "assets"));
 await esbuild.build({
   entryPoints: {
     app: resolve(__dirname, "client/app.ts"),
-    voice: resolve(__dirname, "client/voice.ts"),
   },
   bundle: true,
   format: "esm",

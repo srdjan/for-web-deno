@@ -1,5 +1,6 @@
 {
   "nodeModulesDir": "auto",
+  "unstable": ["kv"],
   "workspace": [
     "./packages/client",
     "./packages/client/client",
@@ -32,7 +33,6 @@
 
     "dev": "deno task install:assets && cd packages/client && deno run -A dev.ts",
     "serve": "cd packages/client && deno run -A server/main.ts",
-    "serve:local": "STOAT_API_MODE=local deno task serve",
     "deploy": "deno run -A jsr:@deno/deployctl deploy --project=stoat --entrypoint=packages/client/server/main.ts --include=packages/client/dist,packages/client/server",
 
     "lint": "deno lint packages/client lifecycle",

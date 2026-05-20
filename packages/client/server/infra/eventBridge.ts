@@ -30,7 +30,15 @@ export type EventBridge = {
   publish(event: BridgeEvent): void;
 };
 
-export function createEventBridge(): EventBridge {
+// The local-fanout core shared by every EventBridge: a per-user listener
+// registry plus a `deliver` that calls every listener. createKvEventBridge
+// builds on this and layers cross-instance propagation on top.
+export type SubscriberRegistry = {
+  subscribe(userId: UserId, listener: EventListener): () => void;
+  deliver(event: BridgeEvent): void;
+};
+
+export function createSubscriberRegistry(): SubscriberRegistry {
   const subscribers = new Map<UserId, Set<EventListener>>();
 
   return {
@@ -46,11 +54,10 @@ export function createEventBridge(): EventBridge {
         if (set!.size === 0) subscribers.delete(userId);
       };
     },
-    publish(event) {
+    deliver(event) {
       for (const set of subscribers.values()) {
         for (const listener of set) {
-          // A listener throwing must not break sibling deliveries; the SSE
-          // stream handles its own cleanup via the cancel() callback.
+          // A listener throwing must not break sibling deliveries.
           try {
             listener(event);
           } catch {
@@ -60,4 +67,9 @@ export function createEventBridge(): EventBridge {
       }
     },
   };
+}
+
+export function createEventBridge(): EventBridge {
+  const registry = createSubscriberRegistry();
+  return { subscribe: registry.subscribe, publish: registry.deliver };
 }

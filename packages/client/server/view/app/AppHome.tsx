@@ -1,5 +1,6 @@
 /** @jsxImportSource @stoat/hsx */
 import type { VNode } from "@stoat/hsx";
+import type { DirectoryEntry } from "../../application/directory.ts";
 
 export function AppHome(): VNode {
   return (
@@ -12,60 +13,68 @@ export function AppHome(): VNode {
   );
 }
 
-export function FriendsView(): VNode {
+export function FriendsView(
+  { users }: { users: readonly DirectoryEntry[] },
+): VNode {
   return (
     <section className="app-section">
       <header>
         <h1>Friends</h1>
       </header>
-      <p
-        hx-get="/friends/list"
-        hx-trigger="load, every 30s"
-        hx-swap="outerHTML"
-      >
-        Loading friends...
-      </p>
+      {users.length === 0
+        ? <p className="muted">No one else is here yet.</p>
+        : (
+          <ul className="member-list">
+            {users.map((u) => <li className="member-list__item">{u.name}</li>)}
+          </ul>
+        )}
     </section>
   );
 }
 
-export function DiscoverView({ section }: { section?: string }): VNode {
+export function DiscoverView(
+  { servers }: { servers: readonly DirectoryEntry[] },
+): VNode {
   return (
     <section className="app-section">
       <header>
         <h1>Discover</h1>
-        <nav className="tabs">
-          <a className={tabClass(section, undefined)} href="/discover">
-            Servers
-          </a>
-          <a
-            className={tabClass(section, "bots")}
-            href="/discover/bots"
-          >
-            Bots
-          </a>
-          <a
-            className={tabClass(section, "themes")}
-            href="/discover/themes"
-          >
-            Themes
-          </a>
-        </nav>
       </header>
-      <p className="muted">
-        Browse community servers, bots, and themes.
-      </p>
+      {servers.length === 0
+        ? <p className="muted">No servers to discover yet.</p>
+        : (
+          <ul className="server-list">
+            {servers.map((s) => (
+              <li>
+                <a className="server-list__link" href={`/server/${s.id}`}>
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
     </section>
   );
 }
 
-export function InviteView({ code }: { code: string }): VNode {
+export function InviteView(
+  { code, invite }: { code: string; invite?: DirectoryEntry },
+): VNode {
   return (
     <section className="app-section">
       <h1>Invite</h1>
-      <p>
-        Code: <code>{code}</code>
-      </p>
+      {invite
+        ? (
+          <p>
+            You have been invited to <strong>{invite.name}</strong>.{" "}
+            <a href={`/server/${invite.id}`}>Open the server</a>
+          </p>
+        )
+        : (
+          <p className="muted">
+            Invite code <code>{code}</code> is not valid.
+          </p>
+        )}
     </section>
   );
 }
@@ -79,11 +88,4 @@ export function BotInviteView({ code }: { code: string }): VNode {
       </p>
     </section>
   );
-}
-
-function tabClass(
-  active: string | undefined,
-  value: string | undefined,
-): string {
-  return "tab" + (active === value ? " is-active" : "");
 }

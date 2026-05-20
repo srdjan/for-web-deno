@@ -1,8 +1,8 @@
-// Demo dataset for local mode. Enough content that every migrated page renders
-// with something real: a logged-in user, a server with text + voice channels,
-// a direct message, and a seeded conversation.
+// Demo dataset seeded into Deno KV on first boot. Enough content that every
+// page renders with something real: a logged-in user, a server with text
+// channels, a direct message, and a seeded conversation.
 //
-// Login credentials for local mode:  ada@stoat.test / password123
+// Login credentials:  ada@stoat.test / password123
 
 import {
   type Channel,
@@ -34,22 +34,20 @@ const bob: SeedUser = {
 
 const GENERAL = ChannelId("chan-general");
 const RANDOM = ChannelId("chan-random");
-const VOICE = ChannelId("chan-voice");
 const DM = ChannelId("dm-ada-bob");
 const HQ = ServerId("srv-stoat");
 
 const channels: readonly Channel[] = [
   { id: GENERAL, name: "general", serverId: HQ, kind: "text" },
   { id: RANDOM, name: "random", serverId: HQ, kind: "text" },
-  { id: VOICE, name: "Lounge", serverId: HQ, kind: "voice" },
-  { id: DM, name: "", kind: "dm" },
+  { id: DM, name: "Ada & Bob", kind: "dm" },
 ];
 
 const servers: readonly Server[] = [
   {
     id: HQ,
     name: "Stoat HQ",
-    channels: [GENERAL, RANDOM, VOICE],
+    channels: [GENERAL, RANDOM],
   },
 ];
 
@@ -77,7 +75,7 @@ const script: readonly Line[] = [
   {
     channelId: GENERAL,
     authorId: ada.id,
-    content: "They did. Composer and voice are the only two islands now.",
+    content: "They did. The composer and SSE islands came across clean.",
   },
   {
     channelId: GENERAL,
@@ -107,7 +105,7 @@ const script: readonly Line[] = [
   {
     channelId: GENERAL,
     authorId: ada.id,
-    content: "Working on it - an in-memory store behind the StoatApi port.",
+    content: "Working on it - a Deno KV store behind the StoatApi port.",
   },
   {
     channelId: GENERAL,
@@ -117,7 +115,7 @@ const script: readonly Line[] = [
   {
     channelId: GENERAL,
     authorId: ada.id,
-    content: "Exactly. Set `STOAT_API_MODE=local` and you are off.",
+    content: "Exactly. Deno KV is the only backend - no external services.",
   },
   {
     channelId: GENERAL,
@@ -143,7 +141,7 @@ const script: readonly Line[] = [
   {
     channelId: DM,
     authorId: ada.id,
-    content: "Just did - try `deno task serve:local`.",
+    content: "Just did - try `deno task serve`.",
   },
 ];
 

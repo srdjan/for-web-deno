@@ -70,11 +70,12 @@ export default defineConfig({
     // },
   ],
 
-  /* Build islands, then run the SSR server in local mode (in-memory fixtures,
-   * no Revolt backend) so the suite is fully hermetic. */
+  /* Build islands, then run the SSR server against a throwaway in-memory KV
+   * (STOAT_KV_PATH=:memory:) so each run starts from the demo seed and the
+   * suite is fully hermetic. */
   webServer: {
     command:
-      "deno task build && STOAT_API_MODE=local PORT=4173 deno task serve",
+      "deno task build && SESSION_SECRET=test-session-secret STOAT_KV_PATH=:memory: PORT=4173 deno task serve",
     cwd: "../..",
     url: "http://localhost:4173/login",
     timeout: 180_000,

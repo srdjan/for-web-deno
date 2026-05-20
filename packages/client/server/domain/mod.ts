@@ -22,7 +22,7 @@ export type Channel = {
   readonly id: ChannelId;
   readonly name: string;
   readonly serverId?: ServerId;
-  readonly kind: "text" | "voice" | "dm" | "group";
+  readonly kind: "text" | "dm";
 };
 
 export type Server = {

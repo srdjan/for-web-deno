@@ -9,6 +9,7 @@ import { createServerHandler } from "./server/app.ts";
 const __dirname = new URL(".", import.meta.url).pathname;
 const port = Number(Deno.env.get("PORT") ?? 5173);
 const outdir = resolve(__dirname, ".dev-dist");
+const sessionSecret = "development-only-session-secret-change-me";
 
 await Deno.remove(outdir, { recursive: true }).catch(() => {});
 await ensureDir(outdir);
@@ -19,7 +20,6 @@ await copyHtmx(outdir);
 const ctx = await esbuild.context({
   entryPoints: {
     app: resolve(__dirname, "client/app.ts"),
-    voice: resolve(__dirname, "client/voice.ts"),
   },
   bundle: true,
   format: "esm",
@@ -51,4 +51,7 @@ const ctx = await esbuild.context({
 await ctx.watch();
 console.info(`esbuild watching; serving on http://localhost:${port}`);
 
-Deno.serve({ port }, createServerHandler({ distDir: outdir }));
+Deno.serve(
+  { port },
+  await createServerHandler({ distDir: outdir, sessionSecret }),
+);

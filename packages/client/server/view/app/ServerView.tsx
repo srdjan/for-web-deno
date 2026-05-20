@@ -23,9 +23,7 @@ export function ServerView(
                   className="server-channels__link"
                   href={`/server/${server.id}/channel/${c.id}`}
                 >
-                  <span aria-hidden="true">
-                    {c.kind === "voice" ? "🔊" : "#"}
-                  </span>
+                  <span aria-hidden="true">#</span>
                   <span>{c.name || "(unnamed)"}</span>
                 </a>
               </li>

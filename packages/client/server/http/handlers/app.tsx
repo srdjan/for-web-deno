@@ -12,12 +12,17 @@ import {
   SettingsPane,
   SettingsView,
 } from "../../view/app/SettingsView.tsx";
+import {
+  type AppShellData,
+  loadAppShell,
+} from "../../application/loadAppShell.ts";
+import { loadInvite, loadUsers } from "../../application/directory.ts";
 import { htmlResponse } from "../../view/html.tsx";
 import {
+  buildShellView,
   type Context,
   openContext,
   type ShellCaps,
-  shellView,
   type SidebarItem,
 } from "./shell.tsx";
 
@@ -32,31 +37,76 @@ const SIDEBAR_TITLE: Record<Active, string> = {
   settings: "Settings",
 };
 
+// Wraps an already-loaded shell + body in the AppShell document and an HTTP
+// response. Callers load `AppShellData` once and reuse it for the rail.
+function appPage(
+  ctx: Context,
+  data: AppShellData,
+  active: Active,
+  title: string,
+  body: VNode,
+  sidebar: readonly SidebarItem[] = [],
+): Response {
+  const view = buildShellView(data, title, body, {
+    sidebarTitle: SIDEBAR_TITLE[active],
+    sidebar,
+  });
+  return htmlResponse(view, ctx.htmx, { headers: ctx.headers });
+}
+
 export async function handleAppHome(
   caps: ShellCaps,
   req: Request,
 ): Promise<Response> {
-  return renderApp(caps, req, "Stoat", <AppHome />, "home");
+  const ctx = await openContext(caps, req);
+  if (ctx.tag === "redirect") return ctx.response;
+
+  const data = await loadAppShell(caps, ctx.context.session.token);
+  const sidebar: readonly SidebarItem[] = data.dms.map((dm) => ({
+    id: dm.id,
+    name: dm.name || "Direct message",
+    href: `/channel/${dm.id}`,
+  }));
+  return appPage(ctx.context, data, "home", "Stoat", <AppHome />, sidebar);
 }
 
 export async function handleFriends(
   caps: ShellCaps,
   req: Request,
 ): Promise<Response> {
-  return renderApp(caps, req, "Friends", <FriendsView />, "friends");
+  const ctx = await openContext(caps, req);
+  if (ctx.tag === "redirect") return ctx.response;
+
+  const token = ctx.context.session.token;
+  const [data, users] = await Promise.all([
+    loadAppShell(caps, token),
+    loadUsers(caps, token),
+  ]);
+  return appPage(
+    ctx.context,
+    data,
+    "friends",
+    "Friends",
+    <FriendsView users={users} />,
+  );
 }
 
 export async function handleDiscover(
   caps: ShellCaps,
   req: Request,
-  section?: string,
+  _section?: string,
 ): Promise<Response> {
-  return renderApp(
-    caps,
-    req,
-    "Discover",
-    <DiscoverView section={section} />,
+  const ctx = await openContext(caps, req);
+  if (ctx.tag === "redirect") return ctx.response;
+
+  // loadAppShell already lists every server for the rail; Discover reuses it.
+  const data = await loadAppShell(caps, ctx.context.session.token);
+  return appPage(
+    ctx.context,
+    data,
     "discover",
+    "Discover",
+    <DiscoverView servers={data.servers} />,
   );
 }
 
@@ -65,7 +115,21 @@ export async function handleInvite(
   req: Request,
   code: string,
 ): Promise<Response> {
-  return renderApp(caps, req, "Invite", <InviteView code={code} />, "home");
+  const ctx = await openContext(caps, req);
+  if (ctx.tag === "redirect") return ctx.response;
+
+  const token = ctx.context.session.token;
+  const [data, invite] = await Promise.all([
+    loadAppShell(caps, token),
+    loadInvite(caps, code, token),
+  ]);
+  return appPage(
+    ctx.context,
+    data,
+    "home",
+    "Invite",
+    <InviteView code={code} invite={invite} />,
+  );
 }
 
 export async function handleBotInvite(
@@ -73,12 +137,16 @@ export async function handleBotInvite(
   req: Request,
   code: string,
 ): Promise<Response> {
-  return renderApp(
-    caps,
-    req,
+  const ctx = await openContext(caps, req);
+  if (ctx.tag === "redirect") return ctx.response;
+
+  const data = await loadAppShell(caps, ctx.context.session.token);
+  return appPage(
+    ctx.context,
+    data,
+    "home",
     "Add bot",
     <BotInviteView code={code} />,
-    "home",
   );
 }
 
@@ -98,31 +166,13 @@ export async function handleSettings(
       headers,
     });
   }
-  return renderApp(
-    caps,
-    req,
+
+  const data = await loadAppShell(caps, ctx.context.session.token);
+  return appPage(
+    ctx.context,
+    data,
+    "settings",
     "Settings",
     <SettingsView section={sectionId} />,
-    "settings",
-    ctx,
   );
-}
-
-async function renderApp(
-  caps: ShellCaps,
-  req: Request,
-  title: string,
-  body: VNode,
-  active: Active,
-  prepared?: { tag: "context"; context: Context },
-): Promise<Response> {
-  const opened = prepared ?? await openContext(caps, req);
-  if (opened.tag === "redirect") return opened.response;
-  const ctx = opened.context;
-  const sidebar: readonly SidebarItem[] = [];
-  const view = await shellView(ctx, title, body, {
-    sidebarTitle: SIDEBAR_TITLE[active],
-    sidebar,
-  });
-  return htmlResponse(view, ctx.htmx, { headers: ctx.headers });
 }

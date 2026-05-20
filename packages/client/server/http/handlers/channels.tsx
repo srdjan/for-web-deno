@@ -7,7 +7,6 @@ import type { MessageCache } from "../../infra/messageCache.ts";
 import type { StoatApi } from "../../infra/stoatApi.ts";
 import { ChannelNotFound, ChannelView } from "../../view/app/ChannelView.tsx";
 import { ServerNotFound, ServerView } from "../../view/app/ServerView.tsx";
-import { VoiceRoom } from "../../view/app/VoiceRoom.tsx";
 import { MessagePage } from "../../view/fragments/MessageRow.tsx";
 import { htmlResponse } from "../../view/html.tsx";
 import {
@@ -103,14 +102,10 @@ export async function handleServerChannel(
   const view = await shellView(
     context,
     `#${channel.value.channel.name}`,
-    channel.value.channel.kind === "voice"
-      ? <VoiceRoom channel={channel.value.channel} />
-      : (
-        <ChannelView
-          channel={channel.value.channel}
-          messages={channel.value.messages}
-        />
-      ),
+    <ChannelView
+      channel={channel.value.channel}
+      messages={channel.value.messages}
+    />,
     {
       activeServerId: serverId,
       sidebarTitle: server.tag === "ok" ? server.value.server.name : "Channels",
@@ -155,14 +150,10 @@ export async function handleChannel(
   const view = await shellView(
     context,
     channel.value.channel.name || "Direct Message",
-    channel.value.channel.kind === "voice"
-      ? <VoiceRoom channel={channel.value.channel} />
-      : (
-        <ChannelView
-          channel={channel.value.channel}
-          messages={channel.value.messages}
-        />
-      ),
+    <ChannelView
+      channel={channel.value.channel}
+      messages={channel.value.messages}
+    />,
     { sidebarTitle: "Direct Messages", sidebar: [] },
   );
   return htmlResponse(view, context.htmx, { headers: context.headers });

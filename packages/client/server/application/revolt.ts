@@ -2,7 +2,7 @@ import type { Channel, ChannelId, ServerId } from "../domain/mod.ts";
 
 // Shared error shape and HTTP-status mapping for every Revolt-backed use case.
 // Centralized so the `not_found | forbidden | upstream` discriminator does not
-// drift across loadServer/loadChannel/postMessage/voiceToken.
+// drift across loadServer/loadChannel/postMessage.
 export type RevoltError =
   | { readonly kind: "not_found" }
   | { readonly kind: "forbidden" }
@@ -19,19 +19,10 @@ export function mapRevoltError(
 }
 
 // Revolt channel_type discriminator. Used by both loadChannel (single-channel
-// fetch) and loadServer (when walking a server's channel list) so a
-// group/DM channel cannot be silently coerced to "text".
+// fetch) and loadServer (when walking a server's channel list) so a DM channel
+// cannot be silently coerced to "text".
 export function revoltChannelKind(channelType?: string): Channel["kind"] {
-  switch (channelType) {
-    case "VoiceChannel":
-      return "voice";
-    case "Group":
-      return "group";
-    case "DirectMessage":
-      return "dm";
-    default:
-      return "text";
-  }
+  return channelType === "DirectMessage" ? "dm" : "text";
 }
 
 export type RevoltChannel = {
@@ -39,6 +30,12 @@ export type RevoltChannel = {
   readonly name?: string;
   readonly channel_type?: string;
   readonly server?: string;
+};
+
+export type RevoltUser = {
+  readonly _id: string;
+  readonly username?: string;
+  readonly display_name?: string;
 };
 
 export function toDomainChannel(

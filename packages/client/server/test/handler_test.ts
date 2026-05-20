@@ -67,8 +67,13 @@ Deno.test("GET /app with a session renders the shell", async () => {
   const cookieHeader = await sessionCookieHeader();
   const api: StoatApi = {
     ...errorApi(),
-    get: <T>() =>
-      Promise.resolve({ tag: "ok", value: { username: "ada" } as T }),
+    get: <T>(path: string) => {
+      if (path === "/users/@me") {
+        return Promise.resolve({ tag: "ok", value: { username: "ada" } as T });
+      }
+      // /servers and /users/dms back the rail and the DM sidebar.
+      return Promise.resolve({ tag: "ok", value: [] as T });
+    },
   };
   const res = await handleRoute(
     testCaps(api),
@@ -566,19 +571,8 @@ function testCaps(
     cache: createMessageCache(),
     events: createEventBridge(),
     config: readServerConfig({
-      apiUrl: "https://api.test",
-      livekitUrl: "wss://lk.test",
       sessionSecret: TEST_SECRET,
-      envValues: {
-        VITE_API_URL: "",
-        VITE_WS_URL: "",
-        VITE_MEDIA_URL: "",
-        VITE_PROXY_URL: "",
-        VITE_HCAPTCHA_SITEKEY: captchaSitekey,
-        VITE_CFG_ENABLE_VIDEO: "",
-        VITE_GIFBOX_URL: "",
-        VITE_RNNOISE_WORKLET_CDN_URL: "",
-      },
+      captchaSitekey,
     }),
   };
 }

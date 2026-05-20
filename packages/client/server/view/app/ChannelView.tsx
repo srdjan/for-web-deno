@@ -18,7 +18,7 @@ export function ChannelView(
       hx-swap="beforeend"
     >
       <header className="channel__header">
-        <h1>{channel.kind === "voice" ? "🔊 " : "# "}{channel.name}</h1>
+        <h1># {channel.name}</h1>
         <div
           id={`typing-${channel.id}`}
           className="typing"
@@ -35,7 +35,6 @@ export function ChannelView(
         hx-post={`/channel/${channel.id}/messages`}
         hx-target="#msg-list"
         hx-swap="beforeend"
-        hx-on--htmx-after-request="this.reset()"
       >
         <textarea
           name="content"

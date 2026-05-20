@@ -4,6 +4,10 @@
 
 const DRAFT_PREFIX = "stoat-draft:";
 
+function draftKeyFor(form: HTMLFormElement): string {
+  return DRAFT_PREFIX + (form.getAttribute("hx-post") ?? "");
+}
+
 function setup(form: HTMLFormElement): void {
   // HTMX swaps that preserve the form node would otherwise re-bind listeners
   // each time, accumulating duplicates across navigations.
@@ -15,7 +19,7 @@ function setup(form: HTMLFormElement): void {
   );
   if (!textarea) return;
 
-  const draftKey = DRAFT_PREFIX + (form.getAttribute("hx-post") ?? "");
+  const draftKey = draftKeyFor(form);
   const stored = sessionStorage.getItem(draftKey);
   if (stored) textarea.value = stored;
 
@@ -32,15 +36,17 @@ function setup(form: HTMLFormElement): void {
     }
   });
 
-  form.addEventListener("htmx:afterRequest", (event) => {
-    const detail = (event as CustomEvent<{ successful?: boolean }>).detail;
-    if (detail && detail.successful) {
-      sessionStorage.removeItem(draftKey);
-      textarea.value = "";
-      autoresize(textarea);
-    }
-  });
+  autoresize(textarea);
+}
 
+function clearComposer(form: HTMLFormElement): void {
+  const textarea = form.querySelector<HTMLTextAreaElement>(
+    'textarea[name="content"]',
+  );
+  if (!textarea) return;
+
+  sessionStorage.removeItem(draftKeyFor(form));
+  textarea.value = "";
   autoresize(textarea);
 }
 
@@ -62,3 +68,21 @@ if (document.readyState !== "loading") init();
 
 // Re-bind after HTMX swaps replace the composer DOM nodes.
 document.addEventListener("htmx:afterSwap", init);
+
+document.addEventListener("htmx-after-request", (event) => {
+  const detail = (event as CustomEvent<{
+    ctx?: {
+      response?: { status?: number };
+      sourceElement?: Element;
+    };
+  }>).detail;
+  const source = detail?.ctx?.sourceElement;
+  const status = detail?.ctx?.response?.status;
+  if (
+    status !== undefined && status < 400 &&
+    source instanceof HTMLFormElement &&
+    source.matches("form.composer")
+  ) {
+    clearComposer(source);
+  }
+});

@@ -1,6 +1,10 @@
 // Crockford base32 ULID generator. The first 10 characters encode the 48-bit
 // millisecond timestamp - the same layout `application/revolt.ts` `idTimestamp`
 // decodes - so ids sort lexically by creation time.
+//
+// Generation is monotonic: ids minted within the same millisecond increment
+// the random component instead of re-rolling it, so messages posted in the
+// same millisecond keep their insertion order under a lexical KV range walk.
 
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
@@ -21,6 +25,31 @@ function encodeRandom(length: number): string {
   return out;
 }
 
+// Adds 1 to a Crockford-base32 string, right to left. On overflow (every
+// character at max - astronomically unlikely) it re-rolls fresh randomness.
+function incrementRandom(value: string): string {
+  const chars = value.split("");
+  for (let i = chars.length - 1; i >= 0; i--) {
+    const idx = ALPHABET.indexOf(chars[i]);
+    if (idx < ALPHABET.length - 1) {
+      chars[i] = ALPHABET[idx + 1];
+      return chars.join("");
+    }
+    chars[i] = ALPHABET[0];
+  }
+  return encodeRandom(value.length);
+}
+
+let lastTime = -1;
+let lastRandom = "";
+
 export function ulid(timeMs: number = Date.now()): string {
-  return encodeTime(timeMs) + encodeRandom(16);
+  const t = Math.floor(timeMs);
+  if (t === lastTime) {
+    lastRandom = incrementRandom(lastRandom);
+  } else {
+    lastTime = t;
+    lastRandom = encodeRandom(16);
+  }
+  return encodeTime(t) + lastRandom;
 }

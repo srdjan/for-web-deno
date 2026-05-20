@@ -20,6 +20,24 @@ test("composer posts a message and appends the returned fragment", async ({ page
   await page.getByRole("button", { name: "Send" }).click();
 
   await expect(page.locator("#msg-list").getByText(text)).toBeVisible();
+  await expect(page.getByPlaceholder(/^Message /)).toHaveValue("");
+});
+
+test("typing ping does not clear the composer draft", async ({ page }) => {
+  await login(page);
+  await page.goto("/channel/chan-general");
+
+  const textarea = page.getByPlaceholder(/^Message /);
+  const text = `typing draft ${Date.now()}`;
+  const typingRequest = page.waitForResponse((response) =>
+    response.url().endsWith("/channel/chan-general/typing") &&
+    response.request().method() === "POST"
+  );
+
+  await textarea.pressSequentially(text);
+  await typingRequest;
+
+  await expect(textarea).toHaveValue(text);
 });
 
 // A message posted in one session must reach another session's open channel

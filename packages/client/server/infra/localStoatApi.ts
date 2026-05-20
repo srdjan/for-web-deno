@@ -1,9 +1,6 @@
 // Revolt-protocol adapter over a ChatStore. Implements the StoatApi port by
-// translating the ~14 endpoints the SSR app actually calls into store reads
-// and writes - so the app boots with no live Revolt backend.
-//
-// This translation layer is storage-agnostic: swapping the in-memory store for
-// a persistent one (e.g. Deno KV) does not touch this file.
+// translating the endpoints the SSR app calls into ChatStore reads and writes -
+// so the app boots with no external backend.
 
 import type { Channel, Message } from "../domain/mod.ts";
 import { ChannelId, MessageId, ServerId } from "../domain/mod.ts";
@@ -24,8 +21,6 @@ const fail = (status: number, message: string): ApiResult<never> => ({
 // Revolt channel_type for a domain kind (inverse of revoltChannelKind).
 const CHANNEL_TYPE: Record<Channel["kind"], string> = {
   text: "TextChannel",
-  voice: "VoiceChannel",
-  group: "Group",
   dm: "DirectMessage",
 };
 
@@ -67,8 +62,10 @@ const asString = (value: unknown): string =>
 export function createLocalStoatApi(store: ChatStore): StoatApi {
   // Resolves the caller's session from its token, or returns a 401 ApiResult
   // the handler can return as-is.
-  const requireSession = (token?: string): Session | ApiResult<never> =>
-    (token ? store.getSession(token) : undefined) ??
+  const requireSession = async (
+    token?: string,
+  ): Promise<Session | ApiResult<never>> =>
+    (token ? await store.getSession(token) : undefined) ??
       fail(401, "Not authenticated.");
 
   const get = async <T>(
@@ -78,9 +75,9 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
     const { segments, query } = parsePath(path);
 
     if (matches(segments, ["users", "@me"])) {
-      const session = requireSession(token);
+      const session = await requireSession(token);
       if ("tag" in session) return session;
-      const user = store.getUser(session.userId);
+      const user = await store.getUser(session.userId);
       if (!user) return fail(404, "User not found.");
       return ok<T>({
         _id: user.id,
@@ -90,7 +87,7 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
     }
 
     if (matches(segments, ["servers", "*"])) {
-      const server = store.getServer(ServerId(segments[1]));
+      const server = await store.getServer(ServerId(segments[1]));
       if (!server) return fail(404, "Server not found.");
       return ok<T>({
         _id: server.id,
@@ -100,23 +97,52 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
     }
 
     if (matches(segments, ["channels", "*"])) {
-      const channel = store.getChannel(ChannelId(segments[1]));
+      const channel = await store.getChannel(ChannelId(segments[1]));
       if (!channel) return fail(404, "Channel not found.");
       return ok<T>(channelJson(channel));
     }
 
     if (matches(segments, ["channels", "*", "messages"])) {
       const channelId = ChannelId(segments[1]);
-      if (!store.getChannel(channelId)) {
+      if (!(await store.getChannel(channelId))) {
         return fail(404, "Channel not found.");
       }
       const limit = Number(query.get("limit")) || 50;
       const before = query.get("before");
-      const page = store.listMessages(channelId, {
+      const page = await store.listMessages(channelId, {
         before: before ? MessageId(before) : undefined,
         limit,
       });
       return ok<T>(page.map(messageJson));
+    }
+
+    if (matches(segments, ["servers"])) {
+      const servers = await store.listServers();
+      return ok<T>(servers.map((s) => ({ _id: s.id, name: s.name })));
+    }
+
+    if (matches(segments, ["users", "dms"])) {
+      const dms = await store.listDmChannels();
+      return ok<T>(dms.map(channelJson));
+    }
+
+    if (matches(segments, ["users"])) {
+      const users = await store.listUsers();
+      return ok<T>(users.map((u) => ({
+        _id: u.id,
+        username: u.username,
+        display_name: u.displayName,
+      })));
+    }
+
+    if (matches(segments, ["invites", "*"])) {
+      // Single-server demo store: every code resolves to the one server.
+      const [server] = await store.listServers();
+      if (!server) return fail(404, "Invite not found.");
+      return ok<T>({
+        _id: segments[1],
+        server: { _id: server.id, name: server.name },
+      });
     }
 
     return fail(404, `No local route for GET ${path}`);
@@ -131,7 +157,7 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
 
     if (matches(segments, ["auth", "session", "login"])) {
       const creds = asRecord(body);
-      const session = store.authenticate(
+      const session = await store.authenticate(
         asString(creds.email),
         asString(creds.password),
       );
@@ -145,7 +171,7 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
 
     // Account lifecycle endpoints succeed without modelling the full flow;
     // the SSR views only need the POST to resolve. Modelling sign-up, reset,
-    // and verification is future work toward a real backend.
+    // and verification is future work.
     if (
       matches(segments, ["auth", "account", "create"]) ||
       matches(segments, ["auth", "account", "reverify"]) ||
@@ -156,29 +182,25 @@ export function createLocalStoatApi(store: ChatStore): StoatApi {
     }
 
     if (matches(segments, ["channels", "*", "messages"])) {
-      const session = requireSession(token);
+      const session = await requireSession(token);
       if ("tag" in session) return session;
       const channelId = ChannelId(segments[1]);
-      if (!store.getChannel(channelId)) {
+      if (!(await store.getChannel(channelId))) {
         return fail(404, "Channel not found.");
       }
       const content = asString(asRecord(body).content);
-      const message = store.appendMessage(channelId, session.userId, content);
+      const message = await store.appendMessage(
+        channelId,
+        session.userId,
+        content,
+      );
       return ok<T>(messageJson(message));
     }
 
     if (matches(segments, ["channels", "*", "typing"])) {
-      const session = requireSession(token);
+      const session = await requireSession(token);
       if ("tag" in session) return session;
       return ok<T>(undefined);
-    }
-
-    if (matches(segments, ["channels", "*", "join_call"])) {
-      const session = requireSession(token);
-      if ("tag" in session) return session;
-      // The HTTP handshake succeeds; the LiveKit media connection itself
-      // cannot be faked, so voice stays a live-only feature.
-      return ok<T>({ token: "local-voice-token" });
     }
 
     return fail(404, `No local route for POST ${path}`);

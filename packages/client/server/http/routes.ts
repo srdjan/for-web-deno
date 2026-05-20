@@ -22,7 +22,6 @@ export type Route =
   | { tag: "channel"; channelId: string }
   | { tag: "channelMessages"; channelId: string }
   | { tag: "channelTyping"; channelId: string }
-  | { tag: "channelVoiceToken"; channelId: string }
   | { tag: "events" }
   | { tag: "unmigrated" };
 
@@ -78,11 +77,6 @@ function parseChannel(parts: readonly string[]): Route {
       return { tag: "channelMessages", channelId };
     case "typing":
       return { tag: "channelTyping", channelId };
-    case "voice":
-      if (parts[3] === "token") {
-        return { tag: "channelVoiceToken", channelId };
-      }
-      return { tag: "unmigrated" };
     default:
       return { tag: "channel", channelId };
   }
