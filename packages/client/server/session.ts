@@ -6,7 +6,6 @@ export type SessionCookie = {
 };
 
 const SESSION_COOKIE = "stoat_session";
-const LEGACY_COOKIE = "stoat_legacy_session";
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
 export function parseCookies(header: string | null): Record<string, string> {
@@ -55,17 +54,9 @@ export async function makeSessionCookies(
 ): Promise<string[]> {
   const fullSession: SessionCookie = { ...session, issuedAt: Date.now() };
   const sealed = await seal(fullSession, secret);
-  const legacySession = encodeURIComponent(JSON.stringify({
-    _id: fullSession.id,
-    token: fullSession.token,
-    userId: fullSession.userId,
-    valid: true,
-  }));
-
   const secureFlag = secure ? "; Secure" : "";
   return [
     `${SESSION_COOKIE}=${sealed}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${COOKIE_MAX_AGE_SECONDS}${secureFlag}`,
-    `${LEGACY_COOKIE}=${legacySession}; Path=/; SameSite=Lax; Max-Age=300${secureFlag}`,
   ];
 }
 
@@ -73,8 +64,6 @@ export function clearSessionCookies(): string[] {
   return [
     `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure`,
     `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
-    `${LEGACY_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0; Secure`,
-    `${LEGACY_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`,
   ];
 }
 

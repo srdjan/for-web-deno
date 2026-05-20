@@ -16,6 +16,7 @@ export type EnvName = typeof PLACEHOLDERS[number];
 export type ServerConfig = {
   distDir: string;
   apiUrl: string;
+  livekitUrl: string;
   sessionSecret: string;
   envValues: Record<EnvName, string>;
 };
@@ -37,6 +38,9 @@ export function readServerConfig(
   return {
     distDir: overrides.distDir ?? defaultDistDir(),
     apiUrl,
+    livekitUrl: overrides.livekitUrl ??
+      Deno.env.get("LIVEKIT_URL") ??
+      "wss://livekit.stoat.chat",
     sessionSecret: overrides.sessionSecret ??
       Deno.env.get("SESSION_SECRET") ??
       "development-only-session-secret-change-me",

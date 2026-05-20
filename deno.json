@@ -2,29 +2,33 @@
   "nodeModulesDir": "auto",
   "workspace": [
     "./packages/client",
+    "./packages/client/client",
     "./lifecycle"
   ],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "@stoat/hsx"
+  },
   "imports": {
     "@std/assert": "jsr:@std/assert@^1",
     "@std/fs": "jsr:@std/fs@^1",
     "@std/media-types": "jsr:@std/media-types@^1",
     "@std/path": "jsr:@std/path@^1",
     "@std/http": "jsr:@std/http@^1",
+    "@deno/gfm": "jsr:@deno/gfm@^0.11",
     "esbuild": "npm:esbuild@^0.24.2",
-    "esbuild-plugin-solid": "npm:esbuild-plugin-solid@^0.6.0"
+    "@stoat/hsx": "./packages/client/server/view/hsx/mod.ts",
+    "@stoat/hsx/jsx-runtime": "./packages/client/server/view/hsx/jsx-runtime.ts",
+    "@stoat/hsx/jsx-dev-runtime": "./packages/client/server/view/hsx/jsx-dev-runtime.ts"
   },
   "tasks": {
     "install": "deno install --allow-scripts",
     "install:frozen": "deno install --frozen --allow-scripts",
     "install:assets": "deno run -A packages/client/scripts/copyAssets.ts",
 
-    "build:deps:stoat-js": "cd packages/stoat.js && deno run -A npm:typescript/tsc",
-    "build:deps:livekit": "cd packages/solid-livekit-components && deno run -A npm:tsup",
-    "build:deps": "deno task build:deps:stoat-js && deno task build:deps:livekit",
-
     "build": "deno task install:assets && cd packages/client && deno run -A build.ts",
-    "build:check": "cd packages/client && deno run -A npm:typescript/tsc --noEmit",
-    "build:prod": "deno task install:assets && cd packages/client && BASE_PATH=/app/ deno run -A build.ts --prod",
+    "build:check": "deno check packages/client/server packages/client/client",
+    "build:prod": "deno task install:assets && cd packages/client && deno run -A build.ts --prod",
 
     "dev": "deno task install:assets && cd packages/client && deno run -A dev.ts",
     "serve": "cd packages/client && deno run -A server/main.ts",
@@ -47,22 +51,17 @@
     "useTabs": false,
     "exclude": [
       "**/dist",
+      "**/.dev-dist",
       "**/node_modules",
-      "**/.vite",
-      "**/coverage",
-      "**/styled-system",
-      "packages/client/components/i18n/catalogs",
-      "packages/client/components/i18n/locales"
+      "**/coverage"
     ]
   },
   "lint": {
     "exclude": [
       "**/dist",
+      "**/.dev-dist",
       "**/node_modules",
-      "**/coverage",
-      "**/styled-system",
-      "packages/client/components/i18n/catalogs",
-      "packages/client/components/i18n/locales"
+      "**/coverage"
     ],
     "rules": {
       "exclude": [

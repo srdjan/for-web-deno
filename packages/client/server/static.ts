@@ -1,17 +1,12 @@
 import { contentType } from "@std/media-types";
 import { extname, join } from "@std/path";
 
-import {
-  distPath,
-  envPlaceholderPattern,
-  type ServerConfig,
-} from "./config.ts";
+import { envPlaceholderPattern, type ServerConfig } from "./config.ts";
 
 const TEXT_EXTENSIONS = new Set([".js", ".html", ".css"]);
 
 export type StaticAssets = {
   serve(req: Request): Promise<Response | undefined>;
-  legacyIndex(): Promise<Response | undefined>;
 };
 
 export function createStaticAssets(config: ServerConfig): StaticAssets {
@@ -40,8 +35,7 @@ export function createStaticAssets(config: ServerConfig): StaticAssets {
 
   async function serve(req: Request): Promise<Response | undefined> {
     const url = new URL(req.url);
-    let path = url.pathname;
-    if (path === "/index.html") path = "/index.html";
+    const path = url.pathname;
 
     const ext = extname(path);
     if (!ext) return undefined;
@@ -72,14 +66,5 @@ export function createStaticAssets(config: ServerConfig): StaticAssets {
     return undefined;
   }
 
-  async function legacyIndex(): Promise<Response | undefined> {
-    const html = await loadTextWithEnv(distPath(config, "index.html"));
-    if (html === null) return undefined;
-
-    return new Response(html, {
-      headers: { "content-type": "text/html; charset=utf-8" },
-    });
-  }
-
-  return { serve, legacyIndex };
+  return { serve };
 }

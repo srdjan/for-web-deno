@@ -20,11 +20,57 @@ Deno.test("parseRoute maps public auth routes", () => {
   });
 });
 
-Deno.test("parseRoute leaves unmigrated app routes for legacy SPA fallback", () => {
+Deno.test("parseRoute maps migrated app routes", () => {
+  assertEquals(parseRoute(new URL("https://app.test/app")), { tag: "app" });
   assertEquals(parseRoute(new URL("https://app.test/friends")), {
+    tag: "friends",
+  });
+  assertEquals(parseRoute(new URL("https://app.test/settings")), {
+    tag: "settings",
+    section: undefined,
+  });
+  assertEquals(parseRoute(new URL("https://app.test/settings/profile")), {
+    tag: "settings",
+    section: "profile",
+  });
+  assertEquals(parseRoute(new URL("https://app.test/discover")), {
+    tag: "discover",
+    section: undefined,
+  });
+  assertEquals(parseRoute(new URL("https://app.test/invite/abc123")), {
+    tag: "invite",
+    code: "abc123",
+  });
+  assertEquals(parseRoute(new URL("https://app.test/bot/abc123")), {
+    tag: "bot",
+    code: "abc123",
+  });
+});
+
+Deno.test("parseRoute maps server and channel routes", () => {
+  assertEquals(parseRoute(new URL("https://app.test/server/srv1")), {
+    tag: "serverHome",
+    serverId: "srv1",
+  });
+  assertEquals(
+    parseRoute(new URL("https://app.test/server/srv1/channel/ch1")),
+    { tag: "serverChannel", serverId: "srv1", channelId: "ch1" },
+  );
+  assertEquals(parseRoute(new URL("https://app.test/channel/ch1")), {
+    tag: "channel",
+    channelId: "ch1",
+  });
+  assertEquals(
+    parseRoute(new URL("https://app.test/channel/ch1/messages")),
+    { tag: "channelMessages", channelId: "ch1" },
+  );
+});
+
+Deno.test("parseRoute returns unmigrated for unknown paths", () => {
+  assertEquals(parseRoute(new URL("https://app.test/pwa")), {
     tag: "unmigrated",
   });
-  assertEquals(parseRoute(new URL("https://app.test/channel/abc")), {
+  assertEquals(parseRoute(new URL("https://app.test/dev")), {
     tag: "unmigrated",
   });
 });

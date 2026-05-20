@@ -1,0 +1,8 @@
+{
+  "name": "@stoat/islands",
+  "version": "0.0.0",
+  "exports": "./app.ts",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"]
+  }
+}

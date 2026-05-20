@@ -1,18 +1,9 @@
-// Development server: esbuild watch + Deno.serve with SPA fallback.
-// Live-reload only, no HMR (drop-in for `vite dev`).
+// Development server: esbuild watch for islands + the SSR server.
 import * as esbuild from "esbuild";
-import { solidPlugin } from "esbuild-plugin-solid";
 import { ensureDir } from "@std/fs";
 import { resolve } from "@std/path";
 
-import { codegenPlugin } from "./build/codegen.ts";
-import { solidSvgPlugin } from "./build/solid-svg.ts";
-import {
-  buildAliasMap,
-  copyHtmx,
-  copyPublic,
-  rewriteEntryScript,
-} from "./build/utils.ts";
+import { copyHtmx, copyHtmxSseExtension, copyPublic } from "./build/utils.ts";
 import { createServerHandler } from "./server/app.ts";
 
 const __dirname = new URL(".", import.meta.url).pathname;
@@ -21,19 +12,23 @@ const outdir = resolve(__dirname, ".dev-dist");
 
 await Deno.remove(outdir, { recursive: true }).catch(() => {});
 await ensureDir(outdir);
+await ensureDir(resolve(outdir, "assets"));
 await copyPublic(__dirname, outdir);
 await copyHtmx(outdir);
-await writeDevHtml();
+await copyHtmxSseExtension(outdir);
 
 const ctx = await esbuild.context({
-  entryPoints: { app: resolve(__dirname, "src/index.tsx") },
+  entryPoints: {
+    app: resolve(__dirname, "client/app.ts"),
+    voice: resolve(__dirname, "client/voice.ts"),
+  },
   bundle: true,
   format: "esm",
   splitting: true,
   outdir,
   publicPath: "/",
-  entryNames: "[name]",
-  chunkNames: "chunks/[name]-[hash]",
+  entryNames: "assets/[name]",
+  chunkNames: "assets/chunks/[name]-[hash]",
   assetNames: "assets/[name]-[hash]",
   target: "es2022",
   sourcemap: "inline",
@@ -50,11 +45,7 @@ const ctx = await esbuild.context({
     ".eot": "file",
     ".css": "css",
   },
-  alias: await buildAliasMap(__dirname),
-  jsx: "preserve",
-  plugins: [codegenPlugin(), solidSvgPlugin(), solidPlugin()],
   define: { "process.env.NODE_ENV": '"development"' },
-  external: ["hast"],
   logLevel: "info",
 });
 
@@ -62,11 +53,3 @@ await ctx.watch();
 console.info(`esbuild watching; serving on http://localhost:${port}`);
 
 Deno.serve({ port }, createServerHandler({ distDir: outdir }));
-
-async function writeDevHtml() {
-  const html = await Deno.readTextFile(resolve(__dirname, "index.html"));
-  await Deno.writeTextFile(
-    resolve(outdir, "index.html"),
-    rewriteEntryScript(html, "/app.js"),
-  );
-}

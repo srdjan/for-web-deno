@@ -3,6 +3,7 @@ export type ApiResult<T> =
   | { tag: "error"; status: number; message: string };
 
 export type StoatApi = {
+  get<T>(path: string, token?: string): Promise<ApiResult<T>>;
   post<T>(path: string, body: unknown, token?: string): Promise<ApiResult<T>>;
   patch<T>(path: string, body: unknown, token?: string): Promise<ApiResult<T>>;
   put<T>(path: string, body: unknown, token?: string): Promise<ApiResult<T>>;
@@ -10,26 +11,30 @@ export type StoatApi = {
 
 export function createStoatApi(baseUrl: string): StoatApi {
   return {
-    post: (path, body, token) => sendJson(baseUrl, "POST", path, body, token),
-    patch: (path, body, token) => sendJson(baseUrl, "PATCH", path, body, token),
-    put: (path, body, token) => sendJson(baseUrl, "PUT", path, body, token),
+    get: (path, token) => sendRequest(baseUrl, "GET", path, undefined, token),
+    post: (path, body, token) =>
+      sendRequest(baseUrl, "POST", path, body, token),
+    patch: (path, body, token) =>
+      sendRequest(baseUrl, "PATCH", path, body, token),
+    put: (path, body, token) => sendRequest(baseUrl, "PUT", path, body, token),
   };
 }
 
-async function sendJson<T>(
+async function sendRequest<T>(
   baseUrl: string,
-  method: "PATCH" | "POST" | "PUT",
+  method: "GET" | "PATCH" | "POST" | "PUT",
   path: string,
-  body: unknown,
+  requestBody: unknown,
   token?: string,
 ): Promise<ApiResult<T>> {
+  const hasBody = method !== "GET";
   const res = await fetch(joinApiPath(baseUrl, path), {
     method,
     headers: {
-      "content-type": "application/json",
+      ...(hasBody ? { "content-type": "application/json" } : {}),
       ...(token ? { "x-session-token": token } : {}),
     },
-    body: JSON.stringify(body),
+    body: hasBody ? JSON.stringify(requestBody) : undefined,
   });
 
   const text = await res.text();

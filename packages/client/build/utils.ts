@@ -1,37 +1,35 @@
-// Shared helpers for build.ts and dev.ts.
-import { copy } from "@std/fs";
-import { resolve } from "@std/path";
-
-const ENTRY_SCRIPT_RE =
-  /<script\s+src="\/src\/index\.tsx"\s+type="module"\s*><\/script>/;
-
-export async function buildAliasMap(
-  clientRoot: string,
-): Promise<Record<string, string>> {
-  const map: Record<string, string> = {
-    "styled-system": resolve(clientRoot, "styled-system"),
-  };
-  for await (const entry of Deno.readDir(resolve(clientRoot, "components"))) {
-    if (entry.isDirectory) {
-      map[`@revolt/${entry.name}`] = resolve(
-        clientRoot,
-        "components",
-        entry.name,
-      );
-    }
-  }
-  return map;
-}
+// Shared helpers for build.ts and dev.ts. Islands-only build pipeline.
+import { walk } from "@std/fs/walk";
+import { dirname, relative, resolve } from "@std/path";
 
 export async function copyPublic(
   clientRoot: string,
   outdir: string,
 ): Promise<void> {
   const publicDir = resolve(clientRoot, "public");
+  let exists = true;
   try {
-    await copy(publicDir, outdir, { overwrite: true });
+    await Deno.stat(publicDir);
   } catch (err) {
-    if (!(err instanceof Deno.errors.NotFound)) throw err;
+    if (err instanceof Deno.errors.NotFound) exists = false;
+    else throw err;
+  }
+  if (!exists) return;
+
+  // Walk follows symlinks so we copy the resolved files into the output
+  // tree, merging with whatever esbuild already produced (e.g. dist/assets).
+  for await (
+    const entry of walk(publicDir, {
+      includeFiles: true,
+      includeDirs: false,
+      followSymlinks: true,
+    })
+  ) {
+    const relPath = relative(publicDir, entry.path);
+    const dest = resolve(outdir, relPath);
+    await Deno.mkdir(dirname(dest), { recursive: true });
+    const data = await Deno.readFile(entry.path);
+    await Deno.writeFile(dest, data);
   }
 }
 
@@ -44,9 +42,18 @@ export async function copyHtmx(outdir: string): Promise<void> {
   await Deno.writeTextFile(target, await Deno.readTextFile(source));
 }
 
-export function rewriteEntryScript(html: string, scriptHref: string): string {
-  return html.replace(
-    ENTRY_SCRIPT_RE,
-    `<script src="${scriptHref}" type="module"></script>`,
-  );
+// SSE extension for HTMX 4 is shipped as a separate file. Mirror it into
+// dist/assets so the channel views can <script src="...">.
+export async function copyHtmxSseExtension(outdir: string): Promise<void> {
+  try {
+    const source = new URL(
+      import.meta.resolve("npm:htmx-ext-sse@2.2.2/sse.js"),
+    );
+    const target = resolve(outdir, "assets", "htmx-ext-sse.js");
+    await Deno.writeTextFile(target, await Deno.readTextFile(source));
+  } catch {
+    // Extension is optional: HTMX 4 may include SSE inline depending on
+    // version. If the npm package isn't resolvable, the channel view's
+    // sse-connect attribute fails open with a warning in the console.
+  }
 }

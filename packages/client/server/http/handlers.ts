@@ -1,4 +1,6 @@
 import type { ServerConfig } from "../config.ts";
+import type { EventBridge } from "../infra/eventBridge.ts";
+import type { MessageCache } from "../infra/messageCache.ts";
 import type { StoatApi } from "../infra/stoatApi.ts";
 import {
   clearSessionCookies,
@@ -11,11 +13,32 @@ import {
   confirmResetPasswordView,
   createAccountView,
   loginFormView,
+  mfaChallengeView,
   resendVerificationView,
   resetPasswordView,
   simpleAuthMessageView,
-} from "../view/auth.ts";
-import { htmlResponse, redirect } from "../view/html.ts";
+} from "../view/auth/views.tsx";
+import { htmlResponse, redirect, type View } from "../view/html.tsx";
+import {
+  handleAppHome,
+  handleBotInvite,
+  handleDiscover,
+  handleFriends,
+  handleInvite,
+  handleSettings,
+} from "./handlers/app.tsx";
+import {
+  handleChannel,
+  handleChannelMessages,
+  handleServerChannel,
+  handleServerHome,
+} from "./handlers/channels.tsx";
+import {
+  handleEventStream,
+  handlePostMessage,
+  handleTyping,
+} from "./handlers/events.tsx";
+import { handleVoiceToken } from "./handlers/voice.tsx";
 import { getHtmxRequest, varyHtmx } from "./htmx.ts";
 import { parseRoute } from "./routes.ts";
 
@@ -41,6 +64,8 @@ type LoginResponse = LoginSuccess | LoginMfa | LoginDisabled;
 export type HandlerCaps = {
   api: StoatApi;
   config: ServerConfig;
+  cache: MessageCache;
+  events: EventBridge;
 };
 
 export async function handleRoute(
@@ -64,11 +89,38 @@ export async function handleRoute(
 
   if (route.tag === "home") {
     const session = await readSessionCookie(req, caps.config.sessionSecret);
-    return session ? redirect("/app") : undefined;
+    return redirect(session ? "/app" : "/login");
   }
 
   if (req.method === "GET") {
     switch (route.tag) {
+      case "app":
+        return handleAppHome(caps, req);
+      case "friends":
+        return handleFriends(caps, req);
+      case "discover":
+        return handleDiscover(caps, req, route.section);
+      case "settings":
+        return handleSettings(caps, req, route.section);
+      case "invite":
+        return handleInvite(caps, req, route.code);
+      case "bot":
+        return handleBotInvite(caps, req, route.code);
+      case "serverHome":
+        return handleServerHome(caps, req, route.serverId);
+      case "serverChannel":
+        return handleServerChannel(
+          caps,
+          req,
+          route.serverId,
+          route.channelId,
+        );
+      case "channel":
+        return handleChannel(caps, req, route.channelId);
+      case "channelMessages":
+        return handleChannelMessages(caps, req, route.channelId);
+      case "events":
+        return handleEventStream(caps, req);
       case "loginHome":
         return htmlResponse(authHomeView(), htmx, { headers });
       case "loginAuth":
@@ -116,8 +168,16 @@ export async function handleRoute(
   }
 
   switch (route.tag) {
+    case "channelMessages":
+      return handlePostMessage(caps, req, route.channelId);
+    case "channelTyping":
+      return handleTyping(caps, req, route.channelId);
+    case "channelVoiceToken":
+      return handleVoiceToken(caps, req, route.channelId);
     case "loginAuth":
       return handleLogin(caps, req, htmx, headers);
+    case "loginMfa":
+      return handleMfa(caps, req, htmx, headers);
     case "loginCreate":
       return handleCreate(caps, req, htmx, headers, route.code);
     case "loginReset":
@@ -218,6 +278,74 @@ async function handleDeleteAccount(
   );
 }
 
+async function handleMfa(
+  caps: HandlerCaps,
+  req: Request,
+  htmx: ReturnType<typeof getHtmxRequest>,
+  headers: Headers,
+): Promise<Response> {
+  const data = await req.formData();
+  const ticket = String(data.get("ticket") ?? "");
+  const code = String(data.get("code") ?? "").trim();
+
+  if (!ticket) {
+    return new Response("Missing ticket", { status: 400 });
+  }
+  if (!code) {
+    return htmlResponse(
+      mfaChallengeView(ticket, { error: "Code is required." }),
+      htmx,
+      { status: 422, headers },
+    );
+  }
+
+  // Revolt accepts either a 6-digit TOTP code or an 8-character recovery code.
+  // We forward both shapes; let upstream validate.
+  const isRecovery = code.length > 6;
+  const body = isRecovery
+    ? { mfa_ticket: ticket, mfa_response: { recovery_code: code } }
+    : { mfa_ticket: ticket, mfa_response: { totp_code: code } };
+
+  const result = await caps.api.post<LoginSuccess | LoginDisabled>(
+    "/auth/session/login",
+    { ...body, friendly_name: "Stoat for Web (SSR)" },
+  );
+
+  if (result.tag === "error") {
+    return htmlResponse(
+      mfaChallengeView(ticket, { error: result.message }),
+      htmx,
+      { status: 422, headers },
+    );
+  }
+  if ("result" in result.value && result.value.result === "Disabled") {
+    return htmlResponse(
+      mfaChallengeView(ticket, { error: "This account is disabled." }),
+      htmx,
+      { status: 422, headers },
+    );
+  }
+
+  const success = result.value as LoginSuccess;
+  const sessionCookies = await makeSessionCookies(
+    {
+      id: success._id,
+      token: success.token,
+      userId: success.user_id,
+    },
+    caps.config.sessionSecret,
+    new URL(req.url).protocol === "https:",
+  );
+  sessionCookies.forEach((cookie) => headers.append("set-cookie", cookie));
+
+  if (htmx.isHtmx) {
+    headers.set("HX-Redirect", "/app");
+    return new Response(null, { status: 204, headers });
+  }
+  headers.set("location", "/app");
+  return new Response(null, { status: 303, headers });
+}
+
 async function handleLogin(
   caps: HandlerCaps,
   req: Request,
@@ -258,13 +386,9 @@ async function handleLogin(
 
   if ("result" in result.value && result.value.result === "MFA") {
     return htmlResponse(
-      loginFormView({
-        email,
-        error:
-          "MFA is not migrated to SSR yet. Use the legacy client for MFA accounts.",
-      }),
+      mfaChallengeView(result.value.ticket),
       htmx,
-      { status: 422, headers },
+      { headers },
     );
   }
 
@@ -408,7 +532,7 @@ async function handleSimpleAuthPost(
   successBody: string,
   retryView: (
     view: { email?: string; error?: string },
-  ) => { title: string; body: string },
+  ) => View,
 ): Promise<Response> {
   const data = await req.formData();
   const email = String(data.get("email") ?? "");

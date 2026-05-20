@@ -1,45 +1,47 @@
-// Production build for the client. Replaces the Vite pipeline.
-// Run via: deno task build (or deno task build:prod for /app base).
+// Islands-only production build. The Deno SSR server renders all HTML;
+// the only browser-side code is small interactivity islands.
+//
+// Entry points:
+//   - app: htmx-bootstrap + composer (base bundle on every page).
+//   - voice: LiveKit room (lazy-loaded on voice channel pages).
+//
+// Vendor:
+//   - htmx 4 (copied as-is).
+//   - HTMX SSE extension (best-effort copy).
+
 import * as esbuild from "esbuild";
-import { solidPlugin } from "esbuild-plugin-solid";
 import { ensureDir } from "@std/fs";
 import { resolve } from "@std/path";
 
-import { codegenPlugin } from "./build/codegen.ts";
-import { solidSvgPlugin } from "./build/solid-svg.ts";
-import {
-  buildAliasMap,
-  copyHtmx,
-  copyPublic,
-  rewriteEntryScript,
-} from "./build/utils.ts";
+import { copyHtmx, copyHtmxSseExtension, copyPublic } from "./build/utils.ts";
 
 const __dirname = new URL(".", import.meta.url).pathname;
-const base = Deno.env.get("BASE_PATH") ?? "/";
 const isProd = Deno.args.includes("--prod");
-
 const outdir = resolve(__dirname, "dist");
 
 await Deno.remove(outdir, { recursive: true }).catch(() => {});
 await ensureDir(outdir);
+await ensureDir(resolve(outdir, "assets"));
 
-const result = await esbuild.build({
+await esbuild.build({
   entryPoints: {
-    app: resolve(__dirname, "src/index.tsx"),
-    sw: resolve(__dirname, "src/serviceWorker.ts"),
+    app: resolve(__dirname, "client/app.ts"),
+    voice: resolve(__dirname, "client/voice.ts"),
   },
   bundle: true,
   format: "esm",
   splitting: true,
   outdir,
-  publicPath: base,
-  entryNames: "[name]-[hash]",
+  publicPath: "/",
+  // Entry names stay stable so the SSR layout can hardcode /assets/app.js
+  // and /assets/voice.js. Chunks and assets keep hashes; esbuild rewrites
+  // those references from inside the bundle.
+  entryNames: "assets/[name]",
+  chunkNames: "assets/chunks/[name]-[hash]",
   assetNames: "assets/[name]-[hash]",
-  chunkNames: "chunks/[name]-[hash]",
   target: "es2022",
-  sourcemap: true,
+  sourcemap: isProd ? false : "linked",
   minify: isProd,
-  metafile: true,
   loader: {
     ".svg": "file",
     ".png": "file",
@@ -53,53 +55,19 @@ const result = await esbuild.build({
     ".eot": "file",
     ".css": "css",
   },
-  alias: await buildAliasMap(__dirname),
-  jsx: "preserve",
-  plugins: [codegenPlugin(), solidSvgPlugin(), solidPlugin()],
   define: {
     "process.env.NODE_ENV": JSON.stringify(
       isProd ? "production" : "development",
     ),
   },
-  external: ["hast"],
   logLevel: "info",
 });
 
 await Promise.all([
   copyPublic(__dirname, outdir),
   copyHtmx(outdir),
-  writeHtml(result),
+  copyHtmxSseExtension(outdir),
 ]);
+
 await esbuild.stop();
-
-async function writeHtml(result: esbuild.BuildResult) {
-  const html = await Deno.readTextFile(resolve(__dirname, "index.html"));
-  const entries = Object.entries(result.metafile!.outputs);
-
-  const appEntry = entries.find(
-    ([path, info]) =>
-      info.entryPoint?.endsWith("src/index.tsx") && path.endsWith(".js"),
-  );
-  if (!appEntry) {
-    throw new Error("app entry chunk not found in esbuild metafile");
-  }
-  const appPath = appEntry[0].replace(/^dist\//, "");
-
-  // Browsers require the service worker at a stable path with a wide scope,
-  // so move the hashed chunk to /sw.js.
-  const swEntry = entries.find(
-    ([path, info]) =>
-      info.entryPoint?.endsWith("src/serviceWorker.ts") && path.endsWith(".js"),
-  );
-  if (swEntry) {
-    await Deno.rename(
-      resolve(__dirname, swEntry[0]),
-      resolve(outdir, "sw.js"),
-    );
-  }
-
-  await Deno.writeTextFile(
-    resolve(outdir, "index.html"),
-    rewriteEntryScript(html, `${base}${appPath}`),
-  );
-}
+console.info(`build complete: ${outdir}`);
