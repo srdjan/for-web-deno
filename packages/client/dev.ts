@@ -3,7 +3,7 @@ import * as esbuild from "esbuild";
 import { ensureDir } from "@std/fs";
 import { resolve } from "@std/path";
 
-import { copyHtmx, copyHtmxSseExtension, copyPublic } from "./build/utils.ts";
+import { copyHtmx, copyPublic } from "./build/utils.ts";
 import { createServerHandler } from "./server/app.ts";
 
 const __dirname = new URL(".", import.meta.url).pathname;
@@ -15,7 +15,6 @@ await ensureDir(outdir);
 await ensureDir(resolve(outdir, "assets"));
 await copyPublic(__dirname, outdir);
 await copyHtmx(outdir);
-await copyHtmxSseExtension(outdir);
 
 const ctx = await esbuild.context({
   entryPoints: {

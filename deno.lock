@@ -9,6 +9,7 @@
     "jsr:@std/media-types@1": "1.1.0",
     "jsr:@std/path@1": "1.1.4",
     "jsr:@std/path@^1.1.4": "1.1.4",
+    "npm:@playwright/test@*": "1.60.0",
     "npm:@playwright/test@^1.57.0": "1.60.0",
     "npm:esbuild@~0.24.2": "0.24.2",
     "npm:github-slugger@2": "2.0.0",

@@ -183,7 +183,6 @@ export function RootLayout(props: RootLayoutProps): VNode {
           href="/assets/web/icon.ico"
         />
         <script src="/assets/htmx-4.0.0-beta3.min.js"></script>
-        <script src="/assets/htmx-ext-sse.js"></script>
         <script type="module" src="/assets/app.js"></script>
         <style>{raw(BOOTSTRAP_CSS)}</style>
       </head>

@@ -41,19 +41,3 @@ export async function copyHtmx(outdir: string): Promise<void> {
   await Deno.mkdir(resolve(outdir, "assets"), { recursive: true });
   await Deno.writeTextFile(target, await Deno.readTextFile(source));
 }
-
-// SSE extension for HTMX 4 is shipped as a separate file. Mirror it into
-// dist/assets so the channel views can <script src="...">.
-export async function copyHtmxSseExtension(outdir: string): Promise<void> {
-  try {
-    const source = new URL(
-      import.meta.resolve("npm:htmx-ext-sse@2.2.2/sse.js"),
-    );
-    const target = resolve(outdir, "assets", "htmx-ext-sse.js");
-    await Deno.writeTextFile(target, await Deno.readTextFile(source));
-  } catch {
-    // Extension is optional: HTMX 4 may include SSE inline depending on
-    // version. If the npm package isn't resolvable, the channel view's
-    // sse-connect attribute fails open with a warning in the console.
-  }
-}

@@ -2,18 +2,17 @@
 // the only browser-side code is small interactivity islands.
 //
 // Entry points:
-//   - app: htmx-bootstrap + composer (base bundle on every page).
+//   - app: htmx-bootstrap + composer + sse (base bundle on every page).
 //   - voice: LiveKit room (lazy-loaded on voice channel pages).
 //
 // Vendor:
 //   - htmx 4 (copied as-is).
-//   - HTMX SSE extension (best-effort copy).
 
 import * as esbuild from "esbuild";
 import { ensureDir } from "@std/fs";
 import { resolve } from "@std/path";
 
-import { copyHtmx, copyHtmxSseExtension, copyPublic } from "./build/utils.ts";
+import { copyHtmx, copyPublic } from "./build/utils.ts";
 
 const __dirname = new URL(".", import.meta.url).pathname;
 const isProd = Deno.args.includes("--prod");
@@ -66,7 +65,6 @@ await esbuild.build({
 await Promise.all([
   copyPublic(__dirname, outdir),
   copyHtmx(outdir),
-  copyHtmxSseExtension(outdir),
 ]);
 
 await esbuild.stop();

@@ -13,9 +13,14 @@ const PLACEHOLDERS = [
 
 export type EnvName = typeof PLACEHOLDERS[number];
 
+// "live" calls a real Revolt server over HTTP; "local" serves an in-memory
+// fixture store so the app boots with no external backend.
+export type ApiMode = "live" | "local";
+
 export type ServerConfig = {
   distDir: string;
   apiUrl: string;
+  apiMode: ApiMode;
   livekitUrl: string;
   sessionSecret: string;
   envValues: Record<EnvName, string>;
@@ -35,9 +40,13 @@ export function readServerConfig(
     Deno.env.get("VITE_API_URL") ??
     "https://stoat.chat/api";
 
+  const apiMode: ApiMode = overrides.apiMode ??
+    (Deno.env.get("STOAT_API_MODE") === "local" ? "local" : "live");
+
   return {
     distDir: overrides.distDir ?? defaultDistDir(),
     apiUrl,
+    apiMode,
     livekitUrl: overrides.livekitUrl ??
       Deno.env.get("LIVEKIT_URL") ??
       "wss://livekit.stoat.chat",

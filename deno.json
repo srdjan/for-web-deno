@@ -32,13 +32,14 @@
 
     "dev": "deno task install:assets && cd packages/client && deno run -A dev.ts",
     "serve": "cd packages/client && deno run -A server/main.ts",
+    "serve:local": "STOAT_API_MODE=local deno task serve",
     "deploy": "deno run -A jsr:@deno/deployctl deploy --project=stoat --entrypoint=packages/client/server/main.ts --include=packages/client/dist,packages/client/server",
 
     "lint": "deno lint packages/client lifecycle",
     "format": "deno fmt packages/client lifecycle deno.json",
     "format:check": "deno fmt --check packages/client lifecycle deno.json",
 
-    "test:e2e": "cd packages/client && deno run -A npm:@playwright/test test",
+    "test:e2e": "cd packages/client && node ../../node_modules/.bin/playwright test",
     "test:e2e:install-deps": "cd packages/client && deno run -A npm:playwright install --with-deps",
     "test:e2e:show-report": "cd packages/client && deno run -A npm:@playwright/test show-report",
     "test:server": "deno test -A packages/client/server/test",

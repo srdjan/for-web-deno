@@ -12,7 +12,6 @@ export function ChannelView(
   return (
     <section
       className="channel"
-      hx-ext="sse"
       sse-connect={`/events?channel=${channel.id}`}
       {...{ "sse-swap": `message-${channel.id}` }}
       hx-target="#msg-list"

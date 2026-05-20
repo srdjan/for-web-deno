@@ -32,17 +32,18 @@ export default defineConfig({
     trace: "on-first-retry",
   },
 
-  /* Configure projects for major browsers */
+  /* Chromium-only: enough to verify HTMX/SSR behavior without pulling extra
+   * browser downloads into the verification loop. Add firefox/webkit back
+   * with `playwright install` if cross-browser coverage is needed. */
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
     },
-
-    {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
     // {
     //   name: 'webkit',
     //   use: { ...devices['Desktop Safari'] },
@@ -69,12 +70,14 @@ export default defineConfig({
     // },
   ],
 
-  /* Run the SSR server before starting the tests */
+  /* Build islands, then run the SSR server in local mode (in-memory fixtures,
+   * no Revolt backend) so the suite is fully hermetic. */
   webServer: {
-    command: "PORT=4173 deno task serve",
+    command:
+      "deno task build && STOAT_API_MODE=local PORT=4173 deno task serve",
     cwd: "../..",
     url: "http://localhost:4173/login",
-    timeout: 120_000,
+    timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },
 });

@@ -1,6 +1,9 @@
 import { readServerConfig, type ServerConfig } from "./config.ts";
 import { handleRoute } from "./http/handlers.ts";
+import { createInMemoryChatStore } from "./infra/chatStore.ts";
 import { createEventBridge } from "./infra/eventBridge.ts";
+import { demoSeed } from "./infra/fixtures.ts";
+import { createLocalStoatApi } from "./infra/localStoatApi.ts";
 import { createMessageCache } from "./infra/messageCache.ts";
 import { createStoatApi } from "./infra/stoatApi.ts";
 import { createStaticAssets } from "./static.ts";
@@ -10,7 +13,15 @@ export function createServerHandler(
 ): (req: Request) => Promise<Response> {
   const config = readServerConfig(overrides);
   const staticAssets = createStaticAssets(config);
-  const api = createStoatApi(config.apiUrl);
+  const api = config.apiMode === "local"
+    ? createLocalStoatApi(createInMemoryChatStore(demoSeed))
+    : createStoatApi(config.apiUrl);
+  if (config.apiMode === "local") {
+    console.info(
+      "Stoat API mode: local (in-memory fixtures, no Revolt backend). " +
+        "Sign in with ada@stoat.test / password123",
+    );
+  }
   const cache = createMessageCache();
   const events = createEventBridge();
 
